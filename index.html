@@ -1984,7 +1984,7 @@
               </li>
               <li>
                 <span class="step-title">下载并去掉 .txt 后缀</span>
-                前往项目 GitHub Issue #18（第 8 节直达）下载 <code>UPD01234.bin.txt</code>。在系统文件管理器开启“显示文件扩展名”，<strong>删除末尾的 <code>.txt</code></strong> 使其严格名为 <code>UPD01234.bin</code>，拷贝至 U 盘根目录。
+                从 <a class="asset-link" data-relay-download href="https://github.com/user-attachments/files/35550208/UPD01234.bin.txt">⬇ 下载 UPD01234.bin.txt</a>（也可用 <a href="https://github.com/user-attachments/files/35550208/UPD01234.bin.txt" target="_blank" rel="noopener noreferrer">GitHub 原始附件</a>）。在系统文件管理器开启“显示文件扩展名”，<strong>删除末尾的 <code>.txt</code></strong> 使其严格名为 <code>UPD01234.bin</code>，拷贝至 U 盘根目录。
                 <div class="step-verify">验证：U 盘根目录只有 <code>UPD01234.bin</code>，绝非 <code>UPD01234.bin.txt</code>。</div>
               </li>
               <li>
@@ -2234,7 +2234,7 @@
           <li><strong>valinet 核心上游 Releases（首推）</strong>：<br><a href="https://github.com/valinet/nbt-android-auto/releases" target="_blank" rel="noopener noreferrer">https://github.com/valinet/nbt-android-auto/releases</a></li>
           <li><strong>JayJay3071 整合分支 Releases</strong>：<br><a href="https://github.com/JayJay3071/nbt-android-auto/releases" target="_blank" rel="noopener noreferrer">https://github.com/JayJay3071/nbt-android-auto/releases</a></li>
           <li><strong>Kammelleon 衍生修复分支（12.04.13 倒车重启修复）</strong>：<br><a href="https://github.com/Kammelleon/NBT-CarPlay" target="_blank" rel="noopener noreferrer">https://github.com/Kammelleon/NBT-CarPlay</a></li>
-          <li><strong>UPD01234.bin.txt 免费开 SSH 补丁直达（@Qnos299）</strong>：<br><a href="https://github.com/JayJay3071/nbt-android-auto/issues/18#issuecomment-7240927180" target="_blank" rel="noopener noreferrer">https://github.com/JayJay3071/nbt-android-auto/issues/18#issuecomment-7240927180</a></li>
+          <li><strong>UPD01234.bin.txt 免费开 SSH 补丁（@Qnos299）</strong>：<br><a class="asset-link" data-relay-download href="https://github.com/user-attachments/files/35550208/UPD01234.bin.txt">⬇ 下载补丁</a> <a href="https://github.com/user-attachments/files/35550208/UPD01234.bin.txt" target="_blank" rel="noopener noreferrer">GitHub 原始附件</a> · <a href="https://github.com/JayJay3071/nbt-android-auto/issues/18#issuecomment-7240927180" target="_blank" rel="noopener noreferrer">来源评论</a></li>
           <li><strong>Bimmerfest 免费开 SSH 原帖教程</strong>：<br><a href="https://www.bimmerfest.com/threads/enable-ssh.1495527/" target="_blank" rel="noopener noreferrer">https://www.bimmerfest.com/threads/enable-ssh.1495527/</a></li>
         </ul>
       </section>
@@ -2468,6 +2468,7 @@
         const allowedRepos = new Set(['valinet/nbt-android-auto', 'JayJay3071/nbt-android-auto', 'Kammelleon/NBT-CarPlay']);
         const onCloudflareWorker = window.location.hostname === 'nbtcarplay.208188.xyz' || window.location.hostname.endsWith('.workers.dev');
         if (!onCloudflareWorker) return rawUrl;
+        if (url.hostname === 'github.com' && url.pathname === '/user-attachments/files/35550208/UPD01234.bin.txt') return '/download/community/UPD01234.bin.txt';
         if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return rawUrl;
         if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return rawUrl;
         if (!/^[A-Za-z0-9._-]{1,100}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
@@ -2476,6 +2477,10 @@
         return rawUrl;
       }
     }
+
+    document.querySelectorAll('[data-relay-download]').forEach(link => {
+      link.href = getDownloadHref(link.href);
+    });
 
     function formatShortTime(iso) {
       if (!iso) return '本地基线';

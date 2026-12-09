@@ -6,6 +6,8 @@ const RELEASE_REPOS = new Set([
 
 const SAFE_SEGMENT = /^[A-Za-z0-9._-]{1,180}$/;
 const RELEASE_ASSET = /^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i;
+const COMMUNITY_ATTACHMENT_PATH = '/download/community/UPD01234.bin.txt';
+const COMMUNITY_ATTACHMENT_URL = 'https://github.com/user-attachments/files/35550208/UPD01234.bin.txt';
 
 function text(message, status, extraHeaders = {}) {
   return new Response(`${message}\n`, {
@@ -29,16 +31,23 @@ export default {
       return text('Invalid download path.', 400);
     }
 
-    const [, route, owner, repo, releases, download, tag, filename, ...extra] = parts;
-    if (route !== 'download' || releases !== 'releases' || download !== 'download' || extra.length) {
-      return text('Invalid download path.', 400);
+    let upstreamUrl;
+    let filename;
+    if (requestUrl.pathname === COMMUNITY_ATTACHMENT_PATH) {
+      upstreamUrl = COMMUNITY_ATTACHMENT_URL;
+      filename = 'UPD01234.bin.txt';
+    } else {
+      const [, route, owner, repo, releases, download, tag, assetName, ...extra] = parts;
+      if (route !== 'download' || releases !== 'releases' || download !== 'download' || extra.length) {
+        return text('Invalid download path.', 400);
+      }
+      if (!RELEASE_REPOS.has(`${owner}/${repo}`)) return text('Repository is not enabled for download relay.', 403);
+      if (!SAFE_SEGMENT.test(tag || '') || !RELEASE_ASSET.test(assetName || '')) {
+        return text('Unsupported release asset.', 400);
+      }
+      filename = assetName;
+      upstreamUrl = `https://github.com/${owner}/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
     }
-    if (!RELEASE_REPOS.has(`${owner}/${repo}`)) return text('Repository is not enabled for download relay.', 403);
-    if (!SAFE_SEGMENT.test(tag || '') || !RELEASE_ASSET.test(filename || '')) {
-      return text('Unsupported release asset.', 400);
-    }
-
-    const upstreamUrl = `https://github.com/${owner}/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
     const headers = new Headers({ accept: 'application/octet-stream' });
     for (const name of ['range', 'if-range']) {
       const value = request.headers.get(name);
