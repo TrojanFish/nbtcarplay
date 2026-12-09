@@ -1,12 +1,11 @@
 # 宝马原厂 NBT 主机有线 CarPlay / Android Auto 完整中文教程
 
-在线访问地址（创建 Cloudflare Pages 项目并完成首次部署后生效）：
-👉 **https://nbtcarplay.pages.dev/**
+在线访问地址：**https://nbtcarplay.376521124.workers.dev/**
 
-本仓库采用 **实时增量更新 + Cloudflare Pages 静态托管架构**：
-1. **GitHub Actions 定时增量归档**：每 2 小时自动检查 `valinet/nbt-android-auto`、`JayJay3071/nbt-android-auto` 与 `Kammelleon/NBT-CarPlay` 的最新 Release，仅增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志，并自动部署到 Cloudflare Pages。
+本仓库采用 **实时增量更新 + GitHub Pages / Cloudflare Workers 双平台静态托管架构**：
+1. **GitHub Actions 定时增量归档**：每 2 小时自动检查 `valinet/nbt-android-auto`、`JayJay3071/nbt-android-auto` 与 `Kammelleon/NBT-CarPlay` 的最新 Release，仅增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志，并自动部署到 GitHub Pages。
 2. **前端手动实时检测**：网页内置「检查 GitHub 实时更新」按钮（带 15 分钟 `localStorage` 缓存防限流），发现未归档新版本时即时置顶展示并提供安装包下载直链。
-3. **纯净静态发布**：工作流只将 `index.html`、`data/` 与 `.nojekyll` 暂存到 `_site`，再发布至 Cloudflare Pages，不暴露后台脚本和仓库配置。
+3. **纯净静态发布**：GitHub Pages 工作流将 `index.html`、`data/` 与 `.nojekyll` 暂存到 `_site`；Cloudflare Workers 使用 Wrangler 静态资源忽略规则，只发布网页与版本数据，不暴露后台脚本和配置。
 4. **完全支持离线查阅与 PDF 打印**：数据文件采用 `<script src="data/releases-data.js">` 加载，下载后直接双击 `index.html` 即可在离线环境打开，按 `Ctrl+P` / `Cmd+P` 可导出带完整分节标题的随车 PDF。
 
 ---
@@ -22,7 +21,9 @@ nbtcarplay/
 │   └── sync_releases.py              # 零依赖 Python 增量同步脚本（支持可选 AI 翻译）
 ├── .github/
 │   └── workflows/
-│       └── auto-update.yml           # 定时增量同步 + 自动提交 + Cloudflare Pages 部署
+│       └── auto-update.yml           # 定时增量同步 + 自动提交 + GitHub Pages 部署
+├── wrangler.jsonc                    # Cloudflare Workers 静态资源配置
+├── .assetsignore                     # Cloudflare Workers 发布过滤规则
 ├── .nojekyll                         # 禁用 Jekyll，确保静态资源原样发布
 └── README.md
 ```
@@ -36,20 +37,18 @@ git clone https://github.com/TrojanFish/nbtcarplay.git
 cd nbtcarplay
 # 将压缩包内所有文件（含 .github/ 与 .nojekyll）解压覆盖到当前目录
 git add -A
-git commit -m "chore: 升级 Node 24 Actions 并补充 Cloudflare 静态资源配置"
+git commit -m "chore: 更新教程与自动版本同步"
 git branch -M main
 git push -u origin main
 ```
 
 ---
 
-## Cloudflare Pages 配置（首次部署前设置一次）
+## Cloudflare Workers 配置
 
-1. 在 Cloudflare Dashboard 的 **Workers & Pages** 中创建 Pages 项目，项目名填 `nbtcarplay`，选择 **Direct Upload**，生产分支设为 `main`。首次创建从 Dashboard 完成；后续由 GitHub Actions 上传静态文件。首次部署成功后地址为 **https://nbtcarplay.pages.dev/**。
-2. 创建 Cloudflare API Token，权限至少包含 **Account → Cloudflare Pages → Edit**。在 GitHub 仓库 `Settings → Secrets and variables → Actions` 添加 `CLOUDFLARE_API_TOKEN`（该令牌）和 `CLOUDFLARE_ACCOUNT_ID`（Cloudflare 账户 ID）。
-3. 确保 GitHub 仓库 `Settings → Actions → General → Workflow permissions` 允许 **Read and write permissions**，供定时任务提交新版本数据。
+在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接 `TrojanFish/nbtcarplay`，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 会把静态资源设为站点文件，`.assetsignore` 会排除后台脚本和配置。发布后在 Worker 的 **Settings → Domains & Routes** 确认启用了 `workers.dev` 域名。
 
-工作流将 `_site/` 作为部署目录，因此只发布 `index.html`、`data/` 和 `.nojekyll`。不需要 Pages Git 集成或配置仓库根目录作为公开目录。
+Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub Actions 负责 GitHub Pages 与版本数据归档；Cloudflare 连接仓库后负责更新 `workers.dev`。不需要在 GitHub Secrets 中保存 Cloudflare API Token。
 
 ---
 

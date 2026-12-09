@@ -1171,6 +1171,381 @@
         border: 1px solid #cbd5e1;
       }
     }
+
+    /* Refreshed visual system: technical field guide, not a stack of generic cards. */
+    :root {
+      --bg: #f1f2ef;
+      --surface: #ffffff;
+      --surface-alt: #f6f7f5;
+      --text: #19272c;
+      --text-muted: #64747a;
+      --border: #dfe6e4;
+      --primary: #173f48;
+      --primary-light: #eaf2f0;
+      --accent: #087f83;
+      --danger-bg: #fff1ee;
+      --danger-border: #de654c;
+      --danger-text: #8d3021;
+      --warn-bg: #fff7e8;
+      --warn-border: #e7ad48;
+      --warn-text: #80530a;
+      --success-bg: #eaf7f0;
+      --success-border: #56a77c;
+      --success-text: #21613f;
+      --purple-bg: #f2effa;
+      --purple-border: #8c78c6;
+      --purple-text: #55448e;
+      --code-bg: #14272d;
+      --code-text: #e8f0ef;
+      --radius: 18px;
+      --shadow: 0 12px 36px rgba(25, 47, 51, .07);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 78% -15%, rgba(8, 127, 131, .08), transparent 38rem),
+        var(--bg);
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .top-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #13a1ad 0 34%, #245393 34% 67%, #e45b4c 67%);
+    }
+
+    .layout {
+      max-width: 1360px;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 34px;
+      padding: 38px 28px 88px;
+    }
+
+    .sidebar {
+      top: 22px;
+      max-height: calc(100vh - 44px);
+      overflow-y: auto;
+      padding: 18px 14px;
+      border-color: rgba(204, 216, 213, .9);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(25, 47, 51, .055);
+      scrollbar-width: thin;
+    }
+
+    .sidebar-title {
+      margin: 0 5px 12px;
+      padding: 0 0 13px;
+      color: var(--primary);
+      font-size: 11px;
+      letter-spacing: .14em;
+    }
+
+    .toc li { margin: 3px 0; }
+
+    .toc a {
+      position: relative;
+      padding: 8px 10px 8px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .toc a:hover, .toc a.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .toc a.active::before {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 0;
+      width: 3px;
+      border-radius: 4px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .sidebar-sync {
+      margin: 14px 4px 0;
+      padding-top: 13px;
+      font-size: 11px;
+    }
+
+    .main { gap: 22px; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 58px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 24px;
+      background: linear-gradient(128deg, #142b33 0%, #17434b 58%, #17646a 100%);
+      box-shadow: 0 22px 54px rgba(19, 52, 58, .2);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 47%;
+      height: 100%;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      content: "";
+      mask-image: linear-gradient(90deg, transparent, #000 75%);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: -190px;
+      right: -100px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(178, 225, 218, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(178, 225, 218, .035), 0 0 0 82px rgba(178, 225, 218, .025);
+      content: "";
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      justify-content: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .hero-badge {
+      padding: 6px 11px;
+      border-color: rgba(207, 231, 224, .22);
+      background: rgba(220, 240, 232, .1);
+      color: #e4f4ee;
+      font-size: 11px;
+      letter-spacing: .025em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-left: auto;
+    }
+
+    .hero-live-btn, .hero-start-link {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1px solid rgba(229, 245, 239, .3);
+      border-radius: 10px;
+      background: rgba(245, 255, 251, .08);
+      color: #f2fbf7;
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .hero-live-btn:hover, .hero-start-link:hover {
+      transform: translateY(-1px);
+      background: rgba(245, 255, 251, .17);
+    }
+
+    .hero-start-link {
+      border-color: #c4e5d9;
+      background: #d9eee5;
+      color: #183b3d;
+    }
+
+    .hero h1 {
+      position: relative;
+      max-width: 790px;
+      margin-bottom: 17px;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 720;
+      letter-spacing: -.035em;
+      line-height: 1.18;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #d3e2df;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .hero-meta { gap: 8px; margin-top: 27px; }
+
+    .meta-pill {
+      padding: 7px 10px;
+      border: 1px solid rgba(221, 240, 234, .13);
+      border-radius: 9px;
+      background: rgba(7, 26, 31, .23);
+      color: #e6f0ed;
+      font-size: 11.5px;
+    }
+
+    .card {
+      padding: clamp(22px, 3vw, 34px);
+      border-color: #e3e8e5;
+      border-radius: 17px;
+      box-shadow: 0 7px 24px rgba(25, 47, 51, .045);
+    }
+
+    .card h2 {
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary);
+      font-size: clamp(18px, 2vw, 21px);
+      letter-spacing: -.015em;
+      line-height: 1.45;
+    }
+
+    .step-badge {
+      min-width: 37px;
+      min-height: 31px;
+      border-radius: 9px;
+      background: #e7f0ee;
+      color: #17606a;
+      font-size: 11px;
+      letter-spacing: .06em;
+    }
+
+    .card h3 {
+      margin: 28px 0 11px;
+      font-size: 16px;
+      letter-spacing: -.01em;
+    }
+
+    .card p, .card li { color: #35464c; }
+
+    .callout {
+      padding: 16px 19px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .route-card, .tip-item, .ts-block {
+      border-color: #e1e8e5;
+      border-radius: 13px;
+      background: #f8faf8;
+    }
+
+    .route-card { padding: 18px; }
+    .route-card h4, .tip-item h4 { color: #214c53; }
+
+    .table-wrap {
+      border-color: #e0e7e4;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(25, 47, 51, .035);
+    }
+
+    th, td { padding: 12px 15px; }
+    thead { background: #f3f7f5; }
+    th { color: #24545b; }
+    tbody tr:hover { background: #f8fbf9; }
+
+    .tab-group .tabs {
+      gap: 7px;
+      border-bottom-color: var(--border);
+    }
+
+    .tab-btn {
+      border-radius: 9px;
+      background: #f5f7f5;
+      font-size: 12.5px;
+    }
+
+    .tab-btn.active {
+      border-color: #174e56;
+      background: #174e56;
+    }
+
+    .checklist li {
+      min-height: 66px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #f8faf8;
+    }
+
+    .checklist li.checked { background: #edf7f1; }
+
+    .code-box {
+      border: 1px solid #233c42;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(14, 31, 35, .12);
+    }
+
+    code { color: #15515a; }
+    .code-box code { color: inherit; }
+
+    .release-item {
+      padding: 19px 20px;
+      border-color: #e1e8e5;
+      border-radius: 13px;
+      box-shadow: 0 4px 14px rgba(25, 47, 51, .035);
+    }
+
+    .release-item.latest, .release-item.live-fresh {
+      border-color: #a9d4c8;
+      background: linear-gradient(115deg, #f0f8f4, #fff 70%);
+    }
+
+    .ver-tag { color: #08777d; }
+    .asset-link { border-radius: 8px; }
+
+    footer {
+      padding: 22px 25px;
+      border-color: #e1e7e4;
+      border-radius: 15px;
+      background: #f8faf8;
+    }
+
+    @media (max-width: 860px) {
+      .layout { gap: 16px; padding: 14px 16px 50px; }
+      .sidebar {
+        top: 5px;
+        max-height: none;
+        overflow: visible;
+        border-radius: 13px;
+      }
+      .hero { border-radius: 19px; }
+      .card { border-radius: 15px; }
+    }
+
+    @media (max-width: 560px) {
+      .layout { padding: 10px 10px 36px; }
+      .main { gap: 14px; }
+      .sidebar { padding: 8px; }
+      .sidebar-sync { gap: 6px; }
+      .btn-live-sm { min-height: 34px; }
+      .hero { padding: 22px 18px; }
+      .hero-top { gap: 9px; margin-bottom: 23px; }
+      .hero-actions { width: 100%; margin-left: 0; }
+      .hero-actions > * { flex: 1; }
+      .hero h1 { font-size: 30px; }
+      .hero-meta { gap: 6px; }
+      .meta-pill { flex: 1 1 calc(50% - 6px); }
+      .card { padding: 19px 15px; }
+      .card h2 { align-items: flex-start; }
+      .route-grid, .tips-grid { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .layout { max-width: 100%; }
+      .hero { box-shadow: none; }
+      .card, .release-item, .table-wrap, .code-box { box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -1205,7 +1580,10 @@
       <section class="hero">
         <div class="hero-top">
           <span class="hero-badge" id="hero-latest-badge">同步 valinet v2026.12.08.15-100c12bd &amp; JayJay3071 v2026.12.08</span>
-          <button class="hero-live-btn" id="btn-live-hero" type="button">🔄 检查 GitHub 实时新版</button>
+          <div class="hero-actions">
+            <a class="hero-start-link" href="#prep">开始安装指南 <span aria-hidden="true">↓</span></a>
+            <button class="hero-live-btn" id="btn-live-hero" type="button">🔄 检查实时版本</button>
+          </div>
         </div>
         <h1>宝马原厂 NBT 主机安装与更新有线 CarPlay 完整教程</h1>
         <p>无需加装外接解码盒，通过 ENET 线与 SSH 直接部署至原厂 NBT 主机，复用扶手箱原车 USB 口与内置苹果认证芯片，实现 1280×480 点对点 60fps 全屏有线 CarPlay / Android Auto、免蓝牙 USB 独立音频、A/B 双槽位无缝回滚与 U 盘免电脑救砖。</p>
