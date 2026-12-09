@@ -808,6 +808,18 @@
     }
 
     .dl-original-link:hover { color: #fff; }
+    .relay-label {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
 
     .dl-btn {
       display: inline-flex;
@@ -2025,8 +2037,8 @@
             <span class="quick-dl-sub" id="quick-dl-sub">支持 A/B 双槽位回滚与 U 盘救砖 · 在本站域名下自动启用 Cloudflare 下载加速</span>
           </div>
           <div class="quick-dl-links" id="quick-dl-links">
-            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe">⬇ Windows 安装器 (.exe)</a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
-            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip">⬇ macOS / Linux / Python 版</a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
+            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe">⚡ CF 中转 · Windows 安装器 (.exe)</a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
+            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip">⚡ CF 中转 · Python 版</a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
             <a class="dl-btn secondary" href="#changelog">全部版本</a>
           </div>
         </div>
@@ -2038,12 +2050,12 @@
       <!-- 3-Step Interactive Configurator -->
       <section class="configurator" id="configurator" aria-label="定制你的操作路线">
         <div class="config-head">
-          <div class="config-title">🧭 3 步定制你的专属操作路径（联动下文命令与步骤）</div>
+      <div class="config-title">🧭 定制你的安装路线</div>
           <button class="config-mode-toggle" id="toggle-full-view" type="button" aria-pressed="false">显示完整图文（不折叠无关步骤）</button>
         </div>
         <div class="config-grid">
           <div class="config-group">
-            <span class="config-label">1. 你当前的状态</span>
+            <span class="config-label">当前情况</span>
             <div class="seg-group" data-config-group="mode">
               <button class="seg-btn active" type="button" data-value="fresh">🆕 首次安装</button>
               <button class="seg-btn" type="button" data-value="minor">🔄 同架构更新</button>
@@ -2051,7 +2063,7 @@
             </div>
           </div>
           <div class="config-group">
-            <span class="config-label">2. 目标分支</span>
+            <span class="config-label">目标版本分支</span>
             <div class="seg-group" data-config-group="branch">
               <button class="seg-btn active" type="button" data-value="valinet">valinet 主线（首推）</button>
               <button class="seg-btn" type="button" data-value="jayjay">JayJay3071</button>
@@ -2059,7 +2071,7 @@
             </div>
           </div>
           <div class="config-group">
-            <span class="config-label">3. 电脑环境 &amp; SSH 端口</span>
+            <span class="config-label">电脑环境与 SSH 端口</span>
             <div class="seg-group" data-config-group="os" style="margin-bottom:6px;">
               <button class="seg-btn active" type="button" data-value="win">Windows</button>
               <button class="seg-btn" type="button" data-value="unix">macOS / Linux</button>
@@ -2072,7 +2084,7 @@
         </div>
         <div class="config-summary" id="config-summary">
           <span>当前路线：<strong>首次安装</strong> · 目标 <strong>valinet 主线</strong> · 使用 <strong>Windows + 22 端口</strong>。请按 01 → 03 → 04 → 05 依次操作。</span>
-          <a href="#install" style="font-weight:700;text-decoration:none;">直接看第 05 步操作 →</a>
+          <a id="config-next-link" href="#prep" style="font-weight:700;text-decoration:none;">从主机确认开始 →</a>
         </div>
       </section>
 
@@ -3087,6 +3099,11 @@
       const nextStepHint = userConfig.mode === 'fresh'
         ? '请按 01 → 03 → 04 → 05 依次操作。'
         : '已为你收起首次开 SSH 步骤，直接核对第 05 步即可。';
+      const nextLink = document.getElementById('config-next-link');
+      if (nextLink) {
+        nextLink.href = userConfig.mode === 'fresh' ? '#prep' : '#install';
+        nextLink.textContent = userConfig.mode === 'fresh' ? '从主机确认开始 →' : '前往安装与更新 →';
+      }
       const summaryEl = document.getElementById('config-summary');
       if (summaryEl) {
         const span = summaryEl.querySelector('span');
@@ -3352,18 +3369,20 @@
         if (exeAsset) {
           const href = getDownloadHref(exeAsset.url);
           const original = href !== exeAsset.url ? ` <a class="dl-original-link" href="${escapeHtml(exeAsset.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">⬇ Windows 安装器 (.exe)</a>${original}</span>`);
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">⚡ CF 中转 · Windows 安装器 (.exe)</a>${original}</span>`);
         }
         if (pyAsset) {
           const href = getDownloadHref(pyAsset.url);
           const original = href !== pyAsset.url ? ` <a class="dl-original-link" href="${escapeHtml(pyAsset.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">⬇ macOS / Linux / Python 版</a>${original}</span>`);
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">⚡ CF 中转 · Python 版</a>${original}</span>`);
         }
         if (!btns.length) {
           latestValinet.assets.slice(0, 2).forEach((a, i) => {
             const href = getDownloadHref(a.url);
-            const original = href !== a.url ? ` <a class="dl-original-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-            btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">⬇ ${escapeHtml(a.name)}</a>${original}</span>`);
+            const isRelayed = href !== a.url;
+            const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+            const label = isRelayed ? '⚡ CF 中转' : '⬇ 下载';
+            btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${label} · ${escapeHtml(a.name)}</a>${original}</span>`);
           });
         }
         btns.push('<a class="dl-btn secondary" href="#changelog">全部版本</a>');
@@ -3434,7 +3453,8 @@
               const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
               const downloadHref = getDownloadHref(a.url);
               const fallback = downloadHref !== a.url ? ` <a class="asset-fallback" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-              return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">⬇ ${escapeHtml(a.name)}${sz}</a>${fallback}</span>`;
+              const relayBadge = downloadHref !== a.url ? '<span class="relay-label">CF 中转</span>' : '';
+              return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">⬇ ${escapeHtml(a.name)}${sz}${relayBadge}</a>${fallback}</span>`;
             }).join('')}</div>`
           : '';
 
