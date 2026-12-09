@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-09T16:23:07+08:00",
+  "lastSyncedAt": "2026-12-10T07:54:37+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -23,6 +23,76 @@ window.NBT_RELEASES_DATA = {
     }
   ],
   "releases": [
+    {
+      "id": "valinet:v2026.12.09.17-4355f6bc",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.09.17-4355f6bc",
+      "publishedAt": "2026-12-09T18:13:30Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "新增 6WA 仪表盘支持，修复挂倒挡重启",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.09.17-4355f6bc",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.09.17-4355f6bc/NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc-python.zip",
+          "sizeMB": 2.31
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.09.17-4355f6bc/NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc.exe",
+          "sizeMB": 17.78
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.09.17-4355f6bc/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "<strong>新增 6WA 扩展仪表盘自动支持</strong>：<code>nbt_cluster</code> 新增对 6WA 扩展仪表盘的自动支持。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>音量弹窗仅在用户调音量时显示</strong>：音量弹窗只在用户主动调节音量时出现，忽略音源切换。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>旋钮日志加上开机时间戳</strong>：<code>nbt_knob</code> 在 <code>knob.log</code> 每行前加上单调递增的开机时间戳。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>CarPlay 路线与车道指引上仪表盘 / HUD</strong>：CarPlay 路线指引与车道指引支持仪表盘 KOMBI / HUD（<code>5201 / 5202 / 5204</code>）。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>解码器改用单调时钟定时器并加强边界检查</strong>：解码器 / CarPlay 画面改用 <code>CLOCK_MONOTONIC</code> 重复定时器，并增加 Annex B 边界检查。"
+        },
+        {
+          "type": "fix",
+          "html": "<strong>修复挂倒挡时主机重启</strong>：修复挂入倒挡时主机重启的问题。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>有线 CarPlay 等待页改用通俗分阶段文字</strong>：有线 CarPlay 等待页按真实等待阶段、用通俗文字逐条显示。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>CarPlay 旋钮倾斜可移动焦点</strong>：CarPlay 中旋钮倾斜操作可移动焦点。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>CarPlay 音频改按 44.1 kHz 直接混音</strong>：CarPlay 音频直接按输出端 <code>44.1 kHz</code> 混音，不再经过两次采样率转换。"
+        }
+      ]
+    },
     {
       "id": "valinet:v2026.12.08.16-8b619f46",
       "repoId": "valinet",
