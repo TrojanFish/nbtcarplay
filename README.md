@@ -50,7 +50,7 @@ git push -u origin main
 ### 1. GitHub Pages 配置
 1. **确认仓库为 Public**：`Settings → General → Danger Zone` 确保可见性为 `Public`（免费账号不支持私有仓库启用 Pages）。
 2. **开启 Actions 写入权限**：`Settings → Actions → General → Workflow permissions`，勾选 **Read and write permissions** 并保存。
-3. **开启 Pages（Actions 模式）**：`Settings → Pages → Build and deployment → Source`，选择 **GitHub Actions**。
+3. **开启 Pages（Actions 模式）**：`Settings → Pages → Build and deployment → Source`，选择 **GitHub Actions**。工作流只负责构建和部署，不会尝试通过 `GITHUB_TOKEN` 修改仓库 Pages 设置；若未选择此 Source，部署步骤会因 Pages 尚未启用而失败。
 
 ### 2. Cloudflare Workers / Pages 配置（可选，国内访问更快）
 * **Cloudflare Workers（静态资源模式）**：直接关联 `TrojanFish/nbtcarplay` 仓库，默认部署命令 `npx wrangler deploy` 会自动读取 `wrangler.jsonc` 和 `.assetsignore`，跳过交互探测直接发布。
