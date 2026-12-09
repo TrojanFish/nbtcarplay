@@ -82,6 +82,7 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
   assert.match(html, /data-qr-preset="70"/, 'Expected 70% full-poster QR preset');
   assert.match(html, /data-qr-preset="100"/, 'Expected 100% optimal scan QR preset');
   assert.match(html, /data-qr-preset="135"/, 'Expected 135% large scan QR preset');
+  assert.doesNotMatch(html, /GitHub 原始地址|GitHub 原始附件|https:\/\/github\.com\/[^"'\s]+\/releases\/download\/|https:\/\/github\.com\/user-attachments\//, 'Remove all direct GitHub download links and keep relay links only');
   assert.doesNotMatch(html, /\b(?:id="sponsor"|class="[^"]*\bsponsor-|sponsor-qr\.jpg)/i, 'Avoid adblocker-targeted sponsor-* selectors and asset names');
 
   const allIds = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -238,21 +239,27 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
 
   const localRun = runAppOnHost({ protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:3000', href: 'http://localhost:3000/' });
   const localQuickLinks = localRun.elementsById.get('quick-dl-links').innerHTML;
-  assert.doesNotMatch(localQuickLinks, /CF 中转/, 'Non-Cloudflare hosts must not label direct GitHub downloads as CF relay');
-  assert.match(localQuickLinks, /下载 · Windows 安装器 \(\.exe\)/);
-  assert.match(localQuickLinks, /https:\/\/github\.com\/valinet\/nbt-android-auto\/releases\/download\//);
+  assert.match(localQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
+  assert.match(localQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
+  assert.doesNotMatch(localQuickLinks, /GitHub 原始地址|https:\/\/github\.com\//, 'Quick download bar must only emit relay links');
 
   const changelogHtml = localRun.elementsById.get('changelog-timeline').innerHTML;
   assert.doesNotMatch(changelogHtml, /<span class="release-summary">2026\.12\.08\.16-8b619f46<\/span>/, 'Duplicate version summary should be omitted');
   assert.match(changelogHtml, /<span class="release-summary">新增自动重连修复<\/span>/, 'Distinct release summary should be rendered');
   assert.match(changelogHtml, /class="release-date"/, 'Published date should use subtle .release-date style');
   assert.match(changelogHtml, /class="repo-tag meta-subtle"/, 'Extra tags should use softened meta-subtle styling');
+  assert.doesNotMatch(changelogHtml, /GitHub 原始地址|https:\/\/github\.com\/[^"'\s]+\/releases\/download\//, 'Changelog assets must only emit relay download links');
 
   const cfRun = runAppOnHost({ protocol: 'https:', hostname: 'nbtcarplay.208188.xyz', origin: 'https://nbtcarplay.208188.xyz', href: 'https://nbtcarplay.208188.xyz/' });
   const cfQuickLinks = cfRun.elementsById.get('quick-dl-links').innerHTML;
   assert.match(cfQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
   assert.match(cfQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
-  assert.match(cfQuickLinks, /GitHub 原始地址/);
+  assert.doesNotMatch(cfQuickLinks, /GitHub 原始地址/);
+
+  const offlineRun = runAppOnHost({ protocol: 'file:', hostname: '', origin: 'null', href: 'file:///index.html' });
+  const offlineQuickLinks = offlineRun.elementsById.get('quick-dl-links').innerHTML;
+  assert.match(offlineQuickLinks, /href="https:\/\/nbtcarplay\.208188\.xyz\/download\/valinet\/nbt-android-auto\/releases\/download\//);
+  assert.doesNotMatch(offlineQuickLinks, /GitHub 原始地址|https:\/\/github\.com\//);
 });
 
 test('assets/zh-convert.js Simplified/Traditional Chinese conversion, standalone Text nodes & alt attributes', () => {

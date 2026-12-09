@@ -786,12 +786,17 @@
   let liveExtraReleases = [];
   let activeFilter = 'all';
 
+  const RELAY_ORIGIN = 'https://nbtcarplay.208188.xyz';
+
   function sanitizeHttpUrl(rawUrl, allowRelativeDownload = false) {
     try {
       const s = String(rawUrl || '').trim();
       if (!s) return '#';
       if (allowRelativeDownload && s.startsWith('/download/')) return s;
-      const parsed = new URL(s, window.location.origin);
+      const baseOrigin = (window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin
+        : RELAY_ORIGIN;
+      const parsed = new URL(s, baseOrigin);
       if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
         return parsed.href;
       }
@@ -799,27 +804,45 @@
     return '#';
   }
 
+  function formatRelayHref(relayPath) {
+    const host = window.location.hostname || '';
+    const canUseSameOriginRelay =
+      host === 'nbtcarplay.208188.xyz' ||
+      host.endsWith('.workers.dev') ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.endsWith('.run.app');
+    return canUseSameOriginRelay ? relayPath : `${RELAY_ORIGIN}${relayPath}`;
+  }
+
   function getDownloadHref(rawUrl) {
     try {
-      const url = new URL(rawUrl, window.location.href);
+      const s = String(rawUrl || '').trim();
+      if (s.startsWith('/download/')) {
+        return formatRelayHref(s);
+      }
+      const url = new URL(s, window.location.href);
+      if (url.pathname.startsWith('/download/')) {
+        return formatRelayHref(url.pathname);
+      }
       const parts = url.pathname.split('/').map(part => decodeURIComponent(part));
       const allowedRepos = new Set(['valinet/nbt-android-auto', 'JayJay3071/nbt-android-auto', 'Kammelleon/NBT-CarPlay']);
-      const onCloudflareWorker = window.location.hostname === 'nbtcarplay.208188.xyz' || window.location.hostname.endsWith('.workers.dev');
-      if (!onCloudflareWorker) return rawUrl;
       if (url.hostname === 'github.com' && url.pathname === '/user-attachments/files/35550208/UPD01234.bin.txt') {
-        return '/download/community/UPD01234.bin.txt';
+        return formatRelayHref('/download/community/UPD01234.bin.txt');
       }
-      if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return rawUrl;
-      if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return rawUrl;
-      if (parts[5] === '.' || parts[5] === '..' || !/^[A-Za-z0-9._-]{1,180}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
-      return `/download/${parts.slice(1).map(encodeURIComponent).join('/')}`;
+      if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return '';
+      if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return '';
+      if (parts[5] === '.' || parts[5] === '..' || !/^[A-Za-z0-9._-]{1,180}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip|txt)$/i.test(parts[6])) return '';
+      return formatRelayHref(`/download/${parts.slice(1).map(encodeURIComponent).join('/')}`);
     } catch {
-      return rawUrl;
+      return '';
     }
   }
 
   document.querySelectorAll('[data-relay-download]').forEach(link => {
-    link.href = getDownloadHref(link.href);
+    const rawAttr = link.getAttribute('href') || link.href;
+    const relayed = getDownloadHref(rawAttr);
+    if (relayed) link.setAttribute('href', relayed);
   });
 
   function formatShortTime(iso) {
@@ -930,31 +953,30 @@
       const pyAsset = latestValinet.assets.find(a => /\.zip$/i.test(a.name));
       const btns = [];
       const zapSvg = uiIcon('zap', 'ui-icon-xs');
-      const dlSvg = uiIcon('download', 'ui-icon-xs');
       if (exeAsset) {
         const safeRaw = sanitizeHttpUrl(exeAsset.url);
-        const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-        const isRelayed = href !== safeRaw;
-        const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span>` : `${dlSvg}<span>下载 · Windows 安装器 (.exe)</span>`;
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${labelHtml}</a>${original}</span>`);
+        const relayed = getDownloadHref(safeRaw);
+        const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
+        if (href && href !== '#') {
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span></a></span>`);
+        }
       }
       if (pyAsset) {
         const safeRaw = sanitizeHttpUrl(pyAsset.url);
-        const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-        const isRelayed = href !== safeRaw;
-        const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转 · Python 版</span>` : `${dlSvg}<span>下载 · Python 版</span>`;
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${labelHtml}</a>${original}</span>`);
+        const relayed = getDownloadHref(safeRaw);
+        const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
+        if (href && href !== '#') {
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Python 版</span></a></span>`);
+        }
       }
       if (!btns.length) {
         latestValinet.assets.slice(0, 2).forEach((a, i) => {
           const safeRaw = sanitizeHttpUrl(a.url);
-          const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-          const isRelayed = href !== safeRaw;
-          const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-          const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转` : `${dlSvg}<span>下载`;
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${labelHtml} · ${escapeHtml(a.name)}</span></a>${original}</span>`);
+          const relayed = getDownloadHref(safeRaw);
+          const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
+          if (href && href !== '#') {
+            btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · ${escapeHtml(a.name)}</span></a></span>`);
+          }
         });
       }
       btns.push('<a class="dl-btn secondary" href="#changelog">全部版本</a>');
@@ -1136,15 +1158,18 @@
         ? `<span class="release-summary">${escapeHtml(rawSummary)}</span>`
         : '';
 
-      const assetsHtml = (rel.assets && rel.assets.length)
-        ? `<div class="asset-bar">${rel.assets.map(a => {
-            const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
-            const safeRaw = sanitizeHttpUrl(a.url);
-            const downloadHref = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-            const fallback = downloadHref !== safeRaw ? ` <a class="asset-fallback" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-            const relayBadge = downloadHref !== safeRaw ? '<span class="relay-label">CF 中转</span>' : '';
-            return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">${uiIcon('download', 'ui-icon-xs')}<span>${escapeHtml(a.name)}${sz}</span>${relayBadge}</a>${fallback}</span>`;
-          }).join('')}</div>`
+      const relayedAssets = (rel.assets || [])
+        .map(a => {
+          const safeRaw = sanitizeHttpUrl(a.url);
+          const relayed = getDownloadHref(safeRaw);
+          const downloadHref = relayed ? sanitizeHttpUrl(relayed, true) : '';
+          if (!downloadHref || downloadHref === '#') return '';
+          const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
+          return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">${uiIcon('download', 'ui-icon-xs')}<span>${escapeHtml(a.name)}${sz}</span><span class="relay-label">CF 中转</span></a></span>`;
+        })
+        .filter(Boolean);
+      const assetsHtml = relayedAssets.length
+        ? `<div class="asset-bar">${relayedAssets.join('')}</div>`
         : '';
 
       const changeItems = rel.changes || [];

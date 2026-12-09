@@ -17,7 +17,7 @@ const RELEASE_REPOS = new Set([
 ]);
 
 const SAFE_SEGMENT = /^[A-Za-z0-9._-]{1,180}$/;
-const RELEASE_ASSET = /^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i;
+const RELEASE_ASSET = /^[A-Za-z0-9._-]{1,180}\.(exe|zip|txt)$/i;
 const COMMUNITY_ATTACHMENT_PATH = '/download/community/UPD01234.bin.txt';
 const COMMUNITY_ATTACHMENT_URL =
   'https://github.com/user-attachments/files/35550208/UPD01234.bin.txt';
@@ -87,8 +87,8 @@ app.use('/download', async (req, res) => {
     return sendPlainText(
       res,
       isTimeout
-        ? 'GitHub 下载请求超时，请稍后重试或使用页面上的 GitHub 原始地址。'
-        : 'GitHub 暂时无法连接，请稍后重试或使用页面上的 GitHub 原始地址。',
+        ? '中转下载请求超时，请稍后重试。'
+        : '中转下载服务暂时无法连接，请稍后重试。',
       isTimeout ? 504 : 502,
       { 'cache-control': 'no-store' }
     );
