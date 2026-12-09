@@ -77,7 +77,7 @@ def classify_change_type(line: str) -> str:
     return "chg"
 
 
-def parse_body_to_changes(body: str, max_items: int = 12) -> list:
+def parse_body_to_changes(body: str) -> list:
     if not body:
         return [{"type": "chg", "html": "上游未附带文字更新说明，请点击版本号前往 GitHub 查看详情。"}]
 
@@ -99,15 +99,10 @@ def parse_body_to_changes(body: str, max_items: int = 12) -> list:
         return [{"type": "chg", "html": html.escape(body.strip()[:400])}]
 
     items = []
-    for line in lines[:max_items]:
+    for line in lines:
         items.append({
             "type": classify_change_type(line),
             "html": html.escape(line),
-        })
-    if len(lines) > max_items:
-        items.append({
-            "type": "chg",
-            "html": f"其余 {len(lines) - max_items} 条细项请点击上方版本链接前往 GitHub Release 原文查看。",
         })
     return items
 
@@ -126,9 +121,9 @@ def optional_llm_summarize(tag: str, repo_label: str, body: str):
 
     prompt = (
         f"你是宝马 NBT CarPlay 中文教程维护者。请把下面 {repo_label} 新版本 {tag} 的英文更新日志"
-        "提炼翻译为简洁准确的中文，返回严格 JSON 对象（不要 markdown 代码块），格式：\n"
+        "翻译为简洁准确的中文，必须逐条保留原始更新日志的所有有效条目，不得省略、合并或总结条目；返回严格 JSON 对象（不要 markdown 代码块），格式：\n"
         '{"summary": "一句话中文总览（25字内）", "changes": [{"type": "new|fix|chg", "html": "中文条目，可含 <strong> 和 <code>"}]}\n'
-        "最多输出 6 条最核心的变更。\n\n原文：\n" + body[:6000]
+        "changes 数组应与原文条目一一对应，并按原顺序输出。\n\n原文：\n" + body
     )
 
     payload = json.dumps({
@@ -240,8 +235,11 @@ def sync(dry_run: bool = False, validate_only: bool = False) -> int:
             llm_result = optional_llm_summarize(tag, repo_cfg["label"], body)
             if llm_result:
                 summary = llm_result["summary"]
-                changes = llm_result["changes"]
-                extra_tags = ["自动增量同步 · AI 译"]
+                if len(llm_result["changes"]) == len(changes):
+                    changes = llm_result["changes"]
+                    extra_tags = ["自动增量同步 · AI 译"]
+                else:
+                    print(f"[WARN] Translation returned {len(llm_result['changes'])} of {len(changes)} lines for {tag}; keeping all original lines.", file=sys.stderr)
 
             entry = {
                 "id": rel_id,

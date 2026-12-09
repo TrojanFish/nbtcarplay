@@ -976,6 +976,21 @@
       margin-bottom: 0;
     }
 
+    .change-extra[hidden] { display: none !important; }
+    .changes-toggle {
+      margin: 4px 0 0 22px;
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .changes-toggle:hover { border-color: var(--accent); background: var(--primary-light); }
+
     .chg-badge {
       flex-shrink: 0;
       font-size: 11px;
@@ -2241,8 +2256,8 @@
 
       <!-- Section 9: Feature Matrix & Known Limitations -->
       <section id="feature-status" class="card">
-        <h2><span class="step-badge">09</span> 功能正常清单与已知限制（基于 valinet 12.08.15+ 最新架构）</h2>
-        <p>以下清单汇总了截至当前架构已验证正常的功能以及仍存在的硬件/已知限制：</p>
+        <h2><span class="step-badge">09</span> 功能正常清单与已知限制（人工核验快照）</h2>
+        <p>此表依据 <code>valinet 12.08.15+</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
 
         <div class="table-wrap">
           <table>
@@ -2511,14 +2526,10 @@
       if (!lines.length) {
         return [{ type: 'chg', html: escapeHtml(body.trim().slice(0, 360)) }];
       }
-      const items = lines.slice(0, 10).map(line => ({
+      return lines.map(line => ({
         type: classifyChangeType(line),
         html: escapeHtml(line)
       }));
-      if (lines.length > 10) {
-        items.push({ type: 'chg', html: `其余 ${lines.length - 10} 条变动请点击上方版本链接查看原文。` });
-      }
-      return items;
     }
 
     function getMergedReleases() {
@@ -2596,10 +2607,17 @@
             }).join('')}</div>`
           : '';
 
-        const changesHtml = (rel.changes || []).map(c => {
+        const changeItems = rel.changes || [];
+        const visibleChangeCount = 10;
+        const changesHtml = changeItems.map((c, changeIndex) => {
           const b = badgeMap[c.type] || badgeMap.chg;
-          return `<li><span class="chg-badge ${b.cls}">${b.text}</span><span>${c.html}</span></li>`;
+          const extraClass = changeIndex >= visibleChangeCount ? ' class="change-extra" hidden' : '';
+          return `<li${extraClass}><span class="chg-badge ${b.cls}">${b.text}</span><span>${c.html}</span></li>`;
         }).join('');
+        const hiddenChangeCount = Math.max(0, changeItems.length - visibleChangeCount);
+        const changesToggle = hiddenChangeCount
+          ? `<button class="changes-toggle" type="button" aria-expanded="false" data-hidden-count="${hiddenChangeCount}">展开其余 ${hiddenChangeCount} 条变动</button>`
+          : '';
 
         return `
           <div class="${itemCls}">
@@ -2614,6 +2632,7 @@
             </div>
             ${assetsHtml}
             <ul class="change-list">${changesHtml}</ul>
+            ${changesToggle}
           </div>
         `;
       }).join('');
@@ -2754,6 +2773,17 @@
         setLoading(false);
       }
     }
+
+    // Expand/collapse the full change list per release.
+    document.addEventListener('click', event => {
+      const button = event.target.closest('.changes-toggle');
+      if (!button) return;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.closest('.release-item').querySelectorAll('.change-extra').forEach(item => { item.hidden = !open; });
+      const count = button.dataset.hiddenCount;
+      button.textContent = open ? '收起扩展变动' : `展开其余 ${count} 条变动`;
+    });
 
     // Filter pills
     document.querySelectorAll('#repo-filters .filter-btn').forEach(btn => {
