@@ -976,7 +976,7 @@
       margin-bottom: 0;
     }
 
-    .change-extra[hidden] { display: none !important; }
+    .change-list[hidden] { display: none !important; }
     .changes-toggle {
       margin: 4px 0 0 22px;
       padding: 4px 9px;
@@ -990,6 +990,7 @@
       cursor: pointer;
     }
     .changes-toggle:hover { border-color: var(--accent); background: var(--primary-light); }
+    .changes-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     .chg-badge {
       flex-shrink: 0;
@@ -2507,28 +2508,55 @@
 
     function classifyChangeType(line) {
       const low = line.toLowerCase();
-      if (/(fix|bug|crash|hang|dead|eliminate|hiccup|repair)/.test(low)) return 'fix';
+      if (/(fix|bug|crash|hang|dead|eliminate|hiccup|repair|shutdown|stop idle)/.test(low)) return 'fix';
       if (/(add|new|support|enable|introduce)/.test(low)) return 'new';
       return 'chg';
+    }
+
+    function renderInlineMarkdown(source) {
+      return escapeHtml(source)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     }
 
     function parseRawBodyToChanges(body) {
       if (!body || !body.trim()) {
         return [{ type: 'chg', html: '上游未附带文字更新说明，请点击版本号前往 GitHub 查看详情。' }];
       }
-      const lines = body
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(l => l && !l.startsWith('#'))
-        .map(l => l.replace(/^[-*•]\s+/, '').replace(/^[0-9a-f]{7,10}\s+/, ''))
-        .filter(l => l.length >= 4);
+      const sourceLines = body.split(/\r?\n/);
+      const sectionStart = sourceLines.findIndex(line => /^\s{0,3}#{0,6}\s*(?:changes since|what'?s changed|changelog)\b/i.test(line));
+      const selectedLines = sectionStart >= 0 ? sourceLines.slice(sectionStart + 1) : sourceLines;
+      const hasBullets = selectedLines.some(line => /^\s*[-*+]\s+/.test(line));
+      const lines = [];
+      let inCodeFence = false;
+      let current = '';
+      for (const raw of selectedLines) {
+        const line = raw.trim();
+        if (/^```/.test(line)) { inCodeFence = !inCodeFence; continue; }
+        if (inCodeFence || !line) continue;
+        if (/^#{1,6}\s/.test(line) && sectionStart >= 0) break;
+        const bullet = line.match(/^[-*+]\s+(.+)$/);
+        if (bullet) {
+          if (current) lines.push(current);
+          current = bullet[1].trim()
+            .replace(/^\[[0-9a-f]{7,10}\]\(https?:\/\/[^)]+\)\s*/i, '')
+            .replace(/^[0-9a-f]{7,10}\s+/i, '');
+        } else if (current && raw.match(/^\s{2,}\S/)) {
+          current += ` ${line}`;
+        } else if (sectionStart < 0 && !hasBullets && !/^#{1,6}\s/.test(line) && line.length >= 4) {
+          if (current) lines.push(current);
+          current = line;
+        }
+      }
+      if (current) lines.push(current);
 
       if (!lines.length) {
         return [{ type: 'chg', html: escapeHtml(body.trim().slice(0, 360)) }];
       }
       return lines.map(line => ({
         type: classifyChangeType(line),
-        html: escapeHtml(line)
+        html: renderInlineMarkdown(line)
       }));
     }
 
@@ -2608,15 +2636,12 @@
           : '';
 
         const changeItems = rel.changes || [];
-        const visibleChangeCount = 10;
-        const changesHtml = changeItems.map((c, changeIndex) => {
+        const changesHtml = changeItems.map(c => {
           const b = badgeMap[c.type] || badgeMap.chg;
-          const extraClass = changeIndex >= visibleChangeCount ? ' class="change-extra" hidden' : '';
-          return `<li${extraClass}><span class="chg-badge ${b.cls}">${b.text}</span><span>${c.html}</span></li>`;
+          return `<li><span class="chg-badge ${b.cls}">${b.text}</span><span>${c.html}</span></li>`;
         }).join('');
-        const hiddenChangeCount = Math.max(0, changeItems.length - visibleChangeCount);
-        const changesToggle = hiddenChangeCount
-          ? `<button class="changes-toggle" type="button" aria-expanded="false" data-hidden-count="${hiddenChangeCount}">展开其余 ${hiddenChangeCount} 条变动</button>`
+        const changesToggle = changeItems.length
+          ? `<button class="changes-toggle" type="button" aria-expanded="false" aria-controls="release-changes-${idx}">查看全部 ${changeItems.length} 条变更</button>`
           : '';
 
         return `
@@ -2631,7 +2656,7 @@
               <span class="release-summary">${escapeHtml(rel.summary || '')}</span>
             </div>
             ${assetsHtml}
-            <ul class="change-list">${changesHtml}</ul>
+            <ul class="change-list" id="release-changes-${idx}" hidden>${changesHtml}</ul>
             ${changesToggle}
           </div>
         `;
@@ -2780,9 +2805,10 @@
       if (!button) return;
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      button.closest('.release-item').querySelectorAll('.change-extra').forEach(item => { item.hidden = !open; });
-      const count = button.dataset.hiddenCount;
-      button.textContent = open ? '收起扩展变动' : `展开其余 ${count} 条变动`;
+      const list = document.getElementById(button.getAttribute('aria-controls'));
+      if (list) list.hidden = !open;
+      const count = list ? list.children.length : 0;
+      button.textContent = open ? '收起变更日志' : `查看全部 ${count} 条变更`;
     });
 
     // Filter pills

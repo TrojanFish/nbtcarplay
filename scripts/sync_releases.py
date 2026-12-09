@@ -70,7 +70,7 @@ def parse_iso(ts: str) -> datetime.datetime:
 
 def classify_change_type(line: str) -> str:
     low = line.lower()
-    if any(k in low for k in ["fix", "bug", "crash", "hang", "dead", "eliminate", "hiccup", "repair", "修复", "解决"]):
+    if any(k in low for k in ["fix", "bug", "crash", "hang", "dead", "eliminate", "hiccup", "repair", "clean shutdown", "stop idle", "修复", "解决"]):
         return "fix"
     if any(k in low for k in ["add", "new", "support", "enable", "introduce", "新增", "支持"]):
         return "new"
@@ -81,28 +81,53 @@ def parse_body_to_changes(body: str) -> list:
     if not body:
         return [{"type": "chg", "html": "上游未附带文字更新说明，请点击版本号前往 GitHub 查看详情。"}]
 
+    raw_lines = body.splitlines()
+    section_start = next((i for i, line in enumerate(raw_lines)
+                          if re.match(r"^\s{0,3}#{0,6}\s*(?:changes since|what'?s changed|changelog)\b", line, re.I)), -1)
+    source_lines = raw_lines[section_start + 1:] if section_start >= 0 else raw_lines
+    has_bullets = any(re.match(r"^\s*[-*+]\s+", line) for line in source_lines)
     lines = []
-    for raw in body.splitlines():
-        s = raw.strip()
-        if not s:
+    in_code_fence = False
+    current = ""
+    for raw in source_lines:
+        stripped = raw.strip()
+        if stripped.startswith("```"):
+            in_code_fence = not in_code_fence
             continue
-        if s.startswith("#"):
+        if in_code_fence or not stripped:
             continue
-        # Strip leading markdown bullet or commit hash
-        s_clean = re.sub(r"^[-*•]\s+", "", s)
-        s_clean = re.sub(r"^[0-9a-f]{7,10}\s+", "", s_clean)
-        if len(s_clean) < 4:
-            continue
-        lines.append(s_clean)
+        if section_start >= 0 and re.match(r"^#{1,6}\s", stripped):
+            break
+        bullet = re.match(r"^[-*+]\s+(.+)$", stripped)
+        if bullet:
+            if current:
+                lines.append(current)
+            current = bullet.group(1).strip()
+            current = re.sub(r"^\[[0-9a-f]{7,10}\]\(https?://[^)]+\)\s*", "", current, flags=re.I)
+            current = re.sub(r"^[0-9a-f]{7,10}\s+", "", current, flags=re.I)
+        elif current and raw[:1].isspace():
+            current += " " + stripped
+        elif section_start < 0 and not has_bullets and not re.match(r"^#{1,6}\s", stripped):
+            if current:
+                lines.append(current)
+            current = stripped
+    if current:
+        lines.append(current)
 
     if not lines:
         return [{"type": "chg", "html": html.escape(body.strip()[:400])}]
+
+    def render_inline_markdown(text: str) -> str:
+        escaped = html.escape(text)
+        escaped = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', escaped)
+        escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+        return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
 
     items = []
     for line in lines:
         items.append({
             "type": classify_change_type(line),
-            "html": html.escape(line),
+            "html": render_inline_markdown(line),
         })
     return items
 
