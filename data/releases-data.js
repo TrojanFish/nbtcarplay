@@ -30,12 +30,12 @@ window.NBT_RELEASES_DATA = {
       "tag": "v2026.12.08.16-8b619f46",
       "publishedAt": "2026-12-08T23:49:45Z",
       "prerelease": false,
-      "curated": false,
-      "autoAdded": true,
+      "curated": true,
+      "autoAdded": false,
       "extraTags": [
-        "自动增量同步"
+        "内置一键安装器"
       ],
-      "summary": "2026.12.08.16-8b619f46",
+      "summary": "默认回归 1280×480 点对点硬解、修复无线配对卡死与空闲 MOST 轮询",
       "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.08.16-8b619f46",
       "assets": [
         {
@@ -56,27 +56,27 @@ window.NBT_RELEASES_DATA = {
       ],
       "changes": [
         {
-          "type": "fix",
-          "html": "Plugin / nbt_knob: clean shutdown in destroy() and stop idle MOST polling"
+          "type": "chg",
+          "html": "<strong>原地重配 H.264 硬解流 &amp; 默认回归原生 1280×480</strong>：<code>nbt_decoder</code> 支持直接原地重配硬件 H.264 视频流，CarPlay 默认回归原厂点对点 <code>1280×480</code> 分辨率。"
         },
         {
           "type": "fix",
-          "html": "CarPlay: fix SRP-6a leading-zero proof mismatch and wireless pairing-failure hang"
+          "html": "<strong>修复无线 CarPlay 配对卡死</strong>：修复 <code>SRP-6a</code> 前导零校验不匹配导致的认证失败，并消除无线配对失败后的界面卡死问题。"
+        },
+        {
+          "type": "fix",
+          "html": "<strong>清理退出与停止空闲总线轮询</strong>：在 <code>Plugin / nbt_knob</code> 的 <code>destroy()</code> 中完善安全退出流程，并停止空闲状态下的 MOST 总线轮询。"
         },
         {
           "type": "new",
-          "html": "build_all: add --slot a|b option for --install"
-        },
-        {
-          "type": "chg",
-          "html": "nbt_decoder: reconfigure hardware H.264 stream in-place; default CarPlay to native 1280x480"
+          "html": "<strong>安装器支持手动指定槽位</strong>：<code>build_all --install</code> 新增 <code>--slot a|b</code> 参数，可按需直接写入 Slot A 或 Slot B。"
         }
       ]
     },
     {
       "id": "valinet:v2026.12.08.15-100c12bd",
       "repoId": "valinet",
-      "repoLabel": "valinet 最新主线",
+      "repoLabel": "valinet 主线",
       "tag": "v2026.12.08.15-100c12bd",
       "publishedAt": "2026-12-08T15:00:00Z",
       "prerelease": false,

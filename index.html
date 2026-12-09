@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宝马原厂 NBT 主机安装与更新有线 CarPlay 完整教程</title>
+  <title>宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程</title>
   <meta name="description" content="无需外接解码盒，通过 ENET 线与 SSH 为宝马原厂 NBT（NEXT 地图）主机部署 1280×480 点对点 60fps 有线 CarPlay / Android Auto，支持免蓝牙 USB 独立音频、A/B 双槽位无缝回滚与 U 盘免电脑救砖。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="宝马原厂 NBT 主机安装与更新有线 CarPlay 完整教程" />
+  <meta property="og:title" content="宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程" />
   <meta property="og:description" content="涵盖主机鉴别、valinet / JayJay3071 分支选型、SSH 解锁、一键安装、A/B 双槽位回滚与 U 盘免电脑救砖的全流程中文实操指南。" />
   <meta name="theme-color" content="#0f4c81" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b111a" media="(prefers-color-scheme: dark)" />
@@ -36,7 +36,7 @@
         <span class="topbar-meta">
           <span id="topbar-checklist-stat">准备 0/5</span>
           <span class="topbar-meta-sep" aria-hidden="true">·</span>
-          <span>归档 <span id="topbar-sync-time">加载中...</span></span>
+          <span title="北京时间 (UTC+8)">归档 <span id="topbar-sync-time">加载中...</span></span>
         </span>
       </div>
       <div class="topbar-right">
@@ -115,7 +115,7 @@
       <section class="hero">
         <div class="hero-top">
           <div class="hero-badges">
-            <span class="hero-badge" id="hero-latest-badge">同步 valinet v2026.12.08.15-100c12bd &amp; JayJay3071 v2026.12.08</span>
+            <span class="hero-badge" id="hero-latest-badge">同步 valinet v2026.12.08.16-8b619f46 &amp; JayJay3071 v2026.12.08</span>
             <span class="live-pill" id="live-status-pill" aria-live="polite">本地归档已就绪</span>
           </div>
           <div class="hero-actions">
@@ -124,11 +124,11 @@
           </div>
         </div>
 
-        <h1>宝马原厂 NBT 主机安装与更新有线 CarPlay 完整教程</h1>
+        <h1>宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程</h1>
         <p class="hero-desc">无需加装外接解码盒，通过 ENET 线与 SSH 直接部署至原厂 NBT 主机，复用扶手箱原车 USB 口与内置苹果认证芯片，实现 1280×480 点对点 60fps 全屏有线 CarPlay / Android Auto、免蓝牙 USB 独立音频、A/B 双槽位无缝回滚与 U 盘免电脑救砖。</p>
 
         <div class="hero-specs">
-          <span class="spec-pill" id="hero-latest-pill">最新推荐：valinet v2026.12.08.15</span>
+          <span class="spec-pill" id="hero-latest-pill">最新推荐：valinet v2026.12.08.16-8b619f46</span>
           <span class="spec-pill">适用主机：原厂 NBT（NEXT 地图）</span>
           <span class="spec-pill"><span class="spec-label">默认 IP：</span><code>169.254.199.99</code> <button class="spec-copy" type="button" data-copy="169.254.199.99">复制</button></span>
           <span class="spec-pill"><span class="spec-label">默认密码：</span><code>ts&amp;SK412</code> <button class="spec-copy" type="button" data-copy="ts&SK412">复制</button></span>
@@ -137,12 +137,12 @@
         <!-- Instant Download Bar (Updated dynamically from releases-data.js / Live API) -->
         <div class="quick-dl-bar" id="hero-quick-dl">
           <div class="quick-dl-info">
-            <span class="quick-dl-title" id="quick-dl-title">推荐下载：valinet v2026.12.08.15-100c12bd（内置一键安装器）</span>
+            <span class="quick-dl-title" id="quick-dl-title">推荐下载：valinet v2026.12.08.16-8b619f46（内置一键安装器）</span>
             <span class="quick-dl-sub" id="quick-dl-sub">支持 A/B 双槽位回滚与 U 盘救砖 · 全部安装包与补丁统一走 Cloudflare 中转加速下载</span>
           </div>
           <div class="quick-dl-links" id="quick-dl-links">
-            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="/download/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Windows 安装器 (.exe)</span></a></span>
-            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="/download/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Python 版</span></a></span>
+            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="/download/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46.exe"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Windows 安装器 (.exe)</span></a></span>
+            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="/download/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46-python.zip"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Python 版</span></a></span>
             <a class="dl-btn secondary" href="#changelog">全部版本</a>
           </div>
         </div>
@@ -199,7 +199,7 @@
       <section id="prep" class="card">
         <h2><span class="step-badge">01</span> 主机鉴别、分支选型与安全红线</h2>
 
-        <h3>先确认车机型号</h3>
+        <h3>第一步：确认车机型号</h3>
         <p>进入车机 <strong>导航（Navigation）→ 按下 iDrive 旁边的 OPTION 键 → 导航系统版本（Navigation system version）</strong>，点击下方对应关键词快速自检：</p>
 
         <div class="unit-checker">
@@ -260,7 +260,7 @@
             <div class="branch-head">
               <div class="branch-name">valinet/nbt-android-auto</div>
               <div class="branch-ver-row">
-                <code id="table-valinet-ver">v2026.12.08.15-100c12bd</code>
+                <code id="table-valinet-ver">v2026.12.08.16-8b619f46</code>
                 <span class="status-pill status-ok">最新旗舰 · 首推</span>
               </div>
             </div>
@@ -291,7 +291,7 @@
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">注：早期针对 <code>12.04.13</code> 修复倒车影像崩溃的衍生分支 <code>Kammelleon/NBT-CarPlay</code> 现已被 <code>valinet 12.08.15+</code> 覆盖；如遇极少数兼容问题，可在 <a href="#links">第 08 节</a> 查看其备用仓库链接。</p>
 
         <div class="checklist-head">
-          <h3>动手前准备清单 <span id="checklist-progress" class="status-pill status-exp" aria-live="polite">0 / 5 完成</span></h3>
+          <h3>第三步：动手前准备清单 <span id="checklist-progress" class="status-pill status-exp" aria-live="polite">0 / 5 完成</span></h3>
           <button class="checklist-reset-btn" id="checklist-reset" type="button" hidden>重置清单</button>
         </div>
         <div class="checklist-progress-wrap" aria-hidden="true">
@@ -558,7 +558,7 @@
         </div>
 
         <div class="section-body" id="ssh-verify-body">
-          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code>169.254.x.x</code>（若连不上，手动设静态 IP <code>169.254.199.90</code>，掩码 <code>255.255.0.0</code>，网关留空）。在终端执行下方对应端口命令：</p>
+          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code>169.254.x.x</code>（若连不上，手动设静态 IP <code>169.254.199.90</code>，掩码 <code>255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
 
           <div class="ssh-port-card highlighted" data-port-card="22">
             <div class="ssh-port-head">
@@ -622,14 +622,14 @@
           <summary>macOS / Linux / Win11 拦截 .exe / 安卓手机 Termux 运行 Python 版指南</summary>
           <div class="disclosure-body">
             <ul>
-              <li><strong>macOS / Linux / Win11 拦截 .exe</strong>：下载并解压 <code>NBT-AndroidAuto-Installer-*-python.zip</code>，运行命令安装依赖并启动（<strong>必须锁定 <code>paramiko 3.x</code></strong>，4.0+ 不兼容 NBT 老旧 <code>ssh-rsa</code>）：</li>
+              <li><strong>macOS / Linux / Win11 拦截 .exe</strong>：请先确认电脑已安装 <strong>Python 3</strong>，下载并解压 <code>NBT-AndroidAuto-Installer-*-python.zip</code>，在终端运行命令安装依赖并启动（<strong>必须锁定 <code>paramiko 3.x</code></strong>，4.0+ 不兼容 NBT 老旧 <code>ssh-rsa</code>）：</li>
             </ul>
             <div class="code-box">
               <code>pip3 install "paramiko&gt;=3.4,&lt;4" &amp;&amp; python3 nbt_aa_installer.py</code>
               <button class="copy-btn" type="button" data-copy='pip3 install "paramiko>=3.4,<4" && python3 nbt_aa_installer.py'>复制</button>
             </div>
             <ul>
-              <li><strong>无笔记本替代方案</strong>：可用<strong>安卓手机 + Type-C 转 RJ45 网口 + ENET 线</strong>，在 Termux 中运行上述 Python 版安装器。</li>
+              <li><strong>无笔记本替代方案</strong>：可用<strong>安卓手机 + Type-C 转 RJ45 网口 + ENET 线</strong>，在 Termux 中先执行 <code>pkg install python openssh</code>，再运行上述 Python 版安装器。</li>
             </ul>
           </div>
         </details>
@@ -704,7 +704,7 @@
             <ol class="steps">
               <li>
                 <span class="step-title">先执行卸载（Uninstall）</span>
-                无需重开 SSH。车辆通电并连好 ENET 线，用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP、端口与密码后，点击 <strong>Uninstall</strong> 清理旧版文件。
+                无需重开 SSH。车辆通电并连好 ENET 线，用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP <code>169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code>ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button> 后，点击 <strong>Uninstall</strong> 清理旧版文件。
                 <div class="step-verify">验证：日志提示旧版程序与插件清理完毕。</div>
               </li>
               <li>
@@ -713,7 +713,7 @@
               </li>
               <li>
                 <span class="step-title">用新版安装器点击 Install / Update</span>
-                确认主机完全开机且 ENET 仍保持连接后，打开目标新版安装器（如 <code>valinet 2026.12.08.15+</code>），点击 <strong>Install / Update</strong> 写入全新版本。
+                确认主机完全开机且 ENET 仍保持连接后，打开目标新版安装器（如 <code>valinet 2026.12.08.16+</code> 或 <code>JayJay 12.08</code>），填入上述 IP、端口与密码后点击 <strong>Install / Update</strong> 写入全新版本。
               </li>
               <li>
                 <span class="step-title">第二次重启 NBT 主机并重新授权</span>
@@ -727,7 +727,11 @@
       <!-- Section 06: Usage & Pitfalls -->
       <section id="usage" class="card">
         <h2><span class="step-badge">06</span> 新版高级设置与使用避坑</h2>
-        <p><code>valinet v2026.12.08.15+</code> 大幅扩充了车机端 <code>Settings → Advanced</code> 菜单（顶部灰字提示：<strong>带 <code>*</code> 号的选项需重启主机后生效</strong>），常用调优与避坑要点如下：</p>
+        <div class="callout callout-info" id="usage-branch-note" hidden>
+          <span class="callout-title">当前已选 JayJay3071 分支 · 设置项差异说明</span>
+          <p style="margin-bottom:0;">下方 <code>-24..+24 dB</code> 音频增益、CarPlay 夜间模式、长按 <code>BACK</code> 呼出、A/B 双槽位及 U 盘 <code>disable_aacp.txt</code> 均属 <strong>valinet 12.08.15+</strong> 专属；<strong>JayJay3071 v2026.12.08</strong>（基于 <code>12.04.13</code>）请从 <strong>ConnectedDrive</strong> 进入，并独享仪表盘苹果地图环岛/车道引导与中控实体切歌键。</p>
+        </div>
+        <p><code>valinet v2026.12.08.15+</code>（最新 <code>12.08.16</code>）大幅扩充了车机端 <code>Settings → Advanced</code> 菜单（顶部灰字提示：<strong>带 <code>*</code> 号的选项需重启主机后生效</strong>），常用调优与避坑要点如下：</p>
 
         <div class="tips-grid">
           <div class="tip-item">
@@ -736,7 +740,7 @@
           </div>
           <div class="tip-item">
             <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>日夜主题、画面与 DPI 调节</span></h4>
-            <p><code>Advanced → Color scheme</code> 支持为 <strong>CarPlay 和 Android Auto 双双开启自动/白天/夜间模式</strong>。CarPlay/AA 默认统一匹配 1280×720 流可无缝切换免重启；如偏好旧版清晰度/比例，可勾 <code>Use legacy 480p video in CarPlay *</code>；Android Auto 另支持 <code>DPI</code> 滑块调节界面缩放。<em>（注：改带 <code>*</code> 分辨率或软硬解后务必重启系统才出图。）</em></p>
+            <p><code>Advanced → Color scheme</code> 支持为 <strong>CarPlay 和 Android Auto 双双开启自动/白天/夜间模式</strong>。<code>12.08.16+</code> 升级了硬解流原地重配置，CarPlay 默认回归原厂点对点 <strong>1280×480</strong> 且与 AA 切换免重启；同时仍保留 <code>Use legacy 480p video in CarPlay *</code> 及 Android Auto <code>DPI</code> 滑块调节。<em>（注：改带 <code>*</code> 分辨率或软硬解后务必重启系统才出图。）</em></p>
           </div>
           <div class="tip-item">
             <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></span><span>快捷键、自动启动与续播</span></h4>
@@ -796,7 +800,7 @@
       <!-- Section 09: Feature Matrix & Known Limitations -->
       <section id="feature-status" class="card">
         <h2><span class="step-badge">09</span> 功能正常清单与已知限制（人工核验快照）</h2>
-        <p>此表依据 <code>valinet 12.08.15+</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
+        <p>此表依据 <code>valinet 12.08.15+ / 12.08.16</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
 
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
@@ -816,7 +820,7 @@
               <tr>
                 <td><strong>高清画质、硬解与无重启切流</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>1280×480 点对点清晰全屏（最高 60fps 硬件解码）；CarPlay 匹配 AA 1280×720 流可免重启切换；支持 800×480 分屏、<code>Legacy 480p *</code> 及 AA 自定义 DPI；FPS 浮层同步显示解码分辨率。</td>
+                <td><code>12.08.16+</code> 支持硬解 H.264 流原地重配，CarPlay 默认点对点 <strong>1280×480</strong> 全屏（最高 60fps 硬件解码）且与 AA 切换免重启；支持 800×480 分屏、<code>Legacy 480p *</code> 及 AA 自定义 DPI；FPS 浮层同步显示解码分辨率。</td>
               </tr>
               <tr>
                 <td><strong>免蓝牙 USB 音源与音质增强</strong></td>
@@ -938,7 +942,7 @@
       </section>
 
       <footer>
-        <p><strong>实测环境说明：</strong><code>valinet v2026.12.08.15-100c12bd</code> 已在 <strong>BMW NBT Emulator</strong> 与实车 <strong><code>NBT_H14163B</code>（Road Map EUROPE Next 2013-1）</strong> 完成测试；<code>JayJay3071 v2026.12.08</code>（Pre-release）主要在 2014 F07 / F30 实车与 QNX 虚拟机完成验证。刷机存在一定风险，请核对主机型号与车辆供电后谨慎操作。</p>
+        <p><strong>实测环境说明：</strong><code>valinet v2026.12.08.15-100c12bd</code>（及后续增量修复版 <code>v2026.12.08.16-8b619f46</code>）已在 <strong>BMW NBT Emulator</strong> 与实车 <strong><code>NBT_H14163B</code>（Road Map EUROPE Next 2013-1）</strong> 完成测试基线验证；<code>JayJay3071 v2026.12.08</code>（Pre-release）主要在 2014 F07 / F30 实车与 QNX 虚拟机完成验证。刷机存在一定风险，请核对主机型号与车辆供电后谨慎操作。</p>
         <p><strong>开源协议与非商业声明：</strong>上游项目发行包采用 <strong>PolyForm Noncommercial 1.0.0</strong>（及部分组件 GPLv3）许可，<strong>仅限个人免费学习与非商业使用，严禁商业倒卖、有偿代刷打包或预装盈利</strong>。</p>
         <p><strong>离线查阅提示：</strong>本教程支持完全离线打开，并支持顶部一键切换简体 / 繁体中文（路线配置、准备清单与语言偏好均自动保存在本地）。</p>
       </footer>

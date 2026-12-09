@@ -74,6 +74,7 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
     'qr-zoom-out',
     'qr-zoom-reset',
     'qr-zoom-value',
+    'usage-branch-note',
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Expected element #${id} in index.html`);
@@ -158,7 +159,7 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
       focus() {},
     };
   };
-  const runAppOnHost = (locationObj) => {
+  const runAppOnHost = (locationObj, savedConfig = null) => {
     const elementsById = new Map();
     const getEl = (id) => {
       if (!elementsById.has(id)) elementsById.set(id, makeEl());
@@ -168,7 +169,11 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
     const sandbox = {
       URL,
       CSS: { escape: (s) => String(s) },
-      localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      localStorage: {
+        getItem: (k) => (k === 'nbt_carplay_config_v1' && savedConfig ? JSON.stringify(savedConfig) : null),
+        setItem() {},
+        removeItem() {},
+      },
       navigator: { clipboard: { writeText: async () => {} } },
       Event: class { constructor(type) { this.type = type; } },
       NodeFilter: { SHOW_TEXT: 4 },
@@ -217,6 +222,23 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
             changes: [],
           },
           {
+            id: 'jayjay:v2026.12.08',
+            repoId: 'jayjay',
+            repoLabel: 'JayJay3071',
+            tag: 'v2026.12.08',
+            publishedAt: '2026-12-08T10:00:00Z',
+            summary: '合并免蓝牙架构',
+            url: 'https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.08',
+            assets: [
+              {
+                name: 'NBT-AndroidAuto-Installer-2026.12.08.exe',
+                url: 'https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.12.08/NBT-AndroidAuto-Installer-2026.12.08.exe',
+                sizeMB: 18.61,
+              },
+            ],
+            changes: [],
+          },
+          {
             id: 'valinet:v2026.12.08.15-100c12bd',
             repoId: 'valinet',
             repoLabel: 'valinet 主线',
@@ -242,6 +264,17 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
   assert.match(localQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
   assert.match(localQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
   assert.doesNotMatch(localQuickLinks, /GitHub 原始地址|https:\/\/github\.com\//, 'Quick download bar must only emit relay links');
+  assert.equal(localRun.elementsById.get('topbar-sync-time').textContent, '2026-12-09 16:00', 'Sync time should render consistently in UTC+8');
+  assert.match(localRun.elementsById.get('changelog-sync-meta').textContent, /2026-12-09 16:00 \(UTC\+8\)/);
+  assert.equal(localRun.elementsById.get('usage-branch-note').hidden, true);
+
+  const jayjayRun = runAppOnHost(
+    { protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:3000', href: 'http://localhost:3000/' },
+    { branch: 'jayjay' }
+  );
+  assert.match(jayjayRun.elementsById.get('quick-dl-title').textContent, /JayJay3071 v2026\.12\.08/);
+  assert.match(jayjayRun.elementsById.get('quick-dl-links').innerHTML, /href="\/download\/JayJay3071\/nbt-android-auto\/releases\/download\/v2026\.12\.08\//);
+  assert.equal(jayjayRun.elementsById.get('usage-branch-note').hidden, false);
 
   const changelogHtml = localRun.elementsById.get('changelog-timeline').innerHTML;
   assert.doesNotMatch(changelogHtml, /<span class="release-summary">2026\.12\.08\.16-8b619f46<\/span>/, 'Duplicate version summary should be omitted');
@@ -312,6 +345,7 @@ test('assets/zh-convert.js Simplified/Traditional Chinese conversion, standalone
     '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常'
   );
   assert.equal(api.toTraditional('当前情况与更新日志'), '當前情況與更新日誌');
+  assert.equal(api.toTraditional('定制路线、复用原车接口与控制限制'), '定製路線、複用原車接口與控制限制');
 
   api.setLang('zh-TW', true);
   assert.equal(textNode.nodeValue, '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常');

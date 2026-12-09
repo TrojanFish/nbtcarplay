@@ -59,7 +59,7 @@ git push -u origin main
 
 ## Cloudflare Workers 配置
 
-在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接本仓库，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 将 `/download/*` 路由交给 Worker，其余请求由静态资源绑定提供；`.assetsignore` 排除后台脚本和配置。生产 Worker 已绑定自定义域名 `nbtcarplay.208188.xyz`。Release 中转仅允许本项目配置的上游仓库与文件格式，页面保留 GitHub 原始下载地址备用。
+在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接本仓库，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 将 `/download/*` 路由交给 Worker，其余请求由静态资源绑定提供；`.assetsignore` 排除后台脚本和配置。生产 Worker 已绑定自定义域名 `nbtcarplay.208188.xyz`。Release 中转仅允许本项目配置的上游仓库与文件格式，页面全部安装包与补丁链接统一走中转下载（离线打开页面时自动指向该中转域名）。
 
 Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub Actions 负责版本数据归档和 GitHub Pages；Cloudflare Builds 负责自定义域名上的 Worker 与静态资源部署。不要把 Cloudflare API Token 写进仓库文件。
 

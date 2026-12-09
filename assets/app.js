@@ -200,6 +200,7 @@
   // =====================================================
   const CONFIG_KEY = 'nbt_carplay_config_v1';
   const userConfig = { mode: 'fresh', branch: 'valinet', os: 'win', port: '22', fullView: false };
+  let syncBranchQuickDownload = null;
   try {
     const savedCfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
     Object.assign(userConfig, savedCfg);
@@ -382,6 +383,13 @@
         const node = `<a class="${cls}" href="${step.href}" title="${step.num} ${step.label}${suffix}"><span class="journey-step-num">${step.num}</span><span class="journey-step-label">${step.label}</span></a>`;
         return idx < steps.length - 1 ? `${node}<span class="journey-arrow" aria-hidden="true">→</span>` : node;
       }).join('');
+    }
+    const usageBranchNote = document.getElementById('usage-branch-note');
+    if (usageBranchNote) {
+      usageBranchNote.hidden = userConfig.branch !== 'jayjay';
+    }
+    if (typeof syncBranchQuickDownload === 'function') {
+      syncBranchQuickDownload();
     }
   }
 
@@ -845,12 +853,14 @@
     if (relayed) link.setAttribute('href', relayed);
   });
 
-  function formatShortTime(iso) {
+  function formatShortTime(iso, includeTz = false) {
     if (!iso) return '本地基线';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return iso;
+    const utc8 = new Date(d.getTime() + 8 * 60 * 60 * 1000);
     const pad = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const formatted = `${utc8.getUTCFullYear()}-${pad(utc8.getUTCMonth() + 1)}-${pad(utc8.getUTCDate())} ${pad(utc8.getUTCHours())}:${pad(utc8.getUTCMinutes())}`;
+    return includeTz ? `${formatted} (UTC+8)` : formatted;
   }
 
   function classifyChangeType(line) {
@@ -941,16 +951,28 @@
     return merged;
   }
 
-  function updateQuickDownloadBar(latestValinet) {
-    if (!latestValinet) return;
+  function updateQuickDownloadBar(targetRelease, branchId = 'valinet') {
+    if (!targetRelease) return;
+    const barEl = document.getElementById('hero-quick-dl');
     const titleEl = document.getElementById('quick-dl-title');
+    const subEl = document.getElementById('quick-dl-sub');
     const linksEl = document.getElementById('quick-dl-links');
+    const isJayjay = branchId === 'jayjay';
+    const branchLabel = isJayjay ? 'JayJay3071' : 'valinet';
     if (titleEl) {
-      titleEl.textContent = `推荐下载：valinet ${latestValinet.tag}${latestValinet.isLiveDiscover ? '（实时发现）' : '（内置一键安装器）'}`;
+      const suffix = targetRelease.isLiveDiscover
+        ? '（实时发现）'
+        : (isJayjay ? '（当前已选分支 · Pre-release）' : '（内置一键安装器）');
+      titleEl.textContent = `推荐下载：${branchLabel} ${targetRelease.tag}${suffix}`;
     }
-    if (linksEl && latestValinet.assets && latestValinet.assets.length) {
-      const exeAsset = latestValinet.assets.find(a => /\.exe$/i.test(a.name));
-      const pyAsset = latestValinet.assets.find(a => /\.zip$/i.test(a.name));
+    if (subEl) {
+      subEl.textContent = isJayjay
+        ? '当前已选 JayJay3071 分支 · 含仪表盘环岛/车道引导与连续重启防砖保护 · 统一走 Cloudflare 中转加速下载'
+        : '支持 A/B 双槽位回滚与 U 盘救砖 · 全部安装包与补丁统一走 Cloudflare 中转加速下载';
+    }
+    if (linksEl && targetRelease.assets && targetRelease.assets.length) {
+      const exeAsset = targetRelease.assets.find(a => /\.exe$/i.test(a.name));
+      const pyAsset = targetRelease.assets.find(a => /\.zip$/i.test(a.name));
       const btns = [];
       const zapSvg = uiIcon('zap', 'ui-icon-xs');
       if (exeAsset) {
@@ -970,7 +992,7 @@
         }
       }
       if (!btns.length) {
-        latestValinet.assets.slice(0, 2).forEach((a, i) => {
+        targetRelease.assets.slice(0, 2).forEach((a, i) => {
           const safeRaw = sanitizeHttpUrl(a.url);
           const relayed = getDownloadHref(safeRaw);
           const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
@@ -982,7 +1004,22 @@
       btns.push('<a class="dl-btn secondary" href="#changelog">全部版本</a>');
       linksEl.innerHTML = btns.join('');
     }
+    if (barEl && window.NBT_ZH && window.NBT_ZH.getLang() === 'zh-TW') {
+      window.NBT_ZH.apply(barEl);
+    }
   }
+
+  function updateQuickDownloadForCurrentBranch() {
+    const merged = getMergedReleases();
+    const latestValinet = merged.find(r => r.repoId === 'valinet');
+    const latestJayjay = merged.find(r => r.repoId === 'jayjay');
+    if (userConfig.branch === 'jayjay' && latestJayjay) {
+      updateQuickDownloadBar(latestJayjay, 'jayjay');
+    } else if (latestValinet) {
+      updateQuickDownloadBar(latestValinet, 'valinet');
+    }
+  }
+  syncBranchQuickDownload = updateQuickDownloadForCurrentBranch;
 
   function updateHeaderBadges() {
     const merged = getMergedReleases();
@@ -994,7 +1031,6 @@
       if (pill) pill.textContent = `最新推荐：valinet ${latestValinet.tag}`;
       const tv = document.getElementById('table-valinet-ver');
       if (tv) tv.textContent = latestValinet.tag;
-      updateQuickDownloadBar(latestValinet);
     }
     if (latestJayjay) {
       const tj = document.getElementById('table-jayjay-ver');
@@ -1004,14 +1040,16 @@
       const badge = document.getElementById('hero-latest-badge');
       if (badge) badge.textContent = `同步 valinet ${latestValinet.tag} & JayJay3071 ${latestJayjay.tag}`;
     }
+    updateQuickDownloadForCurrentBranch();
 
-    const syncText = formatShortTime(BASE_DATA.lastSyncedAt);
+    const syncTextCompact = formatShortTime(BASE_DATA.lastSyncedAt, false);
+    const syncTextWithTz = formatShortTime(BASE_DATA.lastSyncedAt, true);
     const sbTime = document.getElementById('sidebar-sync-time');
-    if (sbTime) sbTime.textContent = syncText;
+    if (sbTime) sbTime.textContent = syncTextWithTz;
     const tbTime = document.getElementById('topbar-sync-time');
-    if (tbTime) tbTime.textContent = syncText;
+    if (tbTime) tbTime.textContent = syncTextCompact;
     const clMeta = document.getElementById('changelog-sync-meta');
-    if (clMeta) clMeta.textContent = `最近 Actions 归档：${syncText}（共 ${merged.length} 条记录）`;
+    if (clMeta) clMeta.textContent = `最近 Actions 归档：${syncTextWithTz}（共 ${merged.length} 条记录）`;
   }
 
   let searchQuery = '';
@@ -1382,7 +1420,7 @@
       } else {
         setLiveStatusPill('ok', '已是最新', 'check');
         if (manual) {
-          showLiveBanner('info', `<strong>核对完成：当前页面已是上游最新版本</strong>（检查时间：${formatShortTime(new Date().toISOString())}）。`, 'checkCircle');
+          showLiveBanner('info', `<strong>核对完成：当前页面已是上游最新版本</strong>（检查时间：${formatShortTime(new Date().toISOString(), true)}）。`, 'checkCircle');
         }
       }
     } catch (_) {
