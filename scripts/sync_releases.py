@@ -119,11 +119,29 @@ def parse_body_to_changes(body: str) -> list:
     if not lines:
         return [{"type": "chg", "html": html.escape(body.strip()[:400])}]
 
+    token_re = re.compile(r"`([^`]+)`|\[([^\]]+)\]\((https?://[^\s)]+)\)|\*\*([^*]+)\*\*")
+
     def render_inline_markdown(text: str) -> str:
-        escaped = html.escape(text)
-        escaped = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', escaped)
-        escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
-        return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+        parts = []
+        last = 0
+        for m in token_re.finditer(text):
+            if m.start() > last:
+                parts.append(html.escape(text[last:m.start()]))
+            if m.group(1) is not None:
+                parts.append(f"<code>{html.escape(m.group(1))}</code>")
+            elif m.group(2) is not None and m.group(3) is not None:
+                parsed = urllib.parse.urlparse(m.group(3))
+                if parsed.scheme in {"http", "https"} and parsed.netloc:
+                    safe_href = html.escape(m.group(3), quote=True)
+                    parts.append(f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">{html.escape(m.group(2))}</a>')
+                else:
+                    parts.append(html.escape(m.group(2)))
+            elif m.group(4) is not None:
+                parts.append(f"<strong>{html.escape(m.group(4))}</strong>")
+            last = m.end()
+        if last < len(text):
+            parts.append(html.escape(text[last:]))
+        return "".join(parts)
 
     items = []
     for line in lines:

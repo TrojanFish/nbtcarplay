@@ -40,11 +40,14 @@
         </span>
       </div>
       <div class="topbar-right">
-        <button class="topbar-sync-btn" id="btn-live-topbar" type="button"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>查更新</span></button>
-        <button class="topbar-lang-btn" id="btn-lang-toggle" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文">简 → 繁</button>
-        <button class="topbar-rescue-btn" type="button" data-open-rescue><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>急救</span></button>
-        <a class="topbar-sponsor" href="#sponsor"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg><span>赞赏</span></a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <div class="topbar-dock" role="toolbar" aria-label="快捷工具">
+          <button class="topbar-btn topbar-sync-btn" id="btn-live-topbar" type="button" title="检查 GitHub 上游实时版本"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>查更新</span></button>
+          <button class="topbar-btn topbar-lang-btn" id="btn-lang-toggle" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-lang-label>简 → 繁</span></button>
+          <button class="topbar-btn topbar-rescue-btn" type="button" data-open-rescue title="车机异常或无限重启急救通道"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>急救</span></button>
+          <a class="topbar-btn topbar-coffee" href="#support" title="请作者 Keiyee 喝杯咖啡"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg><span>赞赏</span></a>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button class="topbar-btn topbar-icon-btn theme-toggle-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="read-progress-bar"></div></div>
@@ -64,7 +67,7 @@
     <a href="#links" data-full-title="08 仓库直达链接"><span class="edge-label">链接</span><span class="edge-tick" aria-hidden="true"></span></a>
     <a href="#feature-status" data-full-title="09 功能清单与限制"><span class="edge-label">清单</span><span class="edge-tick" aria-hidden="true"></span></a>
     <a href="#changelog" data-full-title="10 版本演进日志"><span class="edge-label">日志</span><span class="edge-tick" aria-hidden="true"></span></a>
-    <a href="#sponsor" data-full-title="请作者喝杯咖啡（赞赏）"><span class="edge-label">赞赏</span><span class="edge-tick" aria-hidden="true"></span></a>
+    <a href="#support" data-full-title="请作者喝杯咖啡（赞赏）"><span class="edge-label">赞赏</span><span class="edge-tick" aria-hidden="true"></span></a>
   </nav>
 
   <!-- Slide-out Drawer Sidebar (< 1240px) -->
@@ -75,7 +78,7 @@
         <span class="brand-sub" id="sidebar-checklist-stat">准备清单 0/5</span>
       </div>
       <div class="sidebar-header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button class="icon-btn theme-toggle-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
         <button class="icon-btn" id="toc-close" type="button" aria-label="关闭目录"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
     </div>
@@ -91,12 +94,12 @@
       <li><a href="#links"><span class="toc-num">08</span> 仓库直达链接</a></li>
       <li><a href="#feature-status"><span class="toc-num">09</span> 功能清单与限制</a></li>
       <li><a href="#changelog"><span class="toc-num">10</span> 版本演进日志</a></li>
-      <li><a href="#sponsor"><span class="toc-num" aria-hidden="true"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span> 赞赏支持作者</a></li>
+      <li><a href="#support"><span class="toc-num" aria-hidden="true"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span> 赞赏支持作者</a></li>
     </ul>
 
     <div class="sidebar-tools">
       <button class="rescue-trigger" type="button" data-open-rescue><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>车机异常 / 一键救砖</span></button>
-      <button class="sidebar-sponsor-link" id="btn-lang-toggle-sidebar" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文">简 → 繁</button>
+      <button class="sidebar-action-link" id="btn-lang-toggle-sidebar" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文">简 → 繁</button>
 
       <div class="sidebar-sync">
         <div>归档时间：<span id="sidebar-sync-time">加载中...</span></div>
@@ -127,8 +130,8 @@
         <div class="hero-specs">
           <span class="spec-pill" id="hero-latest-pill">最新推荐：valinet v2026.12.08.15</span>
           <span class="spec-pill">适用主机：原厂 NBT（NEXT 地图）</span>
-          <span class="spec-pill">默认 IP：<code>169.254.199.99</code> <button class="spec-copy" type="button" data-copy="169.254.199.99">复制</button></span>
-          <span class="spec-pill">默认密码：<code>ts&amp;SK412</code> <button class="spec-copy" type="button" data-copy="ts&SK412">复制</button></span>
+          <span class="spec-pill"><span class="spec-label">默认 IP：</span><code>169.254.199.99</code> <button class="spec-copy" type="button" data-copy="169.254.199.99">复制</button></span>
+          <span class="spec-pill"><span class="spec-label">默认密码：</span><code>ts&amp;SK412</code> <button class="spec-copy" type="button" data-copy="ts&SK412">复制</button></span>
         </div>
 
         <!-- Instant Download Bar (Updated dynamically from releases-data.js / Live API) -->
@@ -138,8 +141,8 @@
             <span class="quick-dl-sub" id="quick-dl-sub">支持 A/B 双槽位回滚与 U 盘救砖 · 在本站域名下自动启用 Cloudflare 下载加速</span>
           </div>
           <div class="quick-dl-links" id="quick-dl-links">
-            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Windows 安装器 (.exe)</span></a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
-            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>CF 中转 · Python 版</span></a><a class="dl-original-link" href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip" target="_blank" rel="noopener noreferrer">GitHub 原始地址</a></span>
+            <span class="quick-dl-choice"><a class="dl-btn" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 · Windows 安装器 (.exe)</span></a></span>
+            <span class="quick-dl-choice"><a class="dl-btn secondary" data-relay-download href="https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 · Python 版</span></a></span>
             <a class="dl-btn secondary" href="#changelog">全部版本</a>
           </div>
         </div>
@@ -901,20 +904,41 @@
         </div>
       </section>
 
-      <!-- Sponsor / Tip Card -->
-      <section id="sponsor" class="sponsor-card" aria-label="赞赏支持">
-        <div class="sponsor-text">
-          <h2><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span><span>觉得教程有帮助？欢迎请 Keiyee 喝杯咖啡</span></h2>
-          <p>本中文指南、实时版本增量追踪与 Cloudflare 下载中转服务完全免费开放维护，无任何商业捆绑或收费加群门槛。如果这份教程帮你省下了加装解码盒的费用或成功救回了车机，欢迎自愿扫右侧赞赏码支持持续更新。</p>
-          <div class="sponsor-meta">
-            <span><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>交流反馈：<a href="https://xhslink.com/o/7DjmTNDAi9v" target="_blank" rel="noopener noreferrer">小红书</a></span></span>
-            <span aria-hidden="true">·</span>
-            <span><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>邮箱：<a href="mailto:carplay@208188.xyz">carplay@208188.xyz</a></span></span>
+      <!-- Author Support / Coffee Tip Card -->
+      <section id="support" class="coffee-card" aria-label="赞赏支持">
+        <div class="coffee-copy">
+          <div class="coffee-kicker">开源免费维护 · 无收费加群门槛 · 自动增量同步</div>
+          <h2><span class="icon-chip coffee-icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span><span>觉得教程有帮助？欢迎请 Keiyee 喝杯咖啡</span></h2>
+          <p>本中文指南、实时版本增量追踪与 Cloudflare 下载中转服务完全免费开放维护，无任何商业捆绑或收费门槛。如果这份教程帮你省下了加装解码盒的费用或成功救回了车机，欢迎自愿扫码支持持续更新。</p>
+          <div class="coffee-meta-bar">
+            <div class="coffee-links">
+              <a class="coffee-contact-item" href="https://xhslink.com/o/7DjmTNDAi9v" target="_blank" rel="noopener noreferrer">
+                <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                <span class="coffee-contact-label">小红书交流反馈</span>
+                <svg class="ui-icon ui-icon-xs coffee-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <span class="coffee-contact-group">
+                <a class="coffee-contact-item" href="mailto:carplay@208188.xyz">
+                  <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span class="coffee-contact-label">carplay@208188.xyz</span>
+                </a>
+                <button class="coffee-copy-email" type="button" data-copy="carplay@208188.xyz" aria-label="复制联系邮箱" title="复制联系邮箱">复制</button>
+              </span>
+            </div>
           </div>
         </div>
-        <div class="sponsor-qr-box">
-          <img src="assets/sponsor-qr.jpg" alt="给 Keiyee 赞赏（微信赞赏码）" loading="lazy" decoding="async" />
-          <div class="sponsor-qr-caption">微信扫一扫 · 给 Keiyee 赞赏</div>
+        <div class="coffee-qr-box">
+          <button class="coffee-qr-frame" type="button" data-open-qr aria-label="放大查看微信赞赏码" title="点击放大扫码">
+            <img src="assets/coffee-qr.jpg" alt="给 Keiyee 赞赏（微信赞赏码）" loading="lazy" decoding="async" />
+            <span class="coffee-qr-hover-badge" aria-hidden="true">
+              <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              <span>放大</span>
+            </span>
+          </button>
+          <div class="coffee-qr-footer">
+            <div class="coffee-qr-caption">微信扫一扫 · 给 Keiyee 赞赏</div>
+            <button class="coffee-qr-zoom-btn" id="coffee-qr-zoom-open" type="button" data-open-qr><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg><span>放大缩放扫码</span></button>
+          </div>
         </div>
       </section>
 
@@ -950,6 +974,42 @@
         </div>
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin:0;">提示：严禁在终端运行 <code>/sbin/shutdown</code>！如需更详细的设码与日志导出排查，关闭此弹窗后可前往 <a href="#troubleshoot" id="rescue-goto-sec7">第 07 节</a>。</p>
+    </div>
+  </div>
+
+  <!-- Enlarged QR Code Lightbox Modal -->
+  <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+    <div class="qr-dialog" id="qr-dialog">
+      <div class="qr-dialog-head">
+        <div class="qr-dialog-title-wrap">
+          <h2 id="qr-modal-title">微信扫一扫 · 给 Keiyee 赞赏</h2>
+          <span class="qr-dialog-sub">支持滚轮、双指捏合或点击按钮自由缩放</span>
+        </div>
+        <button class="icon-btn" id="qr-modal-close" type="button" aria-label="关闭赞赏码放大窗口"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="qr-modal-stage" id="qr-modal-stage">
+        <div class="qr-modal-frame" id="qr-modal-frame" title="点击切换标准/超大缩放">
+          <img id="qr-modal-img" src="assets/coffee-qr.jpg" alt="给 Keiyee 赞赏（微信赞赏码大图）" decoding="async" />
+        </div>
+      </div>
+      <div class="qr-zoom-toolbar" role="group" aria-label="二维码缩放控制">
+        <button class="qr-tool-btn" id="qr-zoom-out" type="button" aria-label="缩小二维码" title="缩小（-）"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg></button>
+        <input class="qr-zoom-slider" id="qr-zoom-slider" type="range" min="70" max="155" step="5" value="100" aria-label="调整二维码缩放比例" />
+        <button class="qr-tool-btn" id="qr-zoom-in" type="button" aria-label="放大二维码" title="放大（+）"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></button>
+        <button class="qr-zoom-readout" id="qr-zoom-reset" type="button" title="重置为最佳扫码比例（0）"><span id="qr-zoom-value">100%</span></button>
+      </div>
+      <div class="qr-preset-bar">
+        <div class="qr-presets" role="group" aria-label="快捷缩放档位">
+          <button class="qr-preset-btn" type="button" data-qr-preset="70">完整海报</button>
+          <button class="qr-preset-btn active" type="button" data-qr-preset="100">最佳扫码</button>
+          <button class="qr-preset-btn" type="button" data-qr-preset="135">远距超大</button>
+        </div>
+        <a class="qr-save-link" href="assets/coffee-qr.jpg" download="keiyee-wechat-qr.jpg">
+          <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>保存原图</span>
+        </a>
+      </div>
+      <p class="qr-modal-hint">手机可直接长按图片识别或点“保存原图”去微信扫；电脑端可按 + / - 放大后远距扫码。</p>
     </div>
   </div>
 

@@ -15,7 +15,8 @@
     ['什么', '什麼'],
     ['联系', '聯繫'],
     ['简体', '簡體'],
-    ['繁体', '繁體']
+    ['繁体', '繁體'],
+    ['日志', '日誌']
   ];
 
   // Verified Simplified -> Traditional character map covering all tutorial UI, changelog & common terms
@@ -62,7 +63,7 @@
     // Additional general / automotive / technical characters for live release notes & search
     '万': '萬', '亿': '億', '丰': '豐', '举': '舉', '亚': '亞', '产': '產', '亲': '親', '们': '們',
     '价': '價', '众': '眾', '伟': '偉', '伤': '傷', '伪': '偽', '侦': '偵', '倾': '傾', '儿': '兒',
-    '党': '黨', '兴': '興', '养': '養', '军': '軍', '农': '農', '冻': '凍', '净': '淨', '减': '減',
+    '党': '黨', '兴': '興', '养': '養', '军': '軍', '农': '農', '冻': '凍', '净': '淨', '减': '減', '况': '況',
     '凭': '憑', '划': '劃', '创': '創', '剂': '劑', '剑': '劍', '剧': '劇', '劝': '勸', '励': '勵',
     '劲': '勁', '劳': '勞', '势': '勢', '医': '醫', '华': '華', '卫': '衛', '厅': '廳', '厉': '厲',
     '厌': '厭', '员': '員', '喷': '噴', '团': '團', '园': '園', '围': '圍', '圆': '圓', '圣': '聖',
@@ -95,7 +96,7 @@
   const PHRASE_REGEX = new RegExp(PHRASE_MAP.map(([s]) => s).join('|'), 'g');
   const PHRASE_DICT = new Map(PHRASE_MAP);
   const SKIP_TAGS = new Set(['CODE', 'KBD', 'PRE', 'SCRIPT', 'STYLE', 'NOSCRIPT', 'INPUT', 'TEXTAREA', 'SVG']);
-  const ATTRS = ['title', 'placeholder', 'aria-label', 'data-full-title'];
+  const ATTRS = ['title', 'placeholder', 'aria-label', 'data-full-title', 'alt'];
 
   const origTextMap = new WeakMap();
   const origAttrMap = new WeakMap();
@@ -168,15 +169,36 @@
     }
   }
 
+  function convertTextNode(node, toTrad) {
+    if (!node || node.nodeType !== 3) return;
+    const val = node.nodeValue;
+    if (!val || !/[\u4e00-\u9fff]/.test(val)) return;
+    if (isSkippedElement(node.parentElement)) return;
+
+    let orig = origTextMap.get(node);
+    if (orig === undefined || (val !== orig && val !== toTraditional(orig))) {
+      orig = val;
+      origTextMap.set(node, orig);
+    }
+
+    const nextVal = toTrad ? toTraditional(orig) : orig;
+    if (val !== nextVal) node.nodeValue = nextVal;
+  }
+
   function apply(root = document.body) {
     if (!root || isApplying) return;
     isApplying = true;
     const toTrad = currentLang === 'zh-TW';
 
     try {
+      if (root.nodeType === 3) {
+        convertTextNode(root, toTrad);
+        return;
+      }
+
       if (root.nodeType === 1) {
         applyAttributes(root, toTrad);
-        root.querySelectorAll('[title], [placeholder], [aria-label], [data-full-title]').forEach(el => {
+        root.querySelectorAll('[title], [placeholder], [aria-label], [data-full-title], [alt]').forEach(el => {
           applyAttributes(el, toTrad);
         });
       }
@@ -184,18 +206,7 @@
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        const val = node.nodeValue;
-        if (!val || !/[\u4e00-\u9fff]/.test(val)) continue;
-        if (isSkippedElement(node.parentElement)) continue;
-
-        let orig = origTextMap.get(node);
-        if (orig === undefined || (val !== orig && val !== toTraditional(orig))) {
-          orig = val;
-          origTextMap.set(node, orig);
-        }
-
-        const nextVal = toTrad ? toTraditional(orig) : orig;
-        if (val !== nextVal) node.nodeValue = nextVal;
+        convertTextNode(node, toTrad);
       }
     } finally {
       isApplying = false;
@@ -215,8 +226,14 @@
 
   function syncToggleButtons() {
     const isTrad = currentLang === 'zh-TW';
+    const nextText = isTrad ? '繁 → 簡' : '简 → 繁';
     document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
-      btn.textContent = isTrad ? '繁 → 簡' : '简 → 繁';
+      const labelEl = btn.querySelector && btn.querySelector('[data-lang-label]');
+      if (labelEl) {
+        labelEl.textContent = nextText;
+      } else {
+        btn.textContent = nextText;
+      }
       btn.classList.toggle('active', isTrad);
       btn.setAttribute('aria-pressed', String(isTrad));
       const label = isTrad ? '切換為簡體中文' : '切换为繁体中文';
@@ -243,12 +260,25 @@
               if (node.nodeType === 1 || node.nodeType === 3) apply(node);
             });
           } else if (m.type === 'characterData' && m.target) {
-            apply(m.target.parentNode || m.target);
+            apply(m.target);
+          } else if (m.type === 'attributes' && m.target) {
+            isApplying = true;
+            try {
+              applyAttributes(m.target, true);
+            } finally {
+              isApplying = false;
+            }
           }
         }
       });
     }
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTRS
+    });
   }
 
   function setLang(nextLang, persist = true) {

@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-09T08:23:00+08:00",
+  "lastSyncedAt": "2026-12-09T16:23:07+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -24,6 +24,56 @@ window.NBT_RELEASES_DATA = {
   ],
   "releases": [
     {
+      "id": "valinet:v2026.12.08.16-8b619f46",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.08.16-8b619f46",
+      "publishedAt": "2026-12-08T23:49:45Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步"
+      ],
+      "summary": "2026.12.08.16-8b619f46",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.08.16-8b619f46",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46-python.zip",
+          "sizeMB": 2.3
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46.exe",
+          "sizeMB": 17.78
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "fix",
+          "html": "Plugin / nbt_knob: clean shutdown in destroy() and stop idle MOST polling"
+        },
+        {
+          "type": "fix",
+          "html": "CarPlay: fix SRP-6a leading-zero proof mismatch and wireless pairing-failure hang"
+        },
+        {
+          "type": "new",
+          "html": "build_all: add --slot a|b option for --install"
+        },
+        {
+          "type": "chg",
+          "html": "nbt_decoder: reconfigure hardware H.264 stream in-place; default CarPlay to native 1280x480"
+        }
+      ]
+    },
+    {
       "id": "valinet:v2026.12.08.15-100c12bd",
       "repoId": "valinet",
       "repoLabel": "valinet 最新主线",
@@ -39,14 +89,19 @@ window.NBT_RELEASES_DATA = {
       "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.08.15-100c12bd",
       "assets": [
         {
-          "name": "NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe",
-          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe",
-          "sizeMB": null
-        },
-        {
           "name": "NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip",
           "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd-python.zip",
-          "sizeMB": null
+          "sizeMB": 2.3
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/NBT-AndroidAuto-Installer-2026.12.08.15-100c12bd.exe",
+          "sizeMB": 17.78
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.15-100c12bd/SHA256SUMS.txt",
+          "sizeMB": 0.0
         }
       ],
       "changes": [
@@ -94,7 +149,17 @@ window.NBT_RELEASES_DATA = {
         {
           "name": "NBT-AndroidAuto-Installer-2026.12.08.exe",
           "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.12.08/NBT-AndroidAuto-Installer-2026.12.08.exe",
-          "sizeMB": null
+          "sizeMB": 18.61
+        },
+        {
+          "name": "NBT-AndroidAuto-Python-2026.12.08.zip",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.12.08/NBT-AndroidAuto-Python-2026.12.08.zip",
+          "sizeMB": 2.28
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.12.08/SHA256SUMS.txt",
+          "sizeMB": 0.0
         }
       ],
       "changes": [
@@ -126,7 +191,23 @@ window.NBT_RELEASES_DATA = {
       ],
       "summary": "确立免蓝牙 USB 音源、60fps 硬解与倒车重启衍生修复",
       "url": "https://github.com/valinet/nbt-android-auto/releases",
-      "assets": [],
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.04.13-fbab094a-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.04.13-fbab094a/NBT-AndroidAuto-Installer-2026.12.04.13-fbab094a-python.zip",
+          "sizeMB": 2.25
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.04.13-fbab094a.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.04.13-fbab094a/NBT-AndroidAuto-Installer-2026.12.04.13-fbab094a.exe",
+          "sizeMB": 17.72
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.04.13-fbab094a/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
       "changes": [
         {
           "type": "new",
@@ -150,7 +231,23 @@ window.NBT_RELEASES_DATA = {
       "extraTags": [],
       "summary": "安装器专项升级：一键重启 NBT 与系统时钟异常预警",
       "url": "https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.11.28",
-      "assets": [],
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.28.exe",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.28/NBT-AndroidAuto-Installer-2026.11.28.exe",
+          "sizeMB": 18.17
+        },
+        {
+          "name": "NBT-AndroidAuto-Python-2026.11.28.zip",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.28/NBT-AndroidAuto-Python-2026.11.28.zip",
+          "sizeMB": 1.84
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.28/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
       "changes": [
         {
           "type": "new",
@@ -170,7 +267,23 @@ window.NBT_RELEASES_DATA = {
       "extraTags": [],
       "summary": "早期里程碑修复：根治拔线重启、修首次配对卡死与蓝牙顺序",
       "url": "https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.11.26",
-      "assets": [],
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.26.exe",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.26/NBT-AndroidAuto-Installer-2026.11.26.exe",
+          "sizeMB": 18.17
+        },
+        {
+          "name": "NBT-AndroidAuto-Python-2026.11.26.zip",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.26/NBT-AndroidAuto-Python-2026.11.26.zip",
+          "sizeMB": 1.84
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.11.26/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
       "changes": [
         {
           "type": "fix",

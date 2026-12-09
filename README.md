@@ -16,6 +16,8 @@
 ```text
 nbtcarplay/
 ├── index.html                        # 教程主页面（支持离线浏览与独立资源引用）
+├── server.js                         # 本地 Express 静态服务与下载中转入口
+├── package.json                      # 本地开发、校验与测试脚本配置
 ├── src/
 │   └── index.js                      # Cloudflare Worker（静态资源路由与下载中转）
 ├── assets/

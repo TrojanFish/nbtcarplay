@@ -490,10 +490,14 @@
   const sections = document.querySelectorAll('main section[id]');
   const drawerMQ = window.matchMedia('(max-width: 1239px)');
   const rescueModal = document.getElementById('rescue-modal');
+  const qrModal = document.getElementById('qr-modal');
 
   function syncOverlayLock() {
     const drawerOpen = Boolean(drawerMQ.matches && tocSidebar.classList.contains('open'));
-    const modalOpen = Boolean(rescueModal && rescueModal.classList.contains('open'));
+    const modalOpen = Boolean(
+      (rescueModal && rescueModal.classList.contains('open')) ||
+      (qrModal && qrModal.classList.contains('open'))
+    );
     document.body.classList.toggle('overlay-open', drawerOpen || modalOpen);
   }
 
@@ -608,9 +612,150 @@
   const gotoSec7 = document.getElementById('rescue-goto-sec7');
   if (gotoSec7) gotoSec7.addEventListener('click', closeRescueModal);
 
+  const qrModalCloseBtn = document.getElementById('qr-modal-close');
+  const qrDialog = document.getElementById('qr-dialog');
+  const qrFrame = document.getElementById('qr-modal-frame');
+  const qrImg = document.getElementById('qr-modal-img');
+  const qrSlider = document.getElementById('qr-zoom-slider');
+  const qrZoomInBtn = document.getElementById('qr-zoom-in');
+  const qrZoomOutBtn = document.getElementById('qr-zoom-out');
+  const qrZoomResetBtn = document.getElementById('qr-zoom-reset');
+  const qrZoomValueEl = document.getElementById('qr-zoom-value');
+  const qrPresetBtns = document.querySelectorAll('[data-qr-preset]');
+  const QR_ZOOM_MIN = 70;
+  const QR_ZOOM_MAX = 155;
+  const QR_ZOOM_DEFAULT = 100;
+  let qrZoomPct = QR_ZOOM_DEFAULT;
+  let lastQrFocus = null;
+
+  function applyQrZoom(nextPct) {
+    const clamped = Math.round(Math.min(QR_ZOOM_MAX, Math.max(QR_ZOOM_MIN, Number(nextPct) || QR_ZOOM_DEFAULT)));
+    qrZoomPct = clamped;
+    const ratio = clamped / 100;
+    if (qrImg) {
+      qrImg.style.setProperty('--qr-zoom', ratio.toFixed(3));
+      qrImg.classList.toggle('is-full-poster', clamped <= 75);
+    }
+    if (qrFrame) {
+      qrFrame.classList.toggle('is-zoomed', clamped > 105);
+      qrFrame.classList.toggle('is-full-poster', clamped <= 75);
+    }
+    if (qrDialog) {
+      qrDialog.classList.toggle('is-expanded', clamped >= 120);
+    }
+    if (qrSlider) qrSlider.value = String(clamped);
+    if (qrZoomValueEl) qrZoomValueEl.textContent = `${clamped}%`;
+    if (qrZoomOutBtn) qrZoomOutBtn.disabled = clamped <= QR_ZOOM_MIN;
+    if (qrZoomInBtn) qrZoomInBtn.disabled = clamped >= QR_ZOOM_MAX;
+    qrPresetBtns.forEach(btn => {
+      const target = Number(btn.dataset.qrPreset);
+      const isMatch = Math.abs(target - clamped) <= 5;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+  }
+
+  function openQrModal(trigger) {
+    if (!qrModal) return;
+    lastQrFocus = trigger || document.activeElement;
+    applyQrZoom(QR_ZOOM_DEFAULT);
+    qrModal.hidden = false;
+    qrModal.classList.add('open');
+    syncOverlayLock();
+    if (qrModalCloseBtn) qrModalCloseBtn.focus();
+  }
+  function closeQrModal() {
+    if (!qrModal) return;
+    qrModal.classList.remove('open');
+    qrModal.hidden = true;
+    syncOverlayLock();
+    if (lastQrFocus && typeof lastQrFocus.focus === 'function') {
+      lastQrFocus.focus();
+    }
+  }
+  document.querySelectorAll('[data-open-qr]').forEach(trigger => {
+    trigger.addEventListener('click', () => openQrModal(trigger));
+  });
+  if (qrModalCloseBtn) {
+    qrModalCloseBtn.addEventListener('click', closeQrModal);
+  }
+  if (qrModal) {
+    qrModal.addEventListener('click', e => {
+      if (e.target === qrModal) closeQrModal();
+    });
+  }
+  if (qrSlider) {
+    qrSlider.addEventListener('input', () => applyQrZoom(qrSlider.value));
+  }
+  if (qrZoomInBtn) {
+    qrZoomInBtn.addEventListener('click', () => applyQrZoom(qrZoomPct + 15));
+  }
+  if (qrZoomOutBtn) {
+    qrZoomOutBtn.addEventListener('click', () => applyQrZoom(qrZoomPct - 15));
+  }
+  if (qrZoomResetBtn) {
+    qrZoomResetBtn.addEventListener('click', () => applyQrZoom(QR_ZOOM_DEFAULT));
+  }
+  qrPresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyQrZoom(btn.dataset.qrPreset));
+  });
+  if (qrFrame) {
+    qrFrame.addEventListener('click', () => {
+      applyQrZoom(qrZoomPct >= 125 ? QR_ZOOM_DEFAULT : 135);
+    });
+    qrFrame.addEventListener('wheel', e => {
+      if (!qrModal || !qrModal.classList.contains('open')) return;
+      e.preventDefault();
+      applyQrZoom(qrZoomPct + (e.deltaY < 0 ? 10 : -10));
+    }, { passive: false });
+
+    let pinchStartDist = 0;
+    let pinchStartZoom = QR_ZOOM_DEFAULT;
+    qrFrame.addEventListener('touchstart', e => {
+      if (e.touches && e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.hypot(dx, dy);
+        pinchStartZoom = qrZoomPct;
+      }
+    }, { passive: true });
+    qrFrame.addEventListener('touchmove', e => {
+      if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const ratio = Math.hypot(dx, dy) / pinchStartDist;
+        applyQrZoom(pinchStartZoom * ratio);
+      }
+    }, { passive: false });
+    qrFrame.addEventListener('touchend', () => {
+      pinchStartDist = 0;
+    }, { passive: true });
+  }
+
   document.addEventListener('keydown', event => {
-    if (event.key === 'Tab' && rescueModal.classList.contains('open')) {
-      const focusables = [...rescueModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    const activeModal = rescueModal.classList.contains('open')
+      ? rescueModal
+      : (qrModal && qrModal.classList.contains('open') ? qrModal : null);
+    if (qrModal && qrModal.classList.contains('open')) {
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+        applyQrZoom(qrZoomPct + 15);
+        return;
+      }
+      if (event.key === '-' || event.key === '_') {
+        event.preventDefault();
+        applyQrZoom(qrZoomPct - 15);
+        return;
+      }
+      if (event.key === '0') {
+        event.preventDefault();
+        applyQrZoom(QR_ZOOM_DEFAULT);
+        return;
+      }
+    }
+    if (event.key === 'Tab' && activeModal) {
+      const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
         .filter(el => !el.hidden && el.offsetParent !== null);
       if (focusables.length) {
         const first = focusables[0];
@@ -626,7 +771,8 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (rescueModal.classList.contains('open')) closeRescueModal();
+      if (qrModal && qrModal.classList.contains('open')) closeQrModal();
+      else if (rescueModal.classList.contains('open')) closeRescueModal();
       else if (tocSidebar.classList.contains('open')) setTocOpen(false);
     }
   });
@@ -665,7 +811,7 @@
       }
       if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return rawUrl;
       if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return rawUrl;
-      if (!/^[A-Za-z0-9._-]{1,180}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
+      if (parts[5] === '.' || parts[5] === '..' || !/^[A-Za-z0-9._-]{1,180}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
       return `/download/${parts.slice(1).map(encodeURIComponent).join('/')}`;
     } catch {
       return rawUrl;
@@ -692,15 +838,32 @@
   }
 
   function renderInlineMarkdown(source) {
-    return escapeHtml(source)
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, rawHref) => {
-        const safeHref = sanitizeHttpUrl(rawHref);
-        return safeHref === '#'
-          ? label
-          : `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-      })
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const input = String(source || '');
+    const tokenRe = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*/g;
+    let out = '';
+    let lastIndex = 0;
+    let match;
+    while ((match = tokenRe.exec(input)) !== null) {
+      if (match.index > lastIndex) {
+        out += escapeHtml(input.slice(lastIndex, match.index));
+      }
+      if (match[1] !== undefined) {
+        out += `<code>${escapeHtml(match[1])}</code>`;
+      } else if (match[2] !== undefined && match[3] !== undefined) {
+        const safeHref = sanitizeHttpUrl(match[3]);
+        const safeLabel = escapeHtml(match[2]);
+        out += safeHref === '#'
+          ? safeLabel
+          : `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${safeLabel}</a>`;
+      } else if (match[4] !== undefined) {
+        out += `<strong>${escapeHtml(match[4])}</strong>`;
+      }
+      lastIndex = tokenRe.lastIndex;
+    }
+    if (lastIndex < input.length) {
+      out += escapeHtml(input.slice(lastIndex));
+    }
+    return out;
   }
 
   function parseRawBodyToChanges(body) {
@@ -771,14 +934,18 @@
       if (exeAsset) {
         const safeRaw = sanitizeHttpUrl(exeAsset.url);
         const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-        const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span></a>${original}</span>`);
+        const isRelayed = href !== safeRaw;
+        const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+        const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span>` : `${dlSvg}<span>下载 · Windows 安装器 (.exe)</span>`;
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${labelHtml}</a>${original}</span>`);
       }
       if (pyAsset) {
         const safeRaw = sanitizeHttpUrl(pyAsset.url);
         const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
-        const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Python 版</span></a>${original}</span>`);
+        const isRelayed = href !== safeRaw;
+        const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+        const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转 · Python 版</span>` : `${dlSvg}<span>下载 · Python 版</span>`;
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${labelHtml}</a>${original}</span>`);
       }
       if (!btns.length) {
         latestValinet.assets.slice(0, 2).forEach((a, i) => {
@@ -961,8 +1128,13 @@
       const repoCls = rel.repoId === 'valinet' ? 'repo-tag valinet' : 'repo-tag';
       const preTag = rel.prerelease ? '<span class="repo-tag prerelease">Pre-release</span>' : '';
       const liveTag = rel.isLiveDiscover ? `<span class="repo-tag live-tag">${uiIcon('zap', 'ui-icon-xs')} 刚刚实时发现</span>` : '';
-      const extras = (rel.extraTags || []).map(t => `<span class="repo-tag">${escapeHtml(t)}</span>`).join('');
-      const dateStr = rel.publishedAt ? `<span class="repo-tag">${escapeHtml(rel.publishedAt.slice(0, 10))}</span>` : '';
+      const extras = (rel.extraTags || []).map(t => `<span class="repo-tag meta-subtle">${escapeHtml(t)}</span>`).join('');
+      const dateStr = rel.publishedAt ? `<span class="release-date">${escapeHtml(rel.publishedAt.slice(0, 10))}</span>` : '';
+      const normalizeVer = s => String(s || '').trim().replace(/^v/i, '').toLowerCase();
+      const rawSummary = String(rel.summary || '').trim();
+      const summaryHtml = (rawSummary && normalizeVer(rawSummary) !== normalizeVer(rel.tag))
+        ? `<span class="release-summary">${escapeHtml(rawSummary)}</span>`
+        : '';
 
       const assetsHtml = (rel.assets && rel.assets.length)
         ? `<div class="asset-bar">${rel.assets.map(a => {
@@ -996,7 +1168,7 @@
             <span class="${repoCls}">${escapeHtml(rel.repoLabel || rel.repoId)}</span>
             ${extras}
             ${dateStr}
-            <span class="release-summary">${escapeHtml(rel.summary || '')}</span>
+            ${summaryHtml}
           </div>
           ${assetsHtml}
           ${changesBody}
@@ -1321,4 +1493,51 @@
     input.focus({ preventScroll: false });
     input.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+
+  // =====================================================
+  // 9. Responsive Table Horizontal Scroll Affordance
+  // =====================================================
+  function initTableScrollHints() {
+    const wraps = [...document.querySelectorAll('.table-wrap')];
+    if (!wraps.length || typeof document.createElement !== 'function') return;
+    const updaters = [];
+
+    wraps.forEach(wrap => {
+      if (!wrap.parentNode || wrap.parentNode.classList.contains('table-scroll-shell')) return;
+      const shell = document.createElement('div');
+      shell.className = 'table-scroll-shell';
+      if (wrap.style && wrap.style.marginBottom === '0px') {
+        shell.classList.add('no-bottom-margin');
+      }
+      wrap.parentNode.insertBefore(shell, wrap);
+      shell.appendChild(wrap);
+
+      const hint = document.createElement('div');
+      hint.className = 'table-scroll-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = '左右滑动查看完整表格 →';
+      shell.appendChild(hint);
+
+      const update = () => {
+        const isScrollable = wrap.scrollWidth > wrap.clientWidth + 2;
+        const canLeft = isScrollable && wrap.scrollLeft > 2;
+        const canRight = isScrollable && wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 2;
+        shell.classList.toggle('is-scrollable', isScrollable);
+        shell.classList.toggle('can-scroll-left', canLeft);
+        shell.classList.toggle('can-scroll-right', canRight);
+      };
+
+      wrap.addEventListener('scroll', update, { passive: true });
+      const disclosure = wrap.closest('details');
+      if (disclosure) {
+        disclosure.addEventListener('toggle', () => window.setTimeout(update, 20));
+      }
+      updaters.push(update);
+    });
+
+    const updateAll = () => updaters.forEach(fn => fn());
+    window.addEventListener('resize', updateAll, { passive: true });
+    updateAll();
+  }
+  initTableScrollHints();
 })();

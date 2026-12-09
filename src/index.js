@@ -42,7 +42,7 @@ export default {
         return text('Invalid download path.', 400);
       }
       if (!RELEASE_REPOS.has(`${owner}/${repo}`)) return text('Repository is not enabled for download relay.', 403);
-      if (!SAFE_SEGMENT.test(tag || '') || !RELEASE_ASSET.test(assetName || '')) {
+      if (!SAFE_SEGMENT.test(tag || '') || tag === '.' || tag === '..' || !RELEASE_ASSET.test(assetName || '')) {
         return text('Unsupported release asset.', 400);
       }
       filename = assetName;

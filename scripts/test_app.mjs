@@ -63,10 +63,26 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
     'changelog-search-kbd',
     'changelog-timeline',
     'rescue-modal',
+    'support',
+    'coffee-qr-zoom-open',
+    'qr-modal',
+    'qr-dialog',
+    'qr-modal-frame',
+    'qr-modal-img',
+    'qr-zoom-slider',
+    'qr-zoom-in',
+    'qr-zoom-out',
+    'qr-zoom-reset',
+    'qr-zoom-value',
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Expected element #${id} in index.html`);
   }
+  assert.match(html, /data-open-qr/, 'Expected direct click-to-zoom trigger on support QR');
+  assert.match(html, /data-qr-preset="70"/, 'Expected 70% full-poster QR preset');
+  assert.match(html, /data-qr-preset="100"/, 'Expected 100% optimal scan QR preset');
+  assert.match(html, /data-qr-preset="135"/, 'Expected 135% large scan QR preset');
+  assert.doesNotMatch(html, /\b(?:id="sponsor"|class="[^"]*\bsponsor-|sponsor-qr\.jpg)/i, 'Avoid adblocker-targeted sponsor-* selectors and asset names');
 
   const allIds = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const anchorRefs = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
@@ -91,6 +107,17 @@ test('assets/styles.css paths, print styles, and reduced-motion support', () => 
   assert.ok(css.includes('.timeline.no-stagger .release-item'), 'Expected live-search no-stagger rule');
   assert.ok(css.includes('@media print'), 'Expected print stylesheet');
   assert.ok(css.includes('prefers-reduced-motion: reduce'), 'Expected reduced-motion media query');
+  assert.ok(css.includes('html[data-lang="zh-TW"] details.disclosure > summary::after'), 'Expected Traditional Chinese disclosure summary rule');
+  assert.ok(css.includes('.table-scroll-shell'), 'Expected responsive table scroll shell styles');
+  assert.ok(css.includes('.topbar-dock'), 'Expected unified topbar instrument dock styles');
+  assert.ok(css.includes('.topbar-btn'), 'Expected unified topbar button base styles');
+  assert.ok(css.includes('.theme-toggle-btn'), 'Expected dedicated theme toggle button styles');
+  assert.ok(css.includes('.coffee-contact-item'), 'Expected structured support contact item styles');
+  assert.ok(css.includes('.qr-zoom-toolbar'), 'Expected interactive QR zoom toolbar styles');
+  assert.match(css, /\.step-verify\s*\{[^}]*display:\s*block;/, 'Expected .step-verify to render as a block below step copy');
+
+  const assetsIgnore = readText('.assetsignore');
+  assert.match(assetsIgnore, /^bun\.lock$/m, '.assetsignore must exclude bun.lock from Workers asset uploads');
 });
 
 test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migration', () => {
@@ -105,8 +132,10 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
   const makeEl = () => {
     const cls = new Set();
     return {
-      style: {},
+      style: { setProperty() {} },
       dataset: {},
+      innerHTML: '',
+      textContent: '',
       classList: {
         add: (...c) => c.forEach((x) => cls.add(x)),
         remove: (...c) => c.forEach((x) => cls.delete(x)),
@@ -128,41 +157,116 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
       focus() {},
     };
   };
-  const docEl = makeEl();
-  const sandbox = {
-    CSS: { escape: (s) => String(s) },
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-    navigator: { clipboard: { writeText: async () => {} } },
-    Event: class { constructor(type) { this.type = type; } },
-    NodeFilter: { SHOW_TEXT: 4 },
-    document: {
-      documentElement: docEl,
-      body: makeEl(),
-      getElementById: () => makeEl(),
-      querySelector: () => makeEl(),
-      querySelectorAll: () => [],
+  const runAppOnHost = (locationObj) => {
+    const elementsById = new Map();
+    const getEl = (id) => {
+      if (!elementsById.has(id)) elementsById.set(id, makeEl());
+      return elementsById.get(id);
+    };
+    const docEl = makeEl();
+    const sandbox = {
+      URL,
+      CSS: { escape: (s) => String(s) },
+      localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      navigator: { clipboard: { writeText: async () => {} } },
+      Event: class { constructor(type) { this.type = type; } },
+      NodeFilter: { SHOW_TEXT: 4 },
+      document: {
+        documentElement: docEl,
+        body: makeEl(),
+        getElementById: getEl,
+        querySelector: () => makeEl(),
+        querySelectorAll: () => [],
+        addEventListener() {},
+      },
+      window: null,
+    };
+    sandbox.window = {
+      location: locationObj,
+      matchMedia: () => ({ matches: false, addEventListener() {} }),
       addEventListener() {},
-    },
-    window: null,
+      dispatchEvent() {},
+      setTimeout,
+      print() {},
+      NBT_RELEASES_DATA: {
+        schemaVersion: 1,
+        lastSyncedAt: '2026-12-09T16:00:00+08:00',
+        trackedRepos: [],
+        releases: [
+          {
+            id: 'valinet:v2026.12.08.16-8b619f46',
+            repoId: 'valinet',
+            repoLabel: 'valinet 主线',
+            tag: 'v2026.12.08.16-8b619f46',
+            publishedAt: '2026-12-08T23:49:45Z',
+            summary: '2026.12.08.16-8b619f46',
+            url: 'https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.08.16-8b619f46',
+            assets: [
+              {
+                name: 'NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46.exe',
+                url: 'https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46.exe',
+                sizeMB: 17.78,
+              },
+              {
+                name: 'NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46-python.zip',
+                url: 'https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.08.16-8b619f46/NBT-AndroidAuto-Installer-2026.12.08.16-8b619f46-python.zip',
+                sizeMB: 2.3,
+              },
+            ],
+            changes: [],
+          },
+          {
+            id: 'valinet:v2026.12.08.15-100c12bd',
+            repoId: 'valinet',
+            repoLabel: 'valinet 主线',
+            tag: 'v2026.12.08.15-100c12bd',
+            publishedAt: '2026-12-08T22:10:00Z',
+            summary: '新增自动重连修复',
+            extraTags: ['测试标签'],
+            url: 'https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.08.15-100c12bd',
+            assets: [],
+            changes: [],
+          },
+        ],
+      },
+    };
+    Object.assign(sandbox, { document: sandbox.document, navigator: sandbox.navigator, localStorage: sandbox.localStorage });
+    vm.createContext(sandbox);
+    vm.runInContext(js, sandbox);
+    return { elementsById, sandbox };
   };
-  sandbox.window = {
-    location: { protocol: 'file:', hostname: '', origin: 'file://', href: 'file:///index.html' },
-    matchMedia: () => ({ matches: false, addEventListener() {} }),
-    addEventListener() {},
-    dispatchEvent() {},
-    setTimeout,
-    print() {},
-    NBT_RELEASES_DATA: { schemaVersion: 1, trackedRepos: [], releases: [] },
-  };
-  Object.assign(sandbox, { document: sandbox.document, navigator: sandbox.navigator, localStorage: sandbox.localStorage });
-  vm.createContext(sandbox);
-  assert.doesNotThrow(() => vm.runInContext(js, sandbox), 'assets/app.js must initialize cleanly without ReferenceError');
+
+  const localRun = runAppOnHost({ protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:3000', href: 'http://localhost:3000/' });
+  const localQuickLinks = localRun.elementsById.get('quick-dl-links').innerHTML;
+  assert.doesNotMatch(localQuickLinks, /CF 中转/, 'Non-Cloudflare hosts must not label direct GitHub downloads as CF relay');
+  assert.match(localQuickLinks, /下载 · Windows 安装器 \(\.exe\)/);
+  assert.match(localQuickLinks, /https:\/\/github\.com\/valinet\/nbt-android-auto\/releases\/download\//);
+
+  const changelogHtml = localRun.elementsById.get('changelog-timeline').innerHTML;
+  assert.doesNotMatch(changelogHtml, /<span class="release-summary">2026\.12\.08\.16-8b619f46<\/span>/, 'Duplicate version summary should be omitted');
+  assert.match(changelogHtml, /<span class="release-summary">新增自动重连修复<\/span>/, 'Distinct release summary should be rendered');
+  assert.match(changelogHtml, /class="release-date"/, 'Published date should use subtle .release-date style');
+  assert.match(changelogHtml, /class="repo-tag meta-subtle"/, 'Extra tags should use softened meta-subtle styling');
+
+  const cfRun = runAppOnHost({ protocol: 'https:', hostname: 'nbtcarplay.208188.xyz', origin: 'https://nbtcarplay.208188.xyz', href: 'https://nbtcarplay.208188.xyz/' });
+  const cfQuickLinks = cfRun.elementsById.get('quick-dl-links').innerHTML;
+  assert.match(cfQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
+  assert.match(cfQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
+  assert.match(cfQuickLinks, /GitHub 原始地址/);
 });
 
-test('assets/zh-convert.js Simplified/Traditional Chinese conversion & phrase overrides', () => {
+test('assets/zh-convert.js Simplified/Traditional Chinese conversion, standalone Text nodes & alt attributes', () => {
   const zhJs = readText('assets/zh-convert.js');
   const makeNode = (value) => ({ nodeType: 3, nodeValue: value, parentElement: { closest: () => null } });
   const textNode = makeNode('宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常');
+  const attrs = { alt: '安装界面情况与日志截图' };
+  const imgEl = {
+    nodeType: 1,
+    hasAttribute: (k) => Object.prototype.hasOwnProperty.call(attrs, k),
+    getAttribute: (k) => attrs[k] ?? null,
+    setAttribute: (k, v) => { attrs[k] = v; },
+    closest: () => null,
+  };
   const sandbox = {
     localStorage: { getItem: () => null, setItem() {} },
     CustomEvent: class { constructor(type, opts) { this.type = type; this.detail = opts?.detail; } },
@@ -173,7 +277,7 @@ test('assets/zh-convert.js Simplified/Traditional Chinese conversion & phrase ov
       body: {
         nodeType: 1,
         hasAttribute: () => false,
-        querySelectorAll: () => [],
+        querySelectorAll: () => [imgEl],
       },
       createTreeWalker: () => {
         let yielded = false;
@@ -200,13 +304,21 @@ test('assets/zh-convert.js Simplified/Traditional Chinese conversion & phrase ov
     api.toTraditional('宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常'),
     '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常'
   );
+  assert.equal(api.toTraditional('当前情况与更新日志'), '當前情況與更新日誌');
 
   api.setLang('zh-TW', true);
   assert.equal(textNode.nodeValue, '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常');
+  assert.equal(attrs.alt, '安裝界面情況與日誌截圖');
   assert.equal(sandbox.document.title, '寶馬原廠 NBT 教程');
+
+  // Standalone Text node dynamically inserted by textContent updates
+  const dynamicNode = makeNode('当前路线：仅刷新插件，共 7 个版本');
+  api.apply(dynamicNode);
+  assert.equal(dynamicNode.nodeValue, '當前路線：僅刷新插件，共 7 個版本');
 
   api.setLang('zh-CN', true);
   assert.equal(textNode.nodeValue, '宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常');
+  assert.equal(attrs.alt, '安装界面情况与日志截图');
   assert.equal(sandbox.document.title, '宝马原厂 NBT 教程');
 });
 
@@ -302,6 +414,12 @@ test('server.js static assets and download relay validation', async (t) => {
 
   const badExt = await fetch(`${base}/download/valinet/nbt-android-auto/releases/download/v1/evil.sh`);
   assert.equal(badExt.status, 400);
+
+  const dotTag = await fetch(`${base}/download/valinet/nbt-android-auto/releases/download/%2e/a.exe`);
+  assert.equal(dotTag.status, 400);
+
+  const dotDotTag = await fetch(`${base}/download/valinet/nbt-android-auto/releases/download/%2e%2e/a.exe`);
+  assert.equal(dotDotTag.status, 400);
 
   const methodNotAllowed = await fetch(`${base}/download/valinet/nbt-android-auto/releases/download/v1/a.exe`, {
     method: 'POST',

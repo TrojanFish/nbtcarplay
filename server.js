@@ -61,7 +61,7 @@ app.use('/download', async (req, res) => {
     if (!RELEASE_REPOS.has(`${owner}/${repo}`)) {
       return sendPlainText(res, 'Repository is not enabled for download relay.', 403);
     }
-    if (!SAFE_SEGMENT.test(tag || '') || !RELEASE_ASSET.test(assetName || '')) {
+    if (!SAFE_SEGMENT.test(tag || '') || tag === '.' || tag === '..' || !RELEASE_ASSET.test(assetName || '')) {
       return sendPlainText(res, 'Unsupported release asset.', 400);
     }
     filename = assetName;
@@ -126,6 +126,9 @@ app.use('/download', async (req, res) => {
   }
 
   const nodeStream = Readable.fromWeb(upstream.body);
+  res.on('close', () => {
+    if (!res.writableEnded) nodeStream.destroy();
+  });
   nodeStream.on('error', () => {
     if (!res.headersSent) res.status(502);
     res.end();
