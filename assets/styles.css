@@ -2473,9 +2473,6 @@ html[data-theme="dark"] .coffee-icon-chip {
 .coffee-contact-item:active {
   transform: translateY(1px);
 }
-.coffee-ext-icon {
-  opacity: 0.62;
-}
 .coffee-contact-group {
   display: inline-flex;
   align-items: center;
