@@ -46,7 +46,7 @@ git push -u origin main
 
 ## Cloudflare Workers 配置
 
-在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接 `TrojanFish/nbtcarplay`，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 会把静态资源设为站点文件，`.assetsignore` 会排除后台脚本和配置。发布后在 Worker 的 **Settings → Domains & Routes** 确认启用了 `workers.dev` 域名。
+在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接 `TrojanFish/nbtcarplay`，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 会把静态资源设为站点文件，并只将 `/download/*` 路由交给 Worker；`.assetsignore` 会排除后台脚本和配置。为 Worker 绑定自定义域名后，页面的 GitHub Release 安装包会经由该域名中转下载，同时保留 GitHub 原始下载链接作为备用。
 
 Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub Actions 负责 GitHub Pages 与版本数据归档；Cloudflare 连接仓库后负责更新 `workers.dev`。不需要在 GitHub Secrets 中保存 Cloudflare API Token。
 

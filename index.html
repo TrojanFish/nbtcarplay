@@ -936,6 +936,9 @@
       margin: 0 0 10px;
     }
 
+    .asset-choice { display: inline-flex; align-items: center; gap: 6px; }
+    .asset-fallback { color: var(--text-muted); font-size: 11px; text-underline-offset: 2px; }
+
     .asset-link {
       display: inline-flex;
       align-items: center;
@@ -2458,6 +2461,22 @@
         .replace(/"/g, '&quot;');
     }
 
+    function getDownloadHref(rawUrl) {
+      try {
+        const url = new URL(rawUrl, window.location.href);
+        const parts = url.pathname.split('/').map(part => decodeURIComponent(part));
+        const allowedRepos = new Set(['valinet/nbt-android-auto', 'JayJay3071/nbt-android-auto', 'Kammelleon/NBT-CarPlay']);
+        const onCloudflareWorker = window.location.hostname === 'nbtcarplay.208188.xyz' || window.location.hostname.endsWith('.workers.dev');
+        if (!onCloudflareWorker) return rawUrl;
+        if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return rawUrl;
+        if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return rawUrl;
+        if (!/^[A-Za-z0-9._-]{1,100}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
+        return `/download/${parts.slice(1).map(encodeURIComponent).join('/')}`;
+      } catch {
+        return rawUrl;
+      }
+    }
+
     function formatShortTime(iso) {
       if (!iso) return '本地基线';
       const d = new Date(iso);
@@ -2566,7 +2585,9 @@
         const assetsHtml = (rel.assets && rel.assets.length)
           ? `<div class="asset-bar">${rel.assets.map(a => {
               const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
-              return `<a class="asset-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">⬇ ${escapeHtml(a.name)}${sz}</a>`;
+              const downloadHref = getDownloadHref(a.url);
+              const fallback = downloadHref !== a.url ? ` <a class="asset-fallback" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+              return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">⬇ ${escapeHtml(a.name)}${sz}</a>${fallback}</span>`;
             }).join('')}</div>`
           : '';
 

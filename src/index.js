@@ -1,0 +1,82 @@
+const RELEASE_REPOS = new Set([
+  'valinet/nbt-android-auto',
+  'JayJay3071/nbt-android-auto',
+  'Kammelleon/NBT-CarPlay'
+]);
+
+const SAFE_SEGMENT = /^[A-Za-z0-9._-]{1,180}$/;
+const RELEASE_ASSET = /^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i;
+
+function text(message, status, extraHeaders = {}) {
+  return new Response(`${message}\n`, {
+    status,
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff', ...extraHeaders }
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const requestUrl = new URL(request.url);
+    if (!requestUrl.pathname.startsWith('/download/')) return env.ASSETS.fetch(request);
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return text('Only GET and HEAD are supported.', 405, { allow: 'GET, HEAD' });
+    }
+
+    let parts;
+    try {
+      parts = requestUrl.pathname.split('/').map(decodeURIComponent);
+    } catch {
+      return text('Invalid download path.', 400);
+    }
+
+    const [, route, owner, repo, releases, download, tag, filename, ...extra] = parts;
+    if (route !== 'download' || releases !== 'releases' || download !== 'download' || extra.length) {
+      return text('Invalid download path.', 400);
+    }
+    if (!RELEASE_REPOS.has(`${owner}/${repo}`)) return text('Repository is not enabled for download relay.', 403);
+    if (!SAFE_SEGMENT.test(tag || '') || !RELEASE_ASSET.test(filename || '')) {
+      return text('Unsupported release asset.', 400);
+    }
+
+    const upstreamUrl = `https://github.com/${owner}/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
+    const headers = new Headers({ accept: 'application/octet-stream' });
+    for (const name of ['range', 'if-range']) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+
+    let upstream;
+    try {
+      upstream = await fetch(upstreamUrl, {
+        method: request.method,
+        headers,
+        redirect: 'follow',
+        ...(request.method === 'GET' && !headers.has('range')
+          ? { cf: { cacheEverything: true, cacheTtl: 86400 } }
+          : {})
+      });
+    } catch {
+      return text('GitHub 暂时无法连接，请稍后重试或使用页面上的 GitHub 原始地址。', 502, {
+        'cache-control': 'no-store'
+      });
+    }
+
+    const responseHeaders = new Headers({
+      'content-disposition': `attachment; filename="${filename}"`,
+      'x-content-type-options': 'nosniff',
+      'cache-control': 'public, max-age=900'
+    });
+    for (const name of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified']) {
+      const value = upstream.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
+
+    if (!upstream.ok && upstream.status !== 416) {
+      return text(upstream.status === 404 ? 'GitHub 上找不到这个版本文件。' : 'GitHub 下载失败，请稍后重试。', upstream.status === 404 ? 404 : 502, {
+        'cache-control': 'no-store'
+      });
+    }
+
+    return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
+  }
+};
