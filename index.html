@@ -2004,10 +2004,10 @@
               </tr>
               <tr>
                 <td><strong>方法三：HU Tool 2.6（UPD12345.bin）</strong></td>
-                <td><code>31</code></td>
-                <td>免费（泄露版）</td>
+                <td><code>31</code> 初始；可选转为 <code>22</code></td>
+                <td>网络流传版</td>
                 <td>⭐⭐⭐⭐ 较高</td>
-                <td>需输入主机内部 VIN 生成补丁；建议在虚拟机/沙盒内离线运行生成文件。</td>
+                <td>需输入主机内部 VIN 生成补丁；先尝试 31 端口，22 端口为社区报告的可选后续设置。</td>
               </tr>
             </tbody>
           </table>
@@ -2017,7 +2017,7 @@
           <div class="tabs" role="tablist">
             <button class="tab-btn active" data-tab="tab-fi">方法一：FeatureInstaller（22 端口）</button>
             <button class="tab-btn" data-tab="tab-upd">方法二：UPD01234.bin（22 端口）</button>
-            <button class="tab-btn" data-tab="tab-hutool">方法三：HU Tool 2.6（31 端口）</button>
+            <button class="tab-btn" data-tab="tab-hutool">方法三：HU Tool 2.6（31 → 22）</button>
           </div>
 
           <div id="tab-fi" class="tab-panel active">
@@ -2066,19 +2066,20 @@
           </div>
 
           <div id="tab-hutool" class="tab-panel">
-            <div class="print-panel-title">开 SSH 方法三：HU Tool 2.6 生成 UPD12345.bin（开启 31 端口 · 免费）</div>
+            <div class="print-panel-title">开 SSH 方法三：HU Tool 2.6 生成 UPD12345.bin（先开 31，可选转 22）</div>
             <div class="callout callout-warn">
               <span class="callout-title">HU Tool 2.6 安全与核对提醒</span>
               <ul style="margin-bottom:0;">
-                <li>工具无官方免费站点，通常在 Cartechnology、MHHAuto、BimmerScene、Bimmerpost 等宝马论坛流传。搜索时请用 <code>BMW "HU Tool 2.6" PRE</code>，避开同名的 Java 库 Hutool。</li>
-                <li>因网上流传版本混杂二次打包木马，<strong>务必先传 VirusTotal 查毒，并在 Windows 沙盒或虚拟机中断网运行</strong>，生成 <code>UPD12345.bin</code> 后只把该文件拷入 U 盘。</li>
-                <li><strong>核对主机内部 VIN</strong>：若 NBT 为后期加装拆车件，需填写主机内部真实存储的 VIN（或先用 E-Sys 写入本车 VIN），否则车机拒认。</li>
+                <li>本页提供的是网络收集的 HU Tool 2.6 PRE 压缩包，<a href="https://autoprogs.ru/diagnostika-bmw-remont-elektroniki-231/generator-fsc-kodov-nbt-nbt-evo-cic-44909/" target="_blank" rel="noopener noreferrer">压缩包内 HUTOOL.txt 指向的论坛来源</a>不是宝马官方发布。文件标注为 <code>PRIVATE BETA PRE-RELEASE</code>，程序未签名且未经独立安全审计；下载和使用请自行判断风险。</li>
+                <li><a class="asset-link" href="assets/downloads/HUTOOL2-PRE-network-archive.7z" download>⬇ 下载 HU Tool 2.6 PRE 网络收集包（7z）</a>　解压密码：<code>12345678</code>。SHA-256：<code style="overflow-wrap:anywhere">24C1FBF763CD241AB8A395AE8EC20EC5B52270FC4487382A828BB510D6ADB14A</code>（用于核对镜像完整性，不代表安全）。建议先在隔离虚拟机中检查，只在离线环境生成补丁；不要把包内其它文件刷入车机。</li>
+                <li><strong>端口说明：</strong>NBT-SSH U 盘补丁的近期社区实车报告显示，完整休眠后先开放临时 <code>31</code> 端口；若需要长期 <code>22</code> 端口，还要执行下方可选设置。固件和主机状态不同，结果可能不同。</li>
+                <li><strong>核对主机内部 VIN：</strong>若 NBT 为后期加装拆车件，需填写主机内部真实存储的 VIN（或先用 E-Sys 写入本车 VIN），否则车机拒认。</li>
               </ul>
             </div>
             <ol class="steps">
               <li>
                 <span class="step-title">离线生成绑定 VIN 的补丁</span>
-                在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，选择 <strong>Open SSH</strong> 生成补丁文件（<code>UPD12345.bin</code>）。
+                在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，在 Patching 中选择 <strong>NBT - SSH</strong> 并生成补丁文件（<code>UPD12345.bin</code>）。
                 <figure class="tool-screenshot">
                   <img src="assets/hutool/patch-generator.png" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
                   <figcaption>来自本地压缩包的 HU Tool 2.6 PRE 界面示例，展示补丁类型选择；截图不代表该程序或生成的补丁已验证兼容所有主机。</figcaption>
@@ -2090,10 +2091,19 @@
               </li>
               <li>
                 <span class="step-title">插扶手箱 USB 口触发自动重启</span>
-                车机完全启动后插入 U 盘，静待几十秒，正常情况下主机会自动黑屏重启。若超过 1 分钟无反应，可进入 <code>设置 → 软件更新 → USB</code> 查看是否可手动触发。
-                <div class="step-verify">验证：主机自动重启回到主界面后拔下 U 盘。若补丁已读但未冷重启，可用 ENET 线配合 HU Service Manager 发送复位指令。随后进入第四阶段测试 <strong>31 端口</strong>。</div>
+                车机完全启动后插入 U 盘。若提示“当前不可用”，社区报告称这可能是正常现象；保持 U 盘插着，让车辆和主机完成一次完整休眠/断电周期后再唤醒。
+                <div class="step-verify">验证：连接 ENET 后先测试 <strong>31 端口</strong>。快速重启可能不够；若完整休眠后仍未开放，不要反复强刷。</div>
               </li>
             </ol>
+            <details class="callout callout-info">
+              <summary class="callout-title">可选：将临时 31 端口设为长期 22 端口</summary>
+              <p>这一步来自一位 NBT 车主的单车实测记录，不是 HU Tool 的自动步骤，也未在所有固件上验证。若只需安装 CarPlay，可先使用 31 端口完成安装；不熟悉 NBT 命令时请跳过。</p>
+              <ol>
+                <li>先按第 4 节通过 31 端口 SSH 登录，再依次进入车机诊断 shell 并输入：<code>sysetshell</code> → <code>connect</code> → <code>login Diagnose</code> → <code>setk SYS_DEBUG=0x01</code> → <code>store</code> → <code>exit</code>。</li>
+                <li>退出后拔下 U 盘，让车辆完成一次完整休眠，再唤醒并测试 22 端口。若命令返回与预期不同，立即停止，不要继续尝试写入。</li>
+              </ol>
+              <p>参考：<a href="https://www.bimmerfest.com/threads/enable-ssh.1495527/" target="_blank" rel="noopener noreferrer">Bimmerfest：Enable SSH</a>；<a href="https://github.com/JayJay3071/nbt-android-auto/issues/91" target="_blank" rel="noopener noreferrer">JayJay3071/nbt-android-auto #91（单车端口报告）</a>。</p>
+            </details>
           </div>
         </div>
       </section>
@@ -2402,7 +2412,7 @@
       </section>
 
       <footer>
-        <p><strong>教程托管与自动同步仓库：</strong><a href="https://github.com/TrojanFish/nbtcarplay" target="_blank" rel="noopener noreferrer">TrojanFish/nbtcarplay</a>（GitHub Pages 静态部署 + Actions 定时增量归档 + 前端实时检测）。</p>
+        <p><strong>交流与联系：</strong><a href="https://xhslink.com/o/7DjmTNDAi9v" target="_blank" rel="noopener noreferrer">小红书</a> · <a href="mailto:carplay@208188.xyz">carplay@208188.xyz</a></p>
         <p><strong>实测环境说明：</strong><code>valinet v2026.12.08.15-100c12bd</code> 已在 <strong>BMW NBT Emulator</strong> 与实车 <strong><code>NBT_H14163B</code>（Road Map EUROPE Next 2013-1）</strong> 完成测试；<code>JayJay3071 v2026.12.08</code>（Pre-release）主要在 2014 F07 / F30 实车与 QNX 虚拟机完成验证。刷机存在一定风险，请核对主机型号与车辆供电后谨慎操作。</p>
         <p><strong>开源协议与非商业声明：</strong>上游项目发行包采用 <strong>PolyForm Noncommercial 1.0.0</strong>（及部分组件 GPLv3）许可，<strong>仅限个人免费学习与非商业使用，严禁商业倒卖、有偿代刷打包或预装盈利</strong>。</p>
         <p><strong>离线与打印提示：</strong>本教程支持完全离线打开，也可直接按 <code>Ctrl+P</code> / <code>Cmd+P</code> 打印或另存为 PDF 随车查阅（已优化分页与各标签页打印标题）。</p>

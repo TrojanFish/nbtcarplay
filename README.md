@@ -1,12 +1,13 @@
 # 宝马原厂 NBT 主机有线 CarPlay / Android Auto 完整中文教程
 
-在线访问地址：**https://nbtcarplay.376521124.workers.dev/**
+在线访问地址：**https://nbtcarplay.208188.xyz/**
 
-本仓库采用 **实时增量更新 + GitHub Pages / Cloudflare Workers 双平台静态托管架构**：
+本项目采用 **实时增量更新 + GitHub Pages / Cloudflare Workers 双平台静态托管架构**：
 1. **GitHub Actions 定时增量归档**：每 2 小时自动检查 `valinet/nbt-android-auto`、`JayJay3071/nbt-android-auto` 与 `Kammelleon/NBT-CarPlay` 的最新 Release，仅增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志，并自动部署到 GitHub Pages。
-2. **前端手动实时检测**：网页内置「检查 GitHub 实时更新」按钮（带 15 分钟 `localStorage` 缓存防限流），发现未归档新版本时即时置顶展示并提供安装包下载直链。
-3. **纯净静态发布**：GitHub Pages 工作流将 `index.html`、`data/` 与 `.nojekyll` 暂存到 `_site`；Cloudflare Workers 使用 Wrangler 静态资源忽略规则，只发布网页与版本数据，不暴露后台脚本和配置。
-4. **完全支持离线查阅与 PDF 打印**：数据文件采用 `<script src="data/releases-data.js">` 加载，下载后直接双击 `index.html` 即可在离线环境打开，按 `Ctrl+P` / `Cmd+P` 可导出带完整分节标题的随车 PDF。
+2. **前端手动实时检测**：网页内置「检查 GitHub 实时更新」按钮（带 15 分钟 `localStorage` 缓存防限流），发现未归档新版本时即时置顶展示并提供安装包下载。
+3. **Cloudflare 下载中转**：Worker 对指定 GitHub Release 路径进行流式转发；网站也镜像提供用户提交的 HU Tool 压缩包，保留来源和安全提示。
+4. **静态网站资源**：包含夜间车内背景、教程截图、`data/` 版本数据。GitHub Pages 工作流将网页及 `assets/` 一并发布；Cloudflare Workers 用 Wrangler 静态资源规则排除后台脚本和配置。
+5. **离线查阅与 PDF 打印**：数据文件采用 `<script src="data/releases-data.js">` 加载；下载完整站点文件后，可离线打开页面，按 `Ctrl+P` / `Cmd+P` 导出 PDF。
 
 ---
 
@@ -15,6 +16,12 @@
 ```text
 nbtcarplay/
 ├── index.html                        # 教程主页面（含实时检测按钮与打印优化）
+├── src/
+│   └── index.js                      # Cloudflare Worker（静态资源路由与下载中转）
+├── assets/
+│   ├── nbt-night-interior.webp        # 网站背景
+│   ├── hutool/                        # 教程截图
+│   └── downloads/                     # HU Tool 网络收集压缩包
 ├── data/
 │   └── releases-data.js              # 增量版本数据库（自动维护，保留精校历史）
 ├── scripts/
@@ -46,9 +53,11 @@ git push -u origin main
 
 ## Cloudflare Workers 配置
 
-在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接 `TrojanFish/nbtcarplay`，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 会把静态资源设为站点文件，并只将 `/download/*` 路由交给 Worker；`.assetsignore` 会排除后台脚本和配置。为 Worker 绑定自定义域名后，页面的 GitHub Release 安装包会经由该域名中转下载，同时保留 GitHub 原始下载链接作为备用。
+在 Cloudflare Dashboard 的 **Workers & Pages → Create application → Workers → Import a repository** 中连接本仓库，生产分支选择 `main`，部署命令使用 `npx wrangler deploy`。仓库内的 `wrangler.jsonc` 将 `/download/*` 路由交给 Worker，其余请求由静态资源绑定提供；`.assetsignore` 排除后台脚本和配置。生产 Worker 已绑定自定义域名 `nbtcarplay.208188.xyz`。Release 中转仅允许本项目配置的上游仓库与文件格式，页面保留 GitHub 原始下载地址备用。
 
-Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub Actions 负责 GitHub Pages 与版本数据归档；Cloudflare 连接仓库后负责更新 `workers.dev`。不需要在 GitHub Secrets 中保存 Cloudflare API Token。
+Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub Actions 负责版本数据归档和 GitHub Pages；Cloudflare Builds 负责自定义域名上的 Worker 与静态资源部署。不要把 Cloudflare API Token 写进仓库文件。
+
+HU Tool 页面提供的 `HUTOOL2-PRE-network-archive.7z` 来自网络论坛流传版本，压缩包内部标注为 **PRIVATE BETA PRE-RELEASE**。它不是宝马或本项目官方发布，程序未签名且未经独立安全审计；下载链接、解压密码和适用范围见网站第 3 节。页面描述的 HU Tool NBT-SSH 补丁先开放 31 端口；社区个案报告了额外设置后启用 22 端口，不能据此保证所有固件都相同。
 
 ---
 
@@ -66,4 +75,4 @@ Cloudflare Workers Builds 与 GitHub Actions 是独立的部署流程：GitHub A
 
 ## 免责与开源协议
 
-上游项目发行包采用 **PolyForm Noncommercial 1.0.0**（及部分 GPLv3）许可，仅限个人免费学习与非商业使用，严禁任何形式的商业倒卖或有偿代刷打包。刷机存在风险，请务必核对主机型号（NEXT 地图）并保持供电稳定。
+上游项目发行包采用 **PolyForm Noncommercial 1.0.0**（及部分 GPLv3）许可，仅限个人免费学习与非商业使用，严禁任何形式的商业倒卖或有偿代刷打包。网站镜像的 HU Tool 压缩包是第三方网络流传版本，来源与许可由上游发布者负责；刷机前请核对主机型号、固件和供电条件。
