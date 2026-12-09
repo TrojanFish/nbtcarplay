@@ -61,7 +61,7 @@ jobs:
 
       - name: Validate data and run automated tests
         run: |
-          npm ci --omit=dev
+          if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev --no-package-lock --no-audit --no-fund; fi
           python scripts/sync_releases.py --validate
           npm run lint
           npm test
