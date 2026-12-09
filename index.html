@@ -992,6 +992,23 @@
     .changes-toggle:hover { border-color: var(--accent); background: var(--primary-light); }
     .changes-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+    .tool-screenshot {
+      margin: 14px 0 4px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+    .tool-screenshot img {
+      display: block;
+      width: 100%;
+      max-width: 512px;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .tool-screenshot figcaption { margin-top: 6px; color: var(--text-muted); font-size: 12px; }
+
     .chg-badge {
       flex-shrink: 0;
       font-size: 11px;
@@ -2062,6 +2079,10 @@
               <li>
                 <span class="step-title">离线生成绑定 VIN 的补丁</span>
                 在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，选择 <strong>Open SSH</strong> 生成补丁文件（<code>UPD12345.bin</code>）。
+                <figure class="tool-screenshot">
+                  <img src="assets/hutool/patch-generator.png" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
+                  <figcaption>来自本地压缩包的 HU Tool 2.6 PRE 界面示例，展示补丁类型选择；截图不代表该程序或生成的补丁已验证兼容所有主机。</figcaption>
+                </figure>
               </li>
               <li>
                 <span class="step-title">原名拷贝至 FAT32 U 盘根目录</span>
