@@ -1310,6 +1310,54 @@
     }
 
     .main { gap: 22px; }
+    main section[id] { scroll-margin-top: 92px; }
+
+    .workflow-nav {
+      position: sticky;
+      z-index: 80;
+      top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 7px;
+      border: 1px solid rgba(210, 222, 218, .92);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 8px 22px rgba(26, 53, 57, .08);
+      backdrop-filter: blur(14px);
+      scrollbar-width: thin;
+      overscroll-behavior-x: contain;
+    }
+
+    .workflow-nav-label {
+      flex: 0 0 auto;
+      padding: 0 9px 0 6px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .08em;
+    }
+
+    .workflow-nav a {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border-radius: 9px;
+      color: #506168;
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .workflow-nav a:hover,
+    .workflow-nav a[aria-current="step"] {
+      background: #e8f2ef;
+      color: #14515a;
+    }
+
+    .workflow-nav a[aria-current="step"] { box-shadow: inset 0 -2px #167b7c; }
 
     .hero {
       position: relative;
@@ -1572,6 +1620,9 @@
       .meta-pill { flex: 1 1 calc(50% - 6px); }
       .card { padding: 19px 15px; }
       .card h2 { align-items: flex-start; }
+      .workflow-nav { top: 6px; margin: 0 -2px; }
+      .workflow-nav-label { display: none; }
+      .workflow-nav a { padding: 7px 9px; font-size: 11.5px; }
       .route-grid, .tips-grid { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr; }
     }
@@ -1712,6 +1763,7 @@
 
     @media print {
       .toc-toggle, .toc-scrim, .sidebar-close { display: none !important; }
+      .workflow-nav { display: none !important; }
       .sidebar { display: none !important; }
       .layout { display: block; }
     }
@@ -1808,11 +1860,22 @@
       <!-- Live Update Notification Banner -->
       <div id="live-banner" class="live-banner" role="status" aria-live="polite"></div>
 
+      <nav class="workflow-nav" aria-label="安装流程导航">
+        <span class="workflow-nav-label">安装流程</span>
+        <a href="#prep">识别主机</a>
+        <a href="#install-modes">选择路线</a>
+        <a href="#ssh-unlock">开启 SSH</a>
+        <a href="#ssh-verify">连接验证</a>
+        <a href="#install">安装程序</a>
+        <a href="#usage">首次设置</a>
+        <a href="#troubleshoot">恢复与回滚</a>
+      </nav>
+
       <!-- Section 1: Identification, Branch Selection, Prep & Safety -->
       <section id="prep" class="card">
         <h2><span class="step-badge">01</span> 主机鉴别、分支选型与安全红线</h2>
 
-        <h3>第一步：如何确认你的车机是原厂 NBT？</h3>
+        <h3>先确认车机型号</h3>
         <p>进入车机 <strong>导航（Navigation）→ 按下 iDrive 旁边的 OPTION 键 → 导航系统版本（Navigation system version）</strong>，核对地图版本号中的关键词：</p>
         <div class="table-wrap">
           <table>
@@ -1935,9 +1998,9 @@
             <tbody>
               <tr>
                 <td><strong>是否需要解锁 SSH</strong></td>
-                <td>✅ 必须（仅需解锁一次，永久有效）</td>
-                <td>❌ 不需要（沿用原有 22/31 端口）</td>
-                <td>❌ 不需要（沿用原有 22/31 端口）</td>
+                <td>✅ 必须（先取得可用 SSH 访问）</td>
+                <td>❌ 不需要（已有端口可连接时直接更新）</td>
+                <td>❌ 不需要（已有端口可连接时直接更新）</td>
               </tr>
               <tr>
                 <td><strong>是否需要先卸载旧版</strong></td>
@@ -1971,10 +2034,10 @@
       <!-- Section 3: Unlock SSH -->
       <section id="ssh-unlock" class="card">
         <h2>
-          <span class="step-badge">03</span> 第一阶段：开启 NBT 主机 SSH 端口
+          <span class="step-badge">03</span> 开启 NBT 主机 SSH 端口
           <span class="tag-optional">仅首次安装需要 · 更新安装可跳过</span>
         </h2>
-        <p>原厂 NBT 默认关闭 SSH，首次安装前任选以下一种方案解锁（解锁一次后长期有效，后续升级 CarPlay 无需重复操作）：</p>
+        <p>原厂 NBT 默认关闭 SSH。首次安装前选择一种可用方式：FeatureInstaller 通常开启 22 端口；U 盘 BIN 补丁先测试 31 端口。已有 SSH 端口仍可连接时，后续更新无需重复解锁。</p>
 
         <div class="table-wrap">
           <table>
@@ -1997,7 +2060,7 @@
               </tr>
               <tr>
                 <td><strong>方法二：社区 UPD01234.bin</strong></td>
-                <td><code>22</code></td>
+                <td><code>31</code>（临时 SSH）</td>
                 <td>免费</td>
                 <td>⭐⭐⭐ 中等</td>
                 <td>无需运行电脑端软件，直接 U 盘升级口测试；较新固件可能已封堵。</td>
@@ -2016,7 +2079,7 @@
         <div class="tab-group">
           <div class="tabs" role="tablist">
             <button class="tab-btn active" data-tab="tab-fi">方法一：FeatureInstaller（22 端口）</button>
-            <button class="tab-btn" data-tab="tab-upd">方法二：UPD01234.bin（22 端口）</button>
+            <button class="tab-btn" data-tab="tab-upd">方法二：UPD01234.bin（31 端口）</button>
             <button class="tab-btn" data-tab="tab-hutool">方法三：HU Tool 2.6（31 → 22）</button>
           </div>
 
@@ -2042,7 +2105,7 @@
           </div>
 
           <div id="tab-upd" class="tab-panel">
-            <div class="print-panel-title">开 SSH 方法二：社区 UPD01234.bin U 盘补丁（开启 22 端口 · 免费）</div>
+            <div class="print-panel-title">开 SSH 方法二：社区 UPD01234.bin U 盘补丁（开启 31 端口 · 免费）</div>
             <ol class="steps">
               <li>
                 <span class="step-title">准备 FAT32 格式空白 U 盘</span>
@@ -2060,7 +2123,7 @@
               </li>
               <li>
                 <span class="step-title">拔盘并重启主机</span>
-                更新结束后（或无弹窗时静置 30–60 秒），拔下 U 盘，长按中控音量旋钮约 25–30 秒强制重启主机，待重启完毕后进入第四阶段测试 22 端口。
+                更新结束后（或无弹窗时静置 30–60 秒），拔下 U 盘，长按中控音量旋钮约 25–30 秒强制重启主机，待重启完毕后进入第四阶段测试 31 端口。若端口未开放，按 HU Tool 方法的说明让车机完成完整休眠后再测。
               </li>
             </ol>
           </div>
@@ -2110,7 +2173,7 @@
 
       <!-- Section 4: Verify SSH -->
       <section id="ssh-verify" class="card">
-        <h2><span class="step-badge">04</span> 第二阶段：验证 SSH 端口连通性</h2>
+        <h2><span class="step-badge">04</span> 验证 SSH 端口连通性</h2>
         <p>首次安装解锁后必须先验证端口已通；更新安装若遇安装器连不上车机，也可用本节命令排查。保持 ENET 线连接车辆 OBD 与电脑且车辆通电：</p>
 
         <h3>1. 确认网卡 IP 设置</h3>
@@ -2119,7 +2182,7 @@
         <h3>2. 执行 SSH 测试命令（一键复制）</h3>
         <p>在 Windows <strong>以管理员身份打开 CMD / PowerShell</strong>（或 macOS 打开终端），按你开启的端口执行：</p>
 
-        <p><strong>▶ 22 端口（FeatureInstaller / UPD01234.bin）：</strong></p>
+        <p><strong>▶ 22 端口（FeatureInstaller，或已按可选步骤启用 22 的主机）：</strong></p>
         <div class="code-box">
           <code>ssh root@169.254.199.99</code>
           <button class="copy-btn" data-copy="ssh root@169.254.199.99">复制</button>
@@ -2130,7 +2193,7 @@
           <button class="copy-btn" data-copy="ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1">复制</button>
         </div>
 
-        <p><strong>▶ 31 端口（HU Tool 2.6 / UPD12345.bin）：</strong></p>
+        <p><strong>▶ 31 端口（U 盘 BIN 补丁，包括 UPD01234.bin / HU Tool 生成的 UPD12345.bin）：</strong></p>
         <div class="code-box">
           <code>ssh -p 31 root@169.254.199.99</code>
           <button class="copy-btn" data-copy="ssh -p 31 root@169.254.199.99">复制</button>
@@ -2156,7 +2219,7 @@
 
       <!-- Section 5: Install / Update CarPlay -->
       <section id="install" class="card">
-        <h2><span class="step-badge">05</span> 第三阶段：推送安装 / 更新 CarPlay 主程序</h2>
+        <h2><span class="step-badge">05</span> 推送安装或更新 CarPlay 主程序</h2>
         <p>推荐前往 <strong>valinet Releases</strong>（或页面底部第 10 节最新版本卡片直链）下载最新安装包（Windows：<code>NBT-AndroidAuto-Installer-*.exe</code>；macOS / Linux / Win11 被拦截：<code>NBT-AndroidAuto-Installer-*-python.zip</code>）。如选用 <code>JayJay3071</code> 分支，则下载其 Releases 对应安装器。</p>
 
         <div class="callout callout-info">
@@ -2426,18 +2489,48 @@
     // =====================================================
     // 1. UI Interactions (Tabs, Checklist, Copy, TOC)
     // =====================================================
-    document.querySelectorAll('.tab-group').forEach(group => {
+    document.querySelectorAll('.tab-group').forEach((group, groupIndex) => {
       const btns = group.querySelectorAll('.tab-btn');
       const panels = group.querySelectorAll('.tab-panel');
-      btns.forEach(btn => {
+      const tablist = group.querySelector('.tabs');
+      if (tablist) tablist.setAttribute('role', 'tablist');
+      const activateTab = (btn, focus = false) => {
+        btns.forEach(tab => {
+          const selected = tab === btn;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          const panel = group.querySelector('#' + CSS.escape(tab.dataset.tab));
+          if (panel) {
+            panel.classList.toggle('active', selected);
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            panel.setAttribute('aria-hidden', String(!selected));
+          }
+        });
+        if (focus) btn.focus();
+      };
+      btns.forEach((btn, index) => {
+        if (!btn.id) btn.id = `guide-tab-${groupIndex + 1}-${index + 1}`;
+        btn.setAttribute('aria-controls', btn.dataset.tab);
         btn.addEventListener('click', () => {
-          btns.forEach(b => b.classList.remove('active'));
-          panels.forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          const target = group.querySelector('#' + btn.dataset.tab);
-          if (target) target.classList.add('active');
+          activateTab(btn);
+        });
+        btn.addEventListener('keydown', event => {
+          const current = [...btns].indexOf(btn);
+          let next = current;
+          if (event.key === 'ArrowRight') next = (current + 1) % btns.length;
+          else if (event.key === 'ArrowLeft') next = (current - 1 + btns.length) % btns.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = btns.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(btns[next], true);
         });
       });
+      const activeButton = group.querySelector('.tab-btn.active') || btns[0];
+      if (activeButton) activateTab(activeButton);
     });
 
     document.querySelectorAll('#prep-checklist li').forEach(item => {
@@ -2493,6 +2586,7 @@
 
     const sections = document.querySelectorAll('main section[id]');
     const tocLinks = document.querySelectorAll('.toc a');
+    const workflowLinks = [...document.querySelectorAll('.workflow-nav a')];
     const tocSidebar = document.getElementById('toc-sidebar');
     const tocToggle = document.getElementById('toc-toggle');
     const tocClose = document.getElementById('toc-close');
@@ -2522,7 +2616,17 @@
       tocLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === '#' + current);
       });
+      let activeFlowIndex = 0;
+      workflowLinks.forEach((link, index) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target && target.getBoundingClientRect().top <= window.innerHeight * 0.38) activeFlowIndex = index;
+      });
+      workflowLinks.forEach((link, index) => {
+        if (index === activeFlowIndex) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
     });
+    window.dispatchEvent(new Event('scroll'));
 
     // =====================================================
     // 2. Incremental Release Rendering & Live GitHub Check
