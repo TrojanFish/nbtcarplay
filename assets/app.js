@@ -1,0 +1,1151 @@
+(function () {
+  'use strict';
+
+  // =====================================================
+  // 0. Non-intrusive Toast Feedback & Print Trigger
+  // =====================================================
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById('app-toast');
+    if (!toast || !message) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  const printPdfBtn = document.getElementById('btn-print-pdf');
+  if (printPdfBtn) {
+    printPdfBtn.addEventListener('click', () => {
+      showToast('正在打开打印 / 导出 PDF 面板…');
+      window.print();
+    });
+  }
+
+  // =====================================================
+  // 1. Theme Switcher (Light / Car-Cockpit Dark)
+  // =====================================================
+  const THEME_KEY = 'nbt_carplay_theme_v1';
+  function applyTheme(theme, persist = false) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'dark' ? '切换为日间浅色模式' : '切换为车内暗黑模式');
+      btn.title = theme === 'dark' ? '切换为日间浅色模式' : '切换为车内暗黑模式';
+    });
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    }
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+      showToast(next === 'dark' ? '已切换至车内暗黑模式' : '已切换至日间浅色模式');
+    });
+  });
+
+  // =====================================================
+  // 2. Copy Buttons (Code Blocks & Inline Chips)
+  // =====================================================
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制';
+      btn.classList.add('copied');
+      showToast('已复制到剪贴板');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    });
+  });
+
+  // =====================================================
+  // 3. Interactive Head-Unit Checker
+  // =====================================================
+  const unitFeedback = {
+    next: {
+      cls: 'ok',
+      msg: '✅ 支持！你的车机是原厂 NBT（HU_NBT，2013–2016 F 系），这是本项目唯一支持且完美适配的型号，可以继续按流程操作。'
+    },
+    route: {
+      cls: 'no',
+      msg: '❌ 不支持：ROUTE 对应 EntryNav（小屏简配主机），硬件与系统架构与 NBT 完全不同，切勿刷入任何补丁。'
+    },
+    evo: {
+      cls: 'no',
+      msg: '❌ 不支持：EVO / WAY 对应 NBT EVO 或 EntryNav2。NBT EVO 原厂即可通过 FSC/设码激活自带 CarPlay，严禁混用本教程及 EVO 解锁工具。'
+    },
+    cic: {
+      cls: 'no',
+      msg: '❌ 不支持：PREMIUM / MOVE / MOTION 属于更早期的 CIC / Champ2 主机，不支持本项目有线 CarPlay 部署。'
+    }
+  };
+  const unitResult = document.getElementById('unit-result');
+  document.querySelectorAll('.unit-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const key = pill.dataset.unit;
+      const info = unitFeedback[key];
+      document.querySelectorAll('.unit-pill').forEach(p => p.classList.remove('active-ok', 'active-no'));
+      if (!info || !unitResult) return;
+      pill.classList.add(info.cls === 'ok' ? 'active-ok' : 'active-no');
+      unitResult.className = `unit-result show ${info.cls}`;
+      unitResult.textContent = info.msg;
+    });
+  });
+
+  // =====================================================
+  // 4. Prep Checklist Persistence & Progress
+  // =====================================================
+  const CHECKLIST_KEY = 'nbt_carplay_prep_checklist_v1';
+  const checklistResetBtn = document.getElementById('checklist-reset');
+  function updateChecklistProgress(announceComplete = false) {
+    const boxes = [...document.querySelectorAll('#prep-checklist input[type="checkbox"]')];
+    const done = boxes.filter(b => b.checked).length;
+    const total = boxes.length || 1;
+    const badge = document.getElementById('checklist-progress');
+    const sideStat = document.getElementById('sidebar-checklist-stat');
+    const topStat = document.getElementById('topbar-checklist-stat');
+    const fill = document.getElementById('checklist-fill');
+    if (badge) {
+      badge.textContent = done === boxes.length ? `${done} / ${boxes.length} 已就绪` : `${done} / ${boxes.length} 完成`;
+      badge.className = `status-pill ${done === boxes.length ? 'status-ok' : 'status-exp'}`;
+    }
+    if (fill) {
+      fill.style.transform = `scaleX(${done / total})`;
+    }
+    if (checklistResetBtn) {
+      checklistResetBtn.hidden = done === 0;
+    }
+    if (sideStat) sideStat.textContent = `准备清单 ${done}/${boxes.length}`;
+    if (topStat) topStat.textContent = `准备 ${done}/${boxes.length}`;
+    if (announceComplete && done === boxes.length) {
+      showToast('准备工作全部就绪，可继续下一步实操');
+    }
+  }
+  document.querySelectorAll('#prep-checklist li').forEach(item => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    try {
+      const saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+      checkbox.checked = Boolean(saved[checkbox.id]);
+      item.classList.toggle('checked', checkbox.checked);
+    } catch (_) {}
+    item.addEventListener('click', e => {
+      if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
+      item.classList.toggle('checked', checkbox.checked);
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+        saved[checkbox.id] = checkbox.checked;
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(saved));
+      } catch (_) {}
+      updateChecklistProgress(true);
+    });
+  });
+  if (checklistResetBtn) {
+    checklistResetBtn.addEventListener('click', () => {
+      document.querySelectorAll('#prep-checklist li').forEach(item => {
+        const cb = item.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = false;
+        item.classList.remove('checked');
+      });
+      try { localStorage.removeItem(CHECKLIST_KEY); } catch (_) {}
+      updateChecklistProgress(false);
+      showToast('已重置动手前准备清单');
+    });
+  }
+  updateChecklistProgress(false);
+
+  // =====================================================
+  // 5. Accessible Tabs + State-Driven Configurator Sync
+  // =====================================================
+  const CONFIG_KEY = 'nbt_carplay_config_v1';
+  const userConfig = { mode: 'fresh', branch: 'valinet', os: 'win', port: '22', fullView: false };
+  try {
+    const savedCfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+    Object.assign(userConfig, savedCfg);
+    if (userConfig.branch !== 'valinet' && userConfig.branch !== 'jayjay') {
+      userConfig.branch = 'valinet';
+    }
+  } catch (_) {}
+
+  function activateTabElement(group, btn, focus = false) {
+    const btns = group.querySelectorAll('.tab-btn');
+    btns.forEach(tab => {
+      const selected = tab === btn;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = group.querySelector('#' + CSS.escape(tab.dataset.tab));
+      if (panel) {
+        panel.classList.toggle('active', selected);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.setAttribute('aria-hidden', String(!selected));
+      }
+    });
+    if (focus) btn.focus();
+  }
+
+  document.querySelectorAll('.tab-group').forEach((group, groupIndex) => {
+    const btns = group.querySelectorAll('.tab-btn');
+    const tablist = group.querySelector('.tabs');
+    if (tablist) tablist.setAttribute('role', 'tablist');
+    btns.forEach((btn, index) => {
+      if (!btn.id) btn.id = `guide-tab-${groupIndex + 1}-${index + 1}`;
+      btn.setAttribute('aria-controls', btn.dataset.tab);
+      btn.addEventListener('click', () => {
+        activateTabElement(group, btn);
+        if (btn.dataset.syncPort) {
+          userConfig.port = btn.dataset.syncPort;
+          syncConfigUI(true);
+        }
+        if (btn.dataset.syncMode) {
+          userConfig.mode = btn.dataset.syncMode;
+          syncConfigUI(true);
+        }
+      });
+      btn.addEventListener('keydown', event => {
+        const current = [...btns].indexOf(btn);
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % btns.length;
+        else if (event.key === 'ArrowLeft') next = (current - 1 + btns.length) % btns.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = btns.length - 1;
+        else return;
+        event.preventDefault();
+        activateTabElement(group, btns[next], true);
+      });
+    });
+    const activeButton = group.querySelector('.tab-btn.active') || btns[0];
+    if (activeButton) activateTabElement(group, activeButton);
+  });
+
+  function syncConfigUI(persist = false) {
+    if (persist) {
+      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(userConfig)); } catch (_) {}
+    }
+
+    // 1) Update segmented buttons
+    document.querySelectorAll('[data-config-group]').forEach(group => {
+      const key = group.dataset.configGroup;
+      group.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === userConfig[key]);
+      });
+    });
+
+    const fullToggle = document.getElementById('toggle-full-view');
+    if (fullToggle) {
+      fullToggle.classList.toggle('active', userConfig.fullView);
+      fullToggle.setAttribute('aria-pressed', String(userConfig.fullView));
+      fullToggle.textContent = userConfig.fullView ? '✓ 当前：完整显示所有步骤' : '显示完整图文（不折叠无关步骤）';
+    }
+
+    // 2) Highlight selected branch card & route card
+    document.querySelectorAll('[data-branch-card]').forEach(card => {
+      card.classList.toggle('is-selected', card.dataset.branchCard === userConfig.branch);
+    });
+    document.querySelectorAll('[data-route-card]').forEach(card => {
+      card.classList.toggle('is-selected', card.dataset.routeCard === userConfig.mode);
+    });
+
+    // 3) Sync Section 03 & Section 04 collapse/skip state
+    const shouldSkipSsh = !userConfig.fullView && userConfig.mode !== 'fresh';
+    const skipUnlock = document.getElementById('skip-ssh-unlock');
+    const bodyUnlock = document.getElementById('ssh-unlock-body');
+    const skipVerify = document.getElementById('skip-ssh-verify');
+    const bodyVerify = document.getElementById('ssh-verify-body');
+    if (skipUnlock && bodyUnlock) {
+      skipUnlock.classList.toggle('show', shouldSkipSsh);
+      bodyUnlock.classList.toggle('collapsed', shouldSkipSsh);
+    }
+    if (skipVerify && bodyVerify) {
+      skipVerify.classList.toggle('show', shouldSkipSsh);
+      bodyVerify.classList.toggle('collapsed', shouldSkipSsh);
+    }
+
+    // 4) Sync Section 04 SSH port highlight
+    const portBadge = document.getElementById('ssh-port-badge');
+    if (portBadge) portBadge.textContent = `当前聚焦：${userConfig.port} 端口`;
+    document.querySelectorAll('[data-port-card]').forEach(card => {
+      const isMatch = card.dataset.portCard === userConfig.port;
+      card.classList.toggle('highlighted', isMatch);
+      card.classList.toggle('dimmed', !userConfig.fullView && !isMatch);
+      const tag = card.querySelector('[data-port-tag]');
+      if (tag) tag.style.display = isMatch ? 'inline-block' : 'none';
+    });
+
+    // 5) Sync Section 05 install tab & disclosures & dynamic port text
+    const instGroup = document.getElementById('install-tabs');
+    if (instGroup) {
+      const targetBtn = instGroup.querySelector(`.tab-btn[data-sync-mode="${userConfig.mode}"]`);
+      if (targetBtn) activateTabElement(instGroup, targetBtn);
+    }
+    const unixDisc = document.getElementById('unix-platform-disclosure');
+    if (unixDisc) unixDisc.open = userConfig.os === 'unix';
+    const port31Disc = document.getElementById('port31-disclosure');
+    if (port31Disc) port31Disc.open = userConfig.port === '31';
+    document.querySelectorAll('.dynamic-port-text').forEach(el => {
+      el.textContent = userConfig.port === '31' ? '31（当前选择）' : '22（当前选择）';
+    });
+
+    // 6) Summary text & interactive journey stepper
+    const modeNames = { fresh: '首次全新安装', minor: '同架构常规更新', major: '跨代 / 跨分支升级' };
+    const branchNames = { valinet: 'valinet 主线', jayjay: 'JayJay3071' };
+    const osNames = { win: 'Windows', unix: 'macOS / Linux' };
+    const nextStepHint = userConfig.mode === 'fresh'
+      ? '请按 01 → 03 → 04 → 05 依次操作。'
+      : '已为你收起首次开 SSH 步骤，直接核对第 05 步即可。';
+    const nextLink = document.getElementById('config-next-link');
+    if (nextLink) {
+      nextLink.href = userConfig.mode === 'fresh' ? '#prep' : '#install';
+      nextLink.textContent = userConfig.mode === 'fresh' ? '从主机确认开始 →' : '前往安装与更新 →';
+    }
+    const summaryEl = document.getElementById('config-summary');
+    if (summaryEl) {
+      const span = summaryEl.querySelector('span');
+      if (span) {
+        span.innerHTML = `当前路线：<strong>${modeNames[userConfig.mode]}</strong> · 目标 <strong>${branchNames[userConfig.branch]}</strong> · <strong>${osNames[userConfig.os]} + ${userConfig.port} 端口</strong>。${nextStepHint}`;
+      }
+    }
+    const journeyEl = document.getElementById('config-journey');
+    if (journeyEl) {
+      const steps = [
+        { num: '01', label: '鉴别选型', href: '#prep', skipped: false, primary: userConfig.mode === 'fresh' },
+        { num: '03', label: '开启 SSH', href: '#ssh-unlock', skipped: shouldSkipSsh, primary: false },
+        { num: '04', label: '验证连通', href: '#ssh-verify', skipped: shouldSkipSsh, primary: false },
+        { num: '05', label: userConfig.mode === 'major' ? '先卸再装' : '推送安装', href: '#install', skipped: false, primary: userConfig.mode !== 'fresh' },
+        { num: '06', label: '调优避坑', href: '#usage', skipped: false, primary: false }
+      ];
+      journeyEl.innerHTML = steps.map((step, idx) => {
+        const cls = `journey-step${step.primary ? ' is-primary' : ''}${step.skipped ? ' is-skipped' : ''}`;
+        const suffix = step.skipped ? '（已跳过）' : '';
+        const node = `<a class="${cls}" href="${step.href}" title="${step.num} ${step.label}${suffix}"><span class="journey-step-num">${step.num}</span><span class="journey-step-label">${step.label}</span></a>`;
+        return idx < steps.length - 1 ? `${node}<span class="journey-arrow" aria-hidden="true">→</span>` : node;
+      }).join('');
+    }
+  }
+
+  document.querySelectorAll('[data-config-group]').forEach(group => {
+    const key = group.dataset.configGroup;
+    group.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userConfig[key] = btn.dataset.value;
+        syncConfigUI(true);
+      });
+    });
+  });
+
+  const toggleFullViewBtn = document.getElementById('toggle-full-view');
+  if (toggleFullViewBtn) {
+    toggleFullViewBtn.addEventListener('click', () => {
+      userConfig.fullView = !userConfig.fullView;
+      syncConfigUI(true);
+    });
+  }
+
+  document.querySelectorAll('[data-expand-section]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = document.getElementById(btn.dataset.expandSection);
+      if (body) body.classList.remove('collapsed');
+      const notice = btn.closest('.skip-notice');
+      if (notice) notice.classList.remove('show');
+    });
+  });
+
+  syncConfigUI(false);
+
+  // =====================================================
+  // 6. Responsive Drawer TOC & Edge-Rail Scroll-Spy
+  // =====================================================
+  const tocSidebar = document.getElementById('toc-sidebar');
+  const tocToggle = document.getElementById('toc-toggle');
+  const tocClose = document.getElementById('toc-close');
+  const tocScrim = document.getElementById('toc-scrim');
+  const tocLinks = document.querySelectorAll('.toc a, .edge-toc a');
+  const drawerLinks = document.querySelectorAll('.toc a');
+  const sections = document.querySelectorAll('main section[id]');
+  const drawerMQ = window.matchMedia('(max-width: 1239px)');
+
+  function syncDrawerInert() {
+    const isDrawer = drawerMQ.matches;
+    const isOpen = tocSidebar.classList.contains('open');
+    if (!isDrawer) {
+      tocSidebar.classList.remove('open');
+      tocSidebar.setAttribute('aria-hidden', 'true');
+      tocSidebar.inert = true;
+      tocScrim.hidden = true;
+      tocToggle.setAttribute('aria-expanded', 'false');
+    } else {
+      tocSidebar.setAttribute('aria-hidden', String(!isOpen));
+      tocSidebar.inert = !isOpen;
+    }
+  }
+
+  function setTocOpen(open) {
+    if (!drawerMQ.matches) return;
+    tocSidebar.classList.toggle('open', open);
+    tocSidebar.setAttribute('aria-hidden', String(!open));
+    tocSidebar.inert = !open;
+    tocToggle.setAttribute('aria-expanded', String(open));
+    tocScrim.hidden = !open;
+    if (open) tocClose.focus();
+    else tocToggle.focus();
+  }
+
+  tocToggle.addEventListener('click', () => setTocOpen(!tocSidebar.classList.contains('open')));
+  tocClose.addEventListener('click', () => setTocOpen(false));
+  tocScrim.addEventListener('click', () => setTocOpen(false));
+  drawerLinks.forEach(link => link.addEventListener('click', () => setTocOpen(false)));
+  drawerMQ.addEventListener('change', syncDrawerInert);
+  syncDrawerInert();
+
+  // Scroll spy + reading progress + floating back-to-top
+  const readProgressBar = document.getElementById('read-progress-bar');
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  window.addEventListener('scroll', () => {
+    let current = 'prep';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 130) current = sec.getAttribute('id');
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      const lastSec = sections[sections.length - 1];
+      if (lastSec) current = lastSec.getAttribute('id');
+    }
+    tocLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+    if (readProgressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      readProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('show', window.scrollY > 480);
+    }
+  }, { passive: true });
+  window.dispatchEvent(new Event('scroll'));
+
+  // =====================================================
+  // 7. Emergency Rescue Modal
+  // =====================================================
+  const rescueModal = document.getElementById('rescue-modal');
+  const rescueClose = document.getElementById('rescue-close');
+  let lastRescueFocus = null;
+
+  function openRescueModal(trigger) {
+    lastRescueFocus = trigger || document.activeElement;
+    rescueModal.hidden = false;
+    rescueModal.classList.add('open');
+    rescueClose.focus();
+  }
+  function closeRescueModal() {
+    rescueModal.classList.remove('open');
+    rescueModal.hidden = true;
+    if (lastRescueFocus && typeof lastRescueFocus.focus === 'function' && !lastRescueFocus.closest('[inert]')) {
+      lastRescueFocus.focus();
+    } else if (drawerMQ.matches && tocToggle) {
+      tocToggle.focus();
+    }
+  }
+  document.querySelectorAll('[data-open-rescue]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTocOpen(false);
+      openRescueModal(btn);
+    });
+  });
+  rescueClose.addEventListener('click', closeRescueModal);
+  rescueModal.addEventListener('click', e => {
+    if (e.target === rescueModal) closeRescueModal();
+  });
+  const gotoSec7 = document.getElementById('rescue-goto-sec7');
+  if (gotoSec7) gotoSec7.addEventListener('click', closeRescueModal);
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (rescueModal.classList.contains('open')) closeRescueModal();
+      else if (tocSidebar.classList.contains('open')) setTocOpen(false);
+    }
+  });
+
+  // =====================================================
+  // 8. Incremental Release Rendering & Live GitHub Check
+  // =====================================================
+  const CACHE_KEY = 'nbt_carplay_live_cache_v1';
+  const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+  const BASE_DATA = window.NBT_RELEASES_DATA || { lastSyncedAt: '', trackedRepos: [], releases: [] };
+  let liveExtraReleases = [];
+  let activeFilter = 'all';
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function sanitizeHttpUrl(rawUrl, allowRelativeDownload = false) {
+    try {
+      const s = String(rawUrl || '').trim();
+      if (!s) return '#';
+      if (allowRelativeDownload && s.startsWith('/download/')) return s;
+      const parsed = new URL(s, window.location.origin);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.href;
+      }
+    } catch (_) {}
+    return '#';
+  }
+
+  function getDownloadHref(rawUrl) {
+    try {
+      const url = new URL(rawUrl, window.location.href);
+      const parts = url.pathname.split('/').map(part => decodeURIComponent(part));
+      const allowedRepos = new Set(['valinet/nbt-android-auto', 'JayJay3071/nbt-android-auto', 'Kammelleon/NBT-CarPlay']);
+      const onCloudflareWorker = window.location.hostname === 'nbtcarplay.208188.xyz' || window.location.hostname.endsWith('.workers.dev');
+      if (!onCloudflareWorker) return rawUrl;
+      if (url.hostname === 'github.com' && url.pathname === '/user-attachments/files/35550208/UPD01234.bin.txt') {
+        return '/download/community/UPD01234.bin.txt';
+      }
+      if (url.hostname !== 'github.com' || parts.length !== 7 || parts[3] !== 'releases' || parts[4] !== 'download') return rawUrl;
+      if (!allowedRepos.has(`${parts[1]}/${parts[2]}`)) return rawUrl;
+      if (!/^[A-Za-z0-9._-]{1,180}$/.test(parts[5]) || !/^[A-Za-z0-9._-]{1,180}\.(exe|zip)$/i.test(parts[6])) return rawUrl;
+      return `/download/${parts.slice(1).map(encodeURIComponent).join('/')}`;
+    } catch {
+      return rawUrl;
+    }
+  }
+
+  document.querySelectorAll('[data-relay-download]').forEach(link => {
+    link.href = getDownloadHref(link.href);
+  });
+
+  function formatShortTime(iso) {
+    if (!iso) return '本地基线';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function classifyChangeType(line) {
+    const low = line.toLowerCase();
+    if (/(fix|bug|crash|hang|dead|eliminate|hiccup|repair|shutdown|stop idle)/.test(low)) return 'fix';
+    if (/(add|new|support|enable|introduce)/.test(low)) return 'new';
+    return 'chg';
+  }
+
+  function renderInlineMarkdown(source) {
+    return escapeHtml(source)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, rawHref) => {
+        const safeHref = sanitizeHttpUrl(rawHref);
+        return safeHref === '#'
+          ? label
+          : `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      })
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function parseRawBodyToChanges(body) {
+    if (!body || !body.trim()) {
+      return [{ type: 'chg', html: '上游未附带文字更新说明，请点击版本号前往 GitHub 查看详情。' }];
+    }
+    const sourceLines = body.split(/\r?\n/);
+    const sectionStart = sourceLines.findIndex(line => /^\s{0,3}#{0,6}\s*(?:changes since|what'?s changed|changelog)\b/i.test(line));
+    const selectedLines = sectionStart >= 0 ? sourceLines.slice(sectionStart + 1) : sourceLines;
+    const hasBullets = selectedLines.some(line => /^\s*[-*+]\s+/.test(line));
+    const lines = [];
+    let inCodeFence = false;
+    let current = '';
+    for (const raw of selectedLines) {
+      const line = raw.trim();
+      if (/^```/.test(line)) { inCodeFence = !inCodeFence; continue; }
+      if (inCodeFence || !line) continue;
+      if (/^#{1,6}\s/.test(line) && sectionStart >= 0) break;
+      const bullet = line.match(/^[-*+]\s+(.+)$/);
+      if (bullet) {
+        if (current) lines.push(current);
+        current = bullet[1].trim()
+          .replace(/^\[[0-9a-f]{7,10}\]\(https?:\/\/[^)]+\)\s*/i, '')
+          .replace(/^[0-9a-f]{7,10}\s+/i, '');
+      } else if (current && raw.match(/^\s{2,}\S/)) {
+        current += ` ${line}`;
+      } else if (sectionStart < 0 && !hasBullets && !/^#{1,6}\s/.test(line) && line.length >= 4) {
+        if (current) lines.push(current);
+        current = line;
+      }
+    }
+    if (current) lines.push(current);
+
+    if (!lines.length) {
+      return [{ type: 'chg', html: escapeHtml(body.trim().slice(0, 360)) }];
+    }
+    return lines.map(line => ({
+      type: classifyChangeType(line),
+      html: renderInlineMarkdown(line)
+    }));
+  }
+
+  function getMergedReleases() {
+    const seen = new Set();
+    const merged = [];
+    for (const r of [...liveExtraReleases, ...(BASE_DATA.releases || [])]) {
+      if (!seen.has(r.id)) {
+        seen.add(r.id);
+        merged.push(r);
+      }
+    }
+    return merged;
+  }
+
+  function updateQuickDownloadBar(latestValinet) {
+    if (!latestValinet) return;
+    const titleEl = document.getElementById('quick-dl-title');
+    const linksEl = document.getElementById('quick-dl-links');
+    if (titleEl) {
+      titleEl.textContent = `推荐下载：valinet ${latestValinet.tag}${latestValinet.isLiveDiscover ? '（⚡ 实时发现）' : '（内置一键安装器）'}`;
+    }
+    if (linksEl && latestValinet.assets && latestValinet.assets.length) {
+      const exeAsset = latestValinet.assets.find(a => /\.exe$/i.test(a.name));
+      const pyAsset = latestValinet.assets.find(a => /\.zip$/i.test(a.name));
+      const btns = [];
+      if (exeAsset) {
+        const safeRaw = sanitizeHttpUrl(exeAsset.url);
+        const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
+        const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">⚡ CF 中转 · Windows 安装器 (.exe)</a>${original}</span>`);
+      }
+      if (pyAsset) {
+        const safeRaw = sanitizeHttpUrl(pyAsset.url);
+        const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
+        const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">⚡ CF 中转 · Python 版</a>${original}</span>`);
+      }
+      if (!btns.length) {
+        latestValinet.assets.slice(0, 2).forEach((a, i) => {
+          const safeRaw = sanitizeHttpUrl(a.url);
+          const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
+          const isRelayed = href !== safeRaw;
+          const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+          const label = isRelayed ? '⚡ CF 中转' : '⬇ 下载';
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${label} · ${escapeHtml(a.name)}</a>${original}</span>`);
+        });
+      }
+      btns.push('<a class="dl-btn secondary" href="#changelog">全部版本</a>');
+      linksEl.innerHTML = btns.join('');
+    }
+  }
+
+  function updateHeaderBadges() {
+    const merged = getMergedReleases();
+    const latestValinet = merged.find(r => r.repoId === 'valinet');
+    const latestJayjay = merged.find(r => r.repoId === 'jayjay');
+
+    if (latestValinet) {
+      const pill = document.getElementById('hero-latest-pill');
+      if (pill) pill.textContent = `最新推荐：valinet ${latestValinet.tag}`;
+      const tv = document.getElementById('table-valinet-ver');
+      if (tv) tv.textContent = latestValinet.tag;
+      updateQuickDownloadBar(latestValinet);
+    }
+    if (latestJayjay) {
+      const tj = document.getElementById('table-jayjay-ver');
+      if (tj) tj.textContent = latestJayjay.tag;
+    }
+    if (latestValinet && latestJayjay) {
+      const badge = document.getElementById('hero-latest-badge');
+      if (badge) badge.textContent = `同步 valinet ${latestValinet.tag} & JayJay3071 ${latestJayjay.tag}`;
+    }
+
+    const syncText = formatShortTime(BASE_DATA.lastSyncedAt);
+    const sbTime = document.getElementById('sidebar-sync-time');
+    if (sbTime) sbTime.textContent = syncText;
+    const tbTime = document.getElementById('topbar-sync-time');
+    if (tbTime) tbTime.textContent = syncText;
+    const clMeta = document.getElementById('changelog-sync-meta');
+    if (clMeta) clMeta.textContent = `最近 Actions 归档：${syncText}（共 ${merged.length} 条记录）`;
+  }
+
+  let searchQuery = '';
+  const htmlTextCache = new Map();
+  const domParser = typeof DOMParser !== 'undefined' ? new DOMParser() : null;
+
+  function htmlToPlainText(rawHtml) {
+    const key = String(rawHtml || '');
+    if (htmlTextCache.has(key)) return htmlTextCache.get(key);
+    let text = '';
+    if (domParser) {
+      text = domParser.parseFromString(key, 'text/html').body.textContent || '';
+    } else {
+      text = key.replace(/<[^>]*>/g, ' ');
+    }
+    htmlTextCache.set(key, text);
+    return text;
+  }
+
+  function parseSearchTerms(query) {
+    return String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function evaluateReleaseMatch(rel, terms) {
+    if (!terms.length) return { matched: true, matchedInChanges: false };
+    const headerText = [
+      rel.tag,
+      rel.repoLabel,
+      rel.repoId,
+      rel.summary,
+      ...(rel.extraTags || [])
+    ].join(' ').toLowerCase();
+    const changesText = (rel.changes || [])
+      .map(c => htmlToPlainText(c.html))
+      .join(' ')
+      .toLowerCase();
+    const fullText = `${headerText} ${changesText}`;
+    const matched = terms.every(term => fullText.includes(term));
+    if (!matched) return { matched: false, matchedInChanges: false };
+    const matchedInChanges = terms.some(term => changesText.includes(term));
+    return { matched: true, matchedInChanges };
+  }
+
+  function highlightTextNodes(rootEl, terms) {
+    if (!rootEl || !terms.length) return;
+    const sortedTerms = [...new Set(terms)].sort((a, b) => b.length - a.length);
+    const regex = new RegExp(`(${sortedTerms.map(escapeRegExp).join('|')})`, 'gi');
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !node.nodeValue.trim()) continue;
+      const parentTag = node.parentElement ? node.parentElement.tagName : '';
+      if (parentTag === 'MARK' || parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+      textNodes.push(node);
+    }
+    for (const textNode of textNodes) {
+      const value = textNode.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(value)) continue;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(value)) !== null) {
+        if (match.index > lastIndex) {
+          frag.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'search-hit';
+        mark.textContent = match[0];
+        frag.appendChild(mark);
+        lastIndex = match.index + match[0].length;
+      }
+      if (lastIndex < value.length) {
+        frag.appendChild(document.createTextNode(value.slice(lastIndex)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    }
+  }
+
+  function renderChangelog() {
+    const container = document.getElementById('changelog-timeline');
+    if (!container) return;
+
+    const merged = getMergedReleases();
+    const repoFiltered = activeFilter === 'all' ? merged : merged.filter(r => r.repoId === activeFilter);
+    const terms = parseSearchTerms(searchQuery);
+    const matchedEntries = [];
+
+    for (const rel of repoFiltered) {
+      const res = evaluateReleaseMatch(rel, terms);
+      if (res.matched) {
+        matchedEntries.push({ rel, matchedInChanges: res.matchedInChanges });
+      }
+    }
+
+    const matchCountEl = document.getElementById('changelog-match-count');
+    if (matchCountEl) {
+      matchCountEl.textContent = (terms.length || activeFilter !== 'all')
+        ? `显示 ${matchedEntries.length} / ${merged.length} 个版本`
+        : `共 ${merged.length} 个版本`;
+    }
+
+    if (!matchedEntries.length) {
+      const emptyText = terms.length
+        ? `未找到包含“${escapeHtml(searchQuery.trim())}”的版本记录，可以尝试更换关键词或重置筛选条件。`
+        : '该分支暂无已收录的版本记录。';
+      const resetBtn = (terms.length || activeFilter !== 'all')
+        ? '<button type="button" class="changelog-reset-btn" id="changelog-reset-btn">重置筛选条件</button>'
+        : '';
+      container.innerHTML = `<div class="changelog-empty"><p>${emptyText}</p>${resetBtn}</div>`;
+      return;
+    }
+
+    const badgeMap = {
+      new: { cls: 'chg-new', text: '新增' },
+      fix: { cls: 'chg-fix', text: '修复' },
+      chg: { cls: 'chg-chg', text: '变更' }
+    };
+
+    container.innerHTML = matchedEntries.map(({ rel, matchedInChanges }, idx) => {
+      const isFirst = idx === 0 && activeFilter === 'all' && !terms.length;
+      const defaultExpanded = terms.length ? matchedInChanges : idx === 0;
+      const itemCls = rel.isLiveDiscover ? 'release-item live-fresh' : (isFirst ? 'release-item latest' : 'release-item');
+      const staggerMs = Math.min(idx, 8) * 45;
+      const repoCls = rel.repoId === 'valinet' ? 'repo-tag valinet' : 'repo-tag';
+      const preTag = rel.prerelease ? '<span class="repo-tag prerelease">Pre-release</span>' : '';
+      const liveTag = rel.isLiveDiscover ? '<span class="repo-tag live-tag">⚡ 刚刚实时发现</span>' : '';
+      const extras = (rel.extraTags || []).map(t => `<span class="repo-tag">${escapeHtml(t)}</span>`).join('');
+      const dateStr = rel.publishedAt ? `<span class="repo-tag">${escapeHtml(rel.publishedAt.slice(0, 10))}</span>` : '';
+
+      const assetsHtml = (rel.assets && rel.assets.length)
+        ? `<div class="asset-bar">${rel.assets.map(a => {
+            const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
+            const safeRaw = sanitizeHttpUrl(a.url);
+            const downloadHref = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
+            const fallback = downloadHref !== safeRaw ? ` <a class="asset-fallback" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
+            const relayBadge = downloadHref !== safeRaw ? '<span class="relay-label">CF 中转</span>' : '';
+            return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">⬇ ${escapeHtml(a.name)}${sz}${relayBadge}</a>${fallback}</span>`;
+          }).join('')}</div>`
+        : '';
+
+      const changeItems = rel.changes || [];
+      const changesHtml = changeItems.map(c => {
+        const b = badgeMap[c.type] || badgeMap.chg;
+        return `<li><span class="chg-badge ${b.cls}">${b.text}</span><span>${c.html}</span></li>`;
+      }).join('');
+      const changesBody = changeItems.length
+        ? `<div class="change-accordion${defaultExpanded ? ' is-open' : ''}" id="release-accordion-${idx}"${defaultExpanded ? '' : ' inert'}><div class="change-accordion-inner"><ul class="change-list" id="release-changes-${idx}">${changesHtml}</ul></div></div>`
+        : '';
+      const changesToggle = changeItems.length
+        ? `<button class="changes-toggle" type="button" aria-expanded="${defaultExpanded}" aria-controls="release-accordion-${idx}" data-count="${changeItems.length}">${defaultExpanded ? '收起变更日志' : `查看全部 ${changeItems.length} 条变更`}</button>`
+        : '';
+
+      return `
+        <div class="${itemCls}" style="--stagger-delay: ${staggerMs}ms">
+          <div class="release-head">
+            <a class="ver-tag" href="${escapeHtml(sanitizeHttpUrl(rel.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(rel.tag)}</a>
+            ${liveTag}
+            ${preTag}
+            <span class="${repoCls}">${escapeHtml(rel.repoLabel || rel.repoId)}</span>
+            ${extras}
+            ${dateStr}
+            <span class="release-summary">${escapeHtml(rel.summary || '')}</span>
+          </div>
+          ${assetsHtml}
+          ${changesBody}
+          ${changesToggle}
+        </div>
+      `;
+    }).join('');
+
+    if (terms.length) {
+      container.querySelectorAll('.ver-tag, .repo-tag, .release-summary, .change-list').forEach(el => {
+        highlightTextNodes(el, terms);
+      });
+    }
+  }
+
+  function showLiveBanner(type, htmlContent) {
+    const el = document.getElementById('live-banner');
+    if (!el) return;
+    el.className = `live-banner show ${type}`;
+    el.innerHTML = `<div>${htmlContent}</div><button class="live-banner-close" type="button" aria-label="关闭通知">×</button>`;
+    const closeBtn = el.querySelector('.live-banner-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { el.className = 'live-banner'; });
+  }
+
+  function setLiveStatusPill(cls, text) {
+    const pill = document.getElementById('live-status-pill');
+    if (!pill) return;
+    pill.className = `live-pill${cls ? ' ' + cls : ''}`;
+    pill.textContent = text;
+  }
+
+  function readCachedLive() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!Number.isFinite(parsed.checkedAt) || !Array.isArray(parsed.newReleases)) return null;
+      return parsed;
+    } catch (_) {}
+    return null;
+  }
+
+  async function checkLiveUpdates(force = false, manual = false) {
+    const btnHero = document.getElementById('btn-live-hero');
+    const btnSide = document.getElementById('btn-live-sidebar');
+    const btnTop = document.getElementById('btn-live-topbar');
+    const setLoading = (loading) => {
+      if (btnHero) {
+        btnHero.disabled = loading;
+        btnHero.textContent = loading ? '⏳ 查询中...' : '🔄 查实时版本';
+      }
+      if (btnSide) {
+        btnSide.disabled = loading;
+        btnSide.textContent = loading ? '⏳ 正在查询 GitHub...' : '🔄 检查 GitHub 实时更新';
+      }
+      if (btnTop) {
+        btnTop.disabled = loading;
+        btnTop.textContent = loading ? '⏳ 查询中' : '🔄 查更新';
+      }
+    };
+
+    if (!force) {
+      const cached = readCachedLive();
+      if (cached && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
+        liveExtraReleases = cached.newReleases;
+        updateHeaderBadges();
+        renderChangelog();
+        if (liveExtraReleases.length) {
+          setLiveStatusPill('ok', `⚡ 发现 ${liveExtraReleases.length} 个新版本`);
+          const links = liveExtraReleases.map(r =>
+            `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
+          ).join('、');
+          showLiveBanner('success', `<strong>⚡ 检测到 ${liveExtraReleases.length} 个尚未归档的实时新版本：</strong>${links}（已自动置顶显示在第 10 节及页顶下载栏）。`);
+        } else {
+          setLiveStatusPill('ok', '✓ 已是最新');
+          if (manual) {
+            showLiveBanner('info', `<strong>✅ 已是最新版本</strong>（15 分钟缓存内已核对；如需跳过缓存请再次点击按钮）。`);
+          }
+        }
+        return;
+      }
+    }
+
+    setLoading(true);
+    setLiveStatusPill('', '正在核对上游...');
+    try {
+      const cutoffMs = Date.parse(BASE_DATA.baselineCutoffDate || '2026-12-08T00:00:00Z');
+      const existingIds = new Set((BASE_DATA.releases || []).map(r => r.id));
+      const existingTagsByRepo = {};
+      (BASE_DATA.releases || []).forEach(r => {
+        existingTagsByRepo[r.repoId] = existingTagsByRepo[r.repoId] || new Set();
+        existingTagsByRepo[r.repoId].add(r.tag);
+      });
+
+      const repos = BASE_DATA.trackedRepos || [];
+      const found = [];
+      let rateLimited = false;
+      let succeededCount = 0;
+
+      await Promise.allSettled(repos.map(async (repo) => {
+        const url = `https://api.github.com/repos/${repo.owner}/${repo.repo}/releases?per_page=5`;
+        const fetchOpts = { headers: { Accept: 'application/vnd.github+json' } };
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+          fetchOpts.signal = AbortSignal.timeout(12000);
+        }
+        const resp = await fetch(url, fetchOpts);
+        if (resp.status === 403 || resp.status === 429) {
+          rateLimited = true;
+          return;
+        }
+        if (!resp.ok) return;
+        succeededCount += 1;
+        const rels = await resp.json();
+        for (const rel of rels) {
+          if (rel.draft) continue;
+          const tag = (rel.tag_name || '').trim();
+          if (!tag) continue;
+          const id = `${repo.id}:${tag}`;
+          const pubAt = rel.published_at || rel.created_at || '';
+          if (existingIds.has(id) || (existingTagsByRepo[repo.id] && existingTagsByRepo[repo.id].has(tag))) {
+            continue;
+          }
+          if (Date.parse(pubAt) < cutoffMs) continue;
+
+          const assets = (rel.assets || []).map(a => ({
+            name: a.name,
+            url: sanitizeHttpUrl(a.browser_download_url),
+            sizeMB: a.size ? Math.round((a.size / (1024 * 1024)) * 100) / 100 : null
+          }));
+
+          found.push({
+            id,
+            repoId: repo.id,
+            repoLabel: repo.label,
+            tag,
+            publishedAt: pubAt,
+            prerelease: Boolean(rel.prerelease),
+            curated: false,
+            autoAdded: true,
+            isLiveDiscover: true,
+            extraTags: ['实时 API 拉取'],
+            summary: (rel.name && rel.name !== tag) ? rel.name : `上游最新实时版本（${pubAt.slice(0, 10)}）`,
+            url: sanitizeHttpUrl(rel.html_url || `${repo.url}/releases/tag/${tag}`),
+            assets,
+            changes: parseRawBodyToChanges(rel.body || '')
+          });
+        }
+      }));
+
+      if (rateLimited && !found.length) {
+        setLiveStatusPill('warn', 'GitHub 限流 · 用本地归档');
+        if (manual) {
+          showLiveBanner('warn', '<strong>⚠️ GitHub 匿名 API 已达当前 IP 每小时 60 次限额</strong>，已自动展示稳定的本地归档版本（GitHub Actions 仍会每 2 小时在后台自动增量同步，不受影响）。');
+        }
+        return;
+      }
+
+      if (repos.length > 0 && succeededCount === 0 && !found.length) {
+        throw new Error('All upstream GitHub checks failed');
+      }
+
+      found.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+      liveExtraReleases = found;
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ checkedAt: Date.now(), newReleases: found }));
+      } catch (_) {}
+
+      updateHeaderBadges();
+      renderChangelog();
+
+      if (found.length) {
+        setLiveStatusPill('ok', `⚡ 发现 ${found.length} 个新版本`);
+        const links = found.map(r =>
+          `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
+        ).join('、');
+        showLiveBanner('success', `<strong>⚡ 发现 ${found.length} 个上游实时新版本：</strong>${links}！已增量置顶至页顶下载栏与 <a href="#changelog">第 10 节版本日志</a>。`);
+      } else {
+        setLiveStatusPill('ok', '✓ 已是最新');
+        if (manual) {
+          showLiveBanner('info', `<strong>✅ 核对完成：当前页面已是上游最新版本</strong>（检查时间：${formatShortTime(new Date().toISOString())}）。`);
+        }
+      }
+    } catch (_) {
+      setLiveStatusPill('warn', '离线 / 使用本地归档');
+      if (manual) {
+        showLiveBanner('warn', '<strong>⚠️ 当前网络无法连接 GitHub API（或处于离线状态）</strong>，正在展示完整离线归档内容。');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Expand/collapse the full change list per release with smooth accordion transition.
+  document.addEventListener('click', event => {
+    const resetBtn = event.target.closest('#changelog-reset-btn');
+    if (resetBtn) {
+      activeFilter = 'all';
+      searchQuery = '';
+      document.querySelectorAll('#repo-filters .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === 'all');
+      });
+      const input = document.getElementById('changelog-search');
+      const clearBtn = document.getElementById('changelog-search-clear');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      renderChangelog();
+      showToast('已重置版本筛选条件');
+      if (input) input.focus();
+      return;
+    }
+
+    const button = event.target.closest('.changes-toggle');
+    if (!button) return;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    const accordion = document.getElementById(button.getAttribute('aria-controls'));
+    if (accordion) {
+      accordion.classList.toggle('is-open', open);
+      accordion.inert = !open;
+    }
+    const count = Number(button.dataset.count) || (accordion ? accordion.querySelectorAll('.change-list > li').length : 0);
+    button.textContent = open ? '收起变更日志' : `查看全部 ${count} 条变更`;
+  });
+
+  // Search filter controls
+  const changelogSearchInput = document.getElementById('changelog-search');
+  const changelogSearchClear = document.getElementById('changelog-search-clear');
+  if (changelogSearchInput) {
+    const syncSearch = (val) => {
+      searchQuery = val;
+      if (changelogSearchClear) changelogSearchClear.hidden = !String(val || '').trim();
+      renderChangelog();
+    };
+    changelogSearchInput.addEventListener('input', e => syncSearch(e.target.value));
+    changelogSearchInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && changelogSearchInput.value) {
+        e.preventDefault();
+        changelogSearchInput.value = '';
+        syncSearch('');
+      }
+    });
+    if (changelogSearchClear) {
+      changelogSearchClear.addEventListener('click', () => {
+        changelogSearchInput.value = '';
+        syncSearch('');
+        changelogSearchInput.focus();
+      });
+    }
+  }
+
+  // Filter pills
+  document.querySelectorAll('#repo-filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#repo-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderChangelog();
+    });
+  });
+
+  // Live check buttons (manual = true so user always gets explicit feedback banner)
+  ['btn-live-hero', 'btn-live-sidebar', 'btn-live-topbar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => checkLiveUpdates(true, true));
+  });
+
+  // Restore cached result immediately; quietly refresh in background when stale (no layout jump if already up-to-date)
+  const cachedInit = readCachedLive();
+  if (cachedInit) {
+    liveExtraReleases = cachedInit.newReleases;
+    if (liveExtraReleases.length) {
+      setLiveStatusPill('ok', `⚡ 发现 ${liveExtraReleases.length} 个新版本`);
+    } else {
+      setLiveStatusPill('ok', '✓ 已是最新');
+    }
+  }
+  updateHeaderBadges();
+  renderChangelog();
+  if (window.location.protocol !== 'file:' && (!cachedInit || Date.now() - cachedInit.checkedAt >= CACHE_TTL_MS)) {
+    window.setTimeout(() => checkLiveUpdates(true, false), 250);
+  }
+
+  // Keyboard shortcut: press / to focus release changelog search
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    const input = document.getElementById('changelog-search');
+    if (!input) return;
+    e.preventDefault();
+    input.focus({ preventScroll: false });
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();

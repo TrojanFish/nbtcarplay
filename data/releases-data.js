@@ -20,14 +20,6 @@ window.NBT_RELEASES_DATA = {
       "label": "JayJay3071",
       "badgeClass": "",
       "url": "https://github.com/JayJay3071/nbt-android-auto"
-    },
-    {
-      "id": "kammelleon",
-      "owner": "Kammelleon",
-      "repo": "NBT-CarPlay",
-      "label": "Kammelleon 修复分支",
-      "badgeClass": "",
-      "url": "https://github.com/Kammelleon/NBT-CarPlay"
     }
   ],
   "releases": [
@@ -101,7 +93,7 @@ window.NBT_RELEASES_DATA = {
       "assets": [
         {
           "name": "NBT-AndroidAuto-Installer-2026.12.08.exe",
-          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.12.08",
+          "url": "https://github.com/JayJay3071/nbt-android-auto/releases/download/v2026.12.08/NBT-AndroidAuto-Installer-2026.12.08.exe",
           "sizeMB": null
         }
       ],
@@ -142,7 +134,7 @@ window.NBT_RELEASES_DATA = {
         },
         {
           "type": "fix",
-          "html": "衍生分支 <code>Kammelleon/NBT-CarPlay</code> 针对该版本修复挂倒挡/关闭倒车影像导致主机重启的窗口服务崩溃问题，并实现诊断日志闪存持久化。"
+          "html": "衍生分支 <a href=\"https://github.com/Kammelleon/NBT-CarPlay\" target=\"_blank\" rel=\"noopener noreferrer\"><code>Kammelleon/NBT-CarPlay</code></a> 曾针对该版本修复挂倒挡/关闭倒车影像导致主机重启的窗口服务崩溃问题，并实现诊断日志闪存持久化（相关能力现已被 <code>valinet 12.08.15+</code> 覆盖）。"
         }
       ]
     },

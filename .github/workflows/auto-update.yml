@@ -54,6 +54,18 @@ jobs:
             echo "No incremental changes to commit."
           fi
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate data and run automated tests
+        run: |
+          npm ci --omit=dev
+          python scripts/sync_releases.py --validate
+          npm run lint
+          npm test
+
       - name: Stage clean static site files
         run: |
           mkdir -p _site
@@ -61,6 +73,10 @@ jobs:
           cp -r data _site/
           cp -r assets _site/
           touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/assets/styles.css
+          test -s _site/assets/app.js
+          test -s _site/data/releases-data.js
 
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v5

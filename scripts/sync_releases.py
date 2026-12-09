@@ -11,11 +11,13 @@ Incremental upstream release tracker for BMW NBT CarPlay Guide.
 import argparse
 import datetime
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -132,6 +134,68 @@ def parse_body_to_changes(body: str) -> list:
     return items
 
 
+class SafeChangeHTMLParser(HTMLParser):
+    ALLOWED_TAGS = {"strong", "code", "a"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out = []
+        self.stack = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag in {"script", "style"}:
+            self.skip_depth += 1
+            return
+        if self.skip_depth or tag not in self.ALLOWED_TAGS:
+            return
+        if tag == "a":
+            href = ""
+            for k, v in attrs:
+                if k.lower() == "href" and v:
+                    parsed = urllib.parse.urlparse(v.strip())
+                    if parsed.scheme in {"http", "https"} and parsed.netloc:
+                        href = html.escape(v.strip(), quote=True)
+                    break
+            if not href:
+                return
+            self.out.append(f'<a href="{href}" target="_blank" rel="noopener noreferrer">')
+        else:
+            self.out.append(f"<{tag}>")
+        self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in {"script", "style"} and self.skip_depth:
+            self.skip_depth -= 1
+            return
+        if self.skip_depth or tag not in self.ALLOWED_TAGS:
+            return
+        if tag in self.stack:
+            while self.stack:
+                top = self.stack.pop()
+                self.out.append(f"</{top}>")
+                if top == tag:
+                    break
+
+    def handle_data(self, data):
+        if not self.skip_depth:
+            self.out.append(html.escape(data, quote=False))
+
+    def finish(self):
+        while self.stack:
+            self.out.append(f"</{self.stack.pop()}>")
+        return "".join(self.out)
+
+
+def sanitize_change_html(raw_html: str) -> str:
+    parser = SafeChangeHTMLParser()
+    parser.feed(str(raw_html or ""))
+    parser.close()
+    return parser.finish()
+
+
 def optional_llm_summarize(tag: str, repo_label: str, body: str):
     """
     Optional Chinese translation/summarization via any OpenAI-compatible API.
@@ -173,7 +237,16 @@ def optional_llm_summarize(tag: str, repo_label: str, body: str):
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S)
         parsed = json.loads(content)
         if isinstance(parsed.get("summary"), str) and isinstance(parsed.get("changes"), list):
-            return parsed
+            sanitized_changes = []
+            for item in parsed["changes"]:
+                if not isinstance(item, dict) or not isinstance(item.get("html"), str):
+                    return None
+                chg_type = item.get("type") if item.get("type") in {"new", "fix", "chg"} else "chg"
+                sanitized_changes.append({
+                    "type": chg_type,
+                    "html": sanitize_change_html(item["html"]),
+                })
+            return {"summary": parsed["summary"].strip(), "changes": sanitized_changes}
     except Exception as exc:
         print(f"[WARN] Optional LLM translation skipped for {tag}: {exc}", file=sys.stderr)
     return None
