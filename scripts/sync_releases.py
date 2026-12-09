@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""
+Incremental upstream release tracker for BMW NBT CarPlay Guide.
+- Reads data/releases-data.js
+- Checks tracked GitHub repositories for newly published releases
+- Preserves all curated Chinese historical entries (curated: true)
+- Prepends newly discovered releases with installer asset links
+- Optional: translates English release notes into Chinese if LLM_API_KEY is configured
+"""
+
+import argparse
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_FILE = os.path.join(ROOT_DIR, "data", "releases-data.js")
+JS_PREFIX = (
+    "// Auto-managed incremental release database for BMW NBT CarPlay Guide.\n"
+    "// Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.\n"
+    "window.NBT_RELEASES_DATA = "
+)
+
+
+def load_data(path: str) -> dict:
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    match = re.search(r"window\.NBT_RELEASES_DATA\s*=\s*(\{.*\})\s*;?\s*$", text, re.S)
+    if not match:
+        raise ValueError("Cannot parse window.NBT_RELEASES_DATA from " + path)
+    return json.loads(match.group(1))
+
+
+def save_data(path: str, data: dict) -> None:
+    content = JS_PREFIX + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def github_get_json(url: str) -> list:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "TrojanFish-nbtcarplay-guide-sync/1.0",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_iso(ts: str) -> datetime.datetime:
+    if not ts:
+        return datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
+    if ts.endswith("Z"):
+        ts = ts[:-1] + "+00:00"
+    dt = datetime.datetime.fromisoformat(ts)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt
+
+
+def classify_change_type(line: str) -> str:
+    low = line.lower()
+    if any(k in low for k in ["fix", "bug", "crash", "hang", "dead", "eliminate", "hiccup", "repair", "修复", "解决"]):
+        return "fix"
+    if any(k in low for k in ["add", "new", "support", "enable", "introduce", "新增", "支持"]):
+        return "new"
+    return "chg"
+
+
+def parse_body_to_changes(body: str, max_items: int = 12) -> list:
+    if not body:
+        return [{"type": "chg", "html": "上游未附带文字更新说明，请点击版本号前往 GitHub 查看详情。"}]
+
+    lines = []
+    for raw in body.splitlines():
+        s = raw.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            continue
+        # Strip leading markdown bullet or commit hash
+        s_clean = re.sub(r"^[-*•]\s+", "", s)
+        s_clean = re.sub(r"^[0-9a-f]{7,10}\s+", "", s_clean)
+        if len(s_clean) < 4:
+            continue
+        lines.append(s_clean)
+
+    if not lines:
+        return [{"type": "chg", "html": html.escape(body.strip()[:400])}]
+
+    items = []
+    for line in lines[:max_items]:
+        items.append({
+            "type": classify_change_type(line),
+            "html": html.escape(line),
+        })
+    if len(lines) > max_items:
+        items.append({
+            "type": "chg",
+            "html": f"其余 {len(lines) - max_items} 条细项请点击上方版本链接前往 GitHub Release 原文查看。",
+        })
+    return items
+
+
+def optional_llm_summarize(tag: str, repo_label: str, body: str):
+    """
+    Optional Chinese translation/summarization via any OpenAI-compatible API.
+    Triggered only if LLM_API_KEY is set in repository Secrets.
+    """
+    api_key = os.environ.get("LLM_API_KEY", "").strip()
+    if not api_key or not body.strip():
+        return None
+
+    base_url = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    model = os.environ.get("LLM_MODEL", "gpt-4o-mini")
+
+    prompt = (
+        f"你是宝马 NBT CarPlay 中文教程维护者。请把下面 {repo_label} 新版本 {tag} 的英文更新日志"
+        "提炼翻译为简洁准确的中文，返回严格 JSON 对象（不要 markdown 代码块），格式：\n"
+        '{"summary": "一句话中文总览（25字内）", "changes": [{"type": "new|fix|chg", "html": "中文条目，可含 <strong> 和 <code>"}]}\n'
+        "最多输出 6 条最核心的变更。\n\n原文：\n" + body[:6000]
+    )
+
+    payload = json.dumps({
+        "model": model,
+        "temperature": 0.2,
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        f"{base_url}/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = data["choices"][0]["message"]["content"].strip()
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.S)
+        parsed = json.loads(content)
+        if isinstance(parsed.get("summary"), str) and isinstance(parsed.get("changes"), list):
+            return parsed
+    except Exception as exc:
+        print(f"[WARN] Optional LLM translation skipped for {tag}: {exc}", file=sys.stderr)
+    return None
+
+
+def extract_assets(raw_assets: list) -> list:
+    result = []
+    for a in raw_assets or []:
+        name = a.get("name", "")
+        url = a.get("browser_download_url", "")
+        if not name or not url:
+            continue
+        size_bytes = a.get("size") or 0
+        size_mb = round(size_bytes / (1024 * 1024), 2) if size_bytes > 0 else None
+        result.append({"name": name, "url": url, "sizeMB": size_mb})
+    return result
+
+
+def sync(dry_run: bool = False, validate_only: bool = False) -> int:
+    data = load_data(DATA_FILE)
+    if validate_only:
+        print(f"[OK] Validated {DATA_FILE}: {len(data.get('releases', []))} releases, {len(data.get('trackedRepos', []))} repos.")
+        return 0
+
+    cutoff_dt = parse_iso(data.get("baselineCutoffDate", "2026-12-08T00:00:00Z"))
+    existing_by_id = {r["id"]: r for r in data.get("releases", [])}
+    existing_tags_by_repo = {}
+    for r in data.get("releases", []):
+        existing_tags_by_repo.setdefault(r["repoId"], set()).add(r["tag"])
+
+    newly_added = []
+    assets_updated = 0
+
+    for repo_cfg in data.get("trackedRepos", []):
+        repo_id = repo_cfg["id"]
+        owner = repo_cfg["owner"]
+        repo = repo_cfg["repo"]
+        api_url = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=8"
+        print(f"[INFO] Checking {owner}/{repo} ...")
+
+        try:
+            gh_releases = github_get_json(api_url)
+        except urllib.error.HTTPError as e:
+            print(f"[WARN] GitHub API HTTP {e.code} for {owner}/{repo}: {e.reason}", file=sys.stderr)
+            continue
+        except Exception as e:
+            print(f"[WARN] Failed fetching {owner}/{repo}: {e}", file=sys.stderr)
+            continue
+
+        for rel in gh_releases:
+            if rel.get("draft"):
+                continue
+            tag = (rel.get("tag_name") or "").strip()
+            if not tag:
+                continue
+            rel_id = f"{repo_id}:{tag}"
+            published_at = rel.get("published_at") or rel.get("created_at") or ""
+            pub_dt = parse_iso(published_at)
+            assets = extract_assets(rel.get("assets", []))
+
+            # If already tracked, only backfill missing asset sizes/links without touching curated text
+            if rel_id in existing_by_id:
+                existing = existing_by_id[rel_id]
+                if assets and (not existing.get("assets") or any(a.get("sizeMB") is None for a in existing.get("assets", []))):
+                    existing["assets"] = assets
+                    assets_updated += 1
+                continue
+
+            if tag in existing_tags_by_repo.get(repo_id, set()):
+                continue
+
+            # Only incrementally add releases published strictly after our curated baseline cutoff
+            if pub_dt < cutoff_dt:
+                continue
+
+            body = rel.get("body") or ""
+            summary = (rel.get("name") or "").strip()
+            if not summary or summary == tag:
+                summary = f"自动增量同步新版本（{published_at[:10] if published_at else '最新'}）"
+
+            changes = parse_body_to_changes(body)
+            extra_tags = ["自动增量同步"]
+
+            llm_result = optional_llm_summarize(tag, repo_cfg["label"], body)
+            if llm_result:
+                summary = llm_result["summary"]
+                changes = llm_result["changes"]
+                extra_tags = ["自动增量同步 · AI 译"]
+
+            entry = {
+                "id": rel_id,
+                "repoId": repo_id,
+                "repoLabel": repo_cfg["label"],
+                "tag": tag,
+                "publishedAt": published_at,
+                "prerelease": bool(rel.get("prerelease", False)),
+                "curated": False,
+                "autoAdded": True,
+                "extraTags": extra_tags,
+                "summary": summary,
+                "url": rel.get("html_url") or f"{repo_cfg['url']}/releases/tag/{tag}",
+                "assets": assets,
+                "changes": changes,
+            }
+            newly_added.append(entry)
+            existing_by_id[rel_id] = entry
+            print(f"[NEW] Found new release: {rel_id} ({published_at})")
+
+    if not newly_added and assets_updated == 0:
+        print("[INFO] No new upstream releases found. Data file unchanged.")
+        return 0
+
+    # Sort newly added newest-first and prepend before existing entries
+    newly_added.sort(key=lambda x: parse_iso(x.get("publishedAt", "")), reverse=True)
+    data["releases"] = newly_added + data.get("releases", [])
+    tz_cn = datetime.timezone(datetime.timedelta(hours=8))
+    data["lastSyncedAt"] = datetime.datetime.now(tz_cn).isoformat(timespec="seconds")
+
+    if dry_run:
+        print(f"[DRY-RUN] Would add {len(newly_added)} new release(s) and update {assets_updated} asset list(s).")
+        return 0
+
+    save_data(DATA_FILE, data)
+    print(f"[OK] Saved {DATA_FILE}: +{len(newly_added)} new release(s), {assets_updated} asset update(s).")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Incrementally sync upstream NBT CarPlay releases.")
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and report changes without writing files.")
+    parser.add_argument("--validate", action="store_true", help="Validate local data/releases-data.js offline.")
+    args = parser.parse_args()
+    return sync(dry_run=args.dry_run, validate_only=args.validate)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
