@@ -1546,16 +1546,157 @@
       .hero { box-shadow: none; }
       .card, .release-item, .table-wrap, .code-box { box-shadow: none; }
     }
+
+    /* Keep navigation available without taking width away from the guide. */
+    .layout {
+      max-width: 1240px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: fixed;
+      z-index: 121;
+      top: 18px;
+      bottom: 18px;
+      left: 16px;
+      width: min(300px, calc(100vw - 32px));
+      max-height: none;
+      overflow: auto;
+      border: 1px solid rgba(204, 216, 213, .95);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: 0 20px 60px rgba(12, 30, 34, .22);
+      transform: translateX(calc(-100% - 24px));
+      transition: transform .22s ease;
+    }
+
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .toc-toggle {
+      position: fixed;
+      z-index: 110;
+      left: 18px;
+      bottom: 20px;
+      display: inline-flex;
+      min-width: 72px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      background: #173f48;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(15, 47, 53, .24);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toc-toggle:hover { background: #205762; }
+
+    .toc-scrim {
+      position: fixed;
+      z-index: 120;
+      inset: 0;
+      background: rgba(9, 26, 30, .38);
+      backdrop-filter: blur(2px);
+    }
+
+    .ver-tag,
+    .release-item.latest .ver-tag,
+    .release-item.live-fresh .ver-tag {
+      border: 1px solid #17515a;
+      background: #17515a;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .release-item.latest .ver-tag,
+    .release-item.live-fresh .ver-tag {
+      border-color: #17643c;
+      background: #17643c;
+      color: #fff;
+    }
+
+    .ver-tag:hover {
+      border-color: #0e343c;
+      background: #0e343c;
+      color: #fff;
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    .release-item.latest .ver-tag:hover,
+    .release-item.live-fresh .ver-tag:hover {
+      border-color: #104c2d;
+      background: #104c2d;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        top: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: min(320px, calc(100vw - 20px));
+        max-height: none;
+        overflow: auto;
+        border-radius: 15px;
+        transform: translateX(calc(-100% - 18px));
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-title { display: flex; }
+      .toc { display: block; overflow: visible; }
+      .toc li { margin: 3px 0; }
+      .toc a { white-space: normal; }
+      .sidebar-sync { display: block; }
+      .btn-live-sm { width: 100%; margin: 8px 0 0; }
+    }
+
+    @media print {
+      .toc-toggle, .toc-scrim, .sidebar-close { display: none !important; }
+      .sidebar { display: none !important; }
+      .layout { display: block; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到教程正文</a>
   <div class="top-stripe"></div>
 
+  <button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-sidebar">
+    <span aria-hidden="true">☰</span> 教程目录
+  </button>
+  <div class="toc-scrim" id="toc-scrim" hidden></div>
+
   <div class="layout">
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div class="sidebar-title">教程目录</div>
+    <aside class="sidebar" id="toc-sidebar" aria-hidden="true" inert>
+      <div class="sidebar-title">
+        <span>教程目录</span>
+        <button class="sidebar-close" id="toc-close" type="button" aria-label="关闭目录">×</button>
+      </div>
       <ul class="toc">
         <li><a href="#prep">1. 主机鉴别、选型与红线</a></li>
         <li><a href="#install-modes">2. 首次安装 vs 更新/跨分支</a></li>
@@ -2269,6 +2410,26 @@
 
     const sections = document.querySelectorAll('main section[id]');
     const tocLinks = document.querySelectorAll('.toc a');
+    const tocSidebar = document.getElementById('toc-sidebar');
+    const tocToggle = document.getElementById('toc-toggle');
+    const tocClose = document.getElementById('toc-close');
+    const tocScrim = document.getElementById('toc-scrim');
+    const setTocOpen = (open) => {
+      tocSidebar.classList.toggle('open', open);
+      tocSidebar.setAttribute('aria-hidden', String(!open));
+      tocSidebar.inert = !open;
+      tocToggle.setAttribute('aria-expanded', String(open));
+      tocScrim.hidden = !open;
+      if (open) tocClose.focus();
+      else tocToggle.focus();
+    };
+    tocToggle.addEventListener('click', () => setTocOpen(!tocSidebar.classList.contains('open')));
+    tocClose.addEventListener('click', () => setTocOpen(false));
+    tocScrim.addEventListener('click', () => setTocOpen(false));
+    tocLinks.forEach(link => link.addEventListener('click', () => setTocOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && tocSidebar.classList.contains('open')) setTocOpen(false);
+    });
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(sec => {
