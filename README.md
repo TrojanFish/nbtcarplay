@@ -7,7 +7,7 @@
 2. **前端实时检测与自动刷新**：页面先恢复上次查询结果；15 分钟缓存过期后会自动重新查询 GitHub。按钮可随时强制拉取，发现未归档的新版本时即时置顶展示并提供安装包下载。
 3. **Cloudflare 下载中转**：Worker 对指定 GitHub Release 路径进行流式转发；网站也镜像提供用户提交的 HU Tool 压缩包，保留来源和安全提示。
 4. **静态网站资源**：包含夜间车内背景、教程截图、`data/` 版本数据。GitHub Pages 工作流将网页及 `assets/` 一并发布；Cloudflare Workers 用 Wrangler 静态资源规则排除后台脚本和配置。
-5. **离线查阅与 PDF 打印**：数据文件采用 `<script src="data/releases-data.js">` 加载；下载完整站点文件后，可离线打开页面，按 `Ctrl+P` / `Cmd+P` 导出 PDF。
+5. **离线查阅与简繁切换**：数据文件采用 `<script src="data/releases-data.js">` 加载；下载完整站点文件后，可离线打开页面，并支持一键切换简体 / 繁体中文显示。
 
 ---
 
@@ -15,11 +15,12 @@
 
 ```text
 nbtcarplay/
-├── index.html                        # 教程主页面（含打印优化与独立资源引用）
+├── index.html                        # 教程主页面（支持离线浏览与独立资源引用）
 ├── src/
 │   └── index.js                      # Cloudflare Worker（静态资源路由与下载中转）
 ├── assets/
-│   ├── styles.css                    # 模块化样式表（主题变量、布局与打印样式）
+│   ├── styles.css                    # 模块化样式表（主题变量与响应式布局）
+│   ├── zh-convert.js                 # 零依赖离线简体 / 繁体中文切换引擎
 │   ├── app.js                        # 模块化前端交互（版本筛选、向导、搜索快捷键）
 │   ├── nbt-night-interior.webp        # 网站背景
 │   ├── hutool/                        # 教程截图

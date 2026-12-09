@@ -2,26 +2,46 @@
   'use strict';
 
   // =====================================================
-  // 0. Non-intrusive Toast Feedback & Print Trigger
+  // 0. Non-intrusive Toast Feedback & Inline SVG Icons
   // =====================================================
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const SVG_ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
+    checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+    xCircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    alertTriangle: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    refresh: '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
+    spinner: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+  };
+
+  function uiIcon(name, extraClass = '') {
+    const body = SVG_ICONS[name] || '';
+    const cls = extraClass ? `ui-icon ${extraClass}` : 'ui-icon';
+    return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
+
   let toastTimer = null;
   function showToast(message) {
     const toast = document.getElementById('app-toast');
     if (!toast || !message) return;
-    toast.textContent = message;
+    toast.textContent = window.NBT_ZH ? window.NBT_ZH.toCurrent(message) : message;
     toast.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('show');
     }, 2200);
-  }
-
-  const printPdfBtn = document.getElementById('btn-print-pdf');
-  if (printPdfBtn) {
-    printPdfBtn.addEventListener('click', () => {
-      showToast('正在打开打印 / 导出 PDF 面板…');
-      window.print();
-    });
   }
 
   // =====================================================
@@ -31,7 +51,7 @@
   function applyTheme(theme, persist = false) {
     document.documentElement.setAttribute('data-theme', theme);
     document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
-      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.innerHTML = uiIcon(theme === 'dark' ? 'sun' : 'moon');
       btn.setAttribute('aria-label', theme === 'dark' ? '切换为日间浅色模式' : '切换为车内暗黑模式');
       btn.title = theme === 'dark' ? '切换为日间浅色模式' : '切换为车内暗黑模式';
     });
@@ -81,31 +101,36 @@
   const unitFeedback = {
     next: {
       cls: 'ok',
-      msg: '✅ 支持！你的车机是原厂 NBT（HU_NBT，2013–2016 F 系），这是本项目唯一支持且完美适配的型号，可以继续按流程操作。'
+      msg: '支持！你的车机是原厂 NBT（HU_NBT，2013–2016 F 系），这是本项目唯一支持且完美适配的型号，可以继续按流程操作。'
     },
     route: {
       cls: 'no',
-      msg: '❌ 不支持：ROUTE 对应 EntryNav（小屏简配主机），硬件与系统架构与 NBT 完全不同，切勿刷入任何补丁。'
+      msg: '不支持：ROUTE 对应 EntryNav（小屏简配主机），硬件与系统架构与 NBT 完全不同，切勿刷入任何补丁。'
     },
     evo: {
       cls: 'no',
-      msg: '❌ 不支持：EVO / WAY 对应 NBT EVO 或 EntryNav2。NBT EVO 原厂即可通过 FSC/设码激活自带 CarPlay，严禁混用本教程及 EVO 解锁工具。'
+      msg: '不支持：EVO / WAY 对应 NBT EVO 或 EntryNav2。NBT EVO 原厂即可通过 FSC/设码激活自带 CarPlay，严禁混用本教程及 EVO 解锁工具。'
     },
     cic: {
       cls: 'no',
-      msg: '❌ 不支持：PREMIUM / MOVE / MOTION 属于更早期的 CIC / Champ2 主机，不支持本项目有线 CarPlay 部署。'
+      msg: '不支持：PREMIUM / MOVE / MOTION 属于更早期的 CIC / Champ2 主机，不支持本项目有线 CarPlay 部署。'
     }
   };
   const unitResult = document.getElementById('unit-result');
   document.querySelectorAll('.unit-pill').forEach(pill => {
+    pill.setAttribute('aria-pressed', 'false');
     pill.addEventListener('click', () => {
       const key = pill.dataset.unit;
       const info = unitFeedback[key];
-      document.querySelectorAll('.unit-pill').forEach(p => p.classList.remove('active-ok', 'active-no'));
+      document.querySelectorAll('.unit-pill').forEach(p => {
+        p.classList.remove('active-ok', 'active-no');
+        p.setAttribute('aria-pressed', 'false');
+      });
       if (!info || !unitResult) return;
       pill.classList.add(info.cls === 'ok' ? 'active-ok' : 'active-no');
+      pill.setAttribute('aria-pressed', 'true');
       unitResult.className = `unit-result show ${info.cls}`;
-      unitResult.textContent = info.msg;
+      unitResult.innerHTML = `${uiIcon(info.cls === 'ok' ? 'checkCircle' : 'xCircle', 'ui-icon-sm')}<span>${escapeHtml(info.msg)}</span>`;
     });
   });
 
@@ -241,27 +266,46 @@
       try { localStorage.setItem(CONFIG_KEY, JSON.stringify(userConfig)); } catch (_) {}
     }
 
-    // 1) Update segmented buttons
+    // 1) Update segmented buttons & reset visibility
     document.querySelectorAll('[data-config-group]').forEach(group => {
       const key = group.dataset.configGroup;
       group.querySelectorAll('.seg-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.value === userConfig[key]);
+        const active = btn.dataset.value === userConfig[key];
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
     });
+
+    const configResetBtn = document.getElementById('config-reset-btn');
+    if (configResetBtn) {
+      const isDefault =
+        userConfig.mode === 'fresh' &&
+        userConfig.branch === 'valinet' &&
+        userConfig.os === 'win' &&
+        userConfig.port === '22' &&
+        !userConfig.fullView;
+      configResetBtn.hidden = isDefault;
+    }
 
     const fullToggle = document.getElementById('toggle-full-view');
     if (fullToggle) {
       fullToggle.classList.toggle('active', userConfig.fullView);
       fullToggle.setAttribute('aria-pressed', String(userConfig.fullView));
-      fullToggle.textContent = userConfig.fullView ? '✓ 当前：完整显示所有步骤' : '显示完整图文（不折叠无关步骤）';
+      fullToggle.innerHTML = userConfig.fullView
+        ? `${uiIcon('check', 'ui-icon-xs')}<span>当前：完整显示所有步骤</span>`
+        : '显示完整图文（不折叠无关步骤）';
     }
 
     // 2) Highlight selected branch card & route card
     document.querySelectorAll('[data-branch-card]').forEach(card => {
-      card.classList.toggle('is-selected', card.dataset.branchCard === userConfig.branch);
+      const selected = card.dataset.branchCard === userConfig.branch;
+      card.classList.toggle('is-selected', selected);
+      card.setAttribute('aria-pressed', String(selected));
     });
     document.querySelectorAll('[data-route-card]').forEach(card => {
-      card.classList.toggle('is-selected', card.dataset.routeCard === userConfig.mode);
+      const selected = card.dataset.routeCard === userConfig.mode;
+      card.classList.toggle('is-selected', selected);
+      card.setAttribute('aria-pressed', String(selected));
     });
 
     // 3) Sync Section 03 & Section 04 collapse/skip state
@@ -359,6 +403,70 @@
     });
   }
 
+  const configResetBtnEl = document.getElementById('config-reset-btn');
+  if (configResetBtnEl) {
+    configResetBtnEl.addEventListener('click', () => {
+      Object.assign(userConfig, { mode: 'fresh', branch: 'valinet', os: 'win', port: '22', fullView: false });
+      try { localStorage.removeItem(CONFIG_KEY); } catch (_) {}
+      syncConfigUI(false);
+      showToast('已恢复默认安装路线');
+    });
+  }
+
+  // Direct manipulation: allow clicking branch cards, route cards, and SSH port cards directly
+  const branchToastNames = { valinet: 'valinet 主线', jayjay: 'JayJay3071' };
+  document.querySelectorAll('[data-branch-card]').forEach(card => {
+    const pickBranch = () => {
+      const next = card.dataset.branchCard;
+      if (!next || userConfig.branch === next) return;
+      userConfig.branch = next;
+      syncConfigUI(true);
+      showToast(`已切换目标分支：${branchToastNames[next] || next}`);
+    };
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      pickBranch();
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pickBranch();
+      }
+    });
+  });
+
+  const routeToastNames = { fresh: '首次全新安装', minor: '同架构常规更新', major: '跨代 / 跨分支升级' };
+  document.querySelectorAll('[data-route-card]').forEach(card => {
+    const pickRoute = () => {
+      const next = card.dataset.routeCard;
+      if (!next || userConfig.mode === next) return;
+      userConfig.mode = next;
+      syncConfigUI(true);
+      showToast(`已切换路线：${routeToastNames[next] || next}`);
+    };
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      pickRoute();
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pickRoute();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-port-card]').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button, summary, details, code')) return;
+      const nextPort = card.dataset.portCard;
+      if (!nextPort || userConfig.port === nextPort) return;
+      userConfig.port = nextPort;
+      syncConfigUI(true);
+      showToast(`已切换验证端口：${nextPort} 端口`);
+    });
+  });
+
   document.querySelectorAll('[data-expand-section]').forEach(btn => {
     btn.addEventListener('click', () => {
       const body = document.getElementById(btn.dataset.expandSection);
@@ -381,6 +489,13 @@
   const drawerLinks = document.querySelectorAll('.toc a');
   const sections = document.querySelectorAll('main section[id]');
   const drawerMQ = window.matchMedia('(max-width: 1239px)');
+  const rescueModal = document.getElementById('rescue-modal');
+
+  function syncOverlayLock() {
+    const drawerOpen = Boolean(drawerMQ.matches && tocSidebar.classList.contains('open'));
+    const modalOpen = Boolean(rescueModal && rescueModal.classList.contains('open'));
+    document.body.classList.toggle('overlay-open', drawerOpen || modalOpen);
+  }
 
   function syncDrawerInert() {
     const isDrawer = drawerMQ.matches;
@@ -395,6 +510,7 @@
       tocSidebar.setAttribute('aria-hidden', String(!isOpen));
       tocSidebar.inert = !isOpen;
     }
+    syncOverlayLock();
   }
 
   function setTocOpen(open) {
@@ -404,6 +520,7 @@
     tocSidebar.inert = !open;
     tocToggle.setAttribute('aria-expanded', String(open));
     tocScrim.hidden = !open;
+    syncOverlayLock();
     if (open) tocClose.focus();
     else tocToggle.focus();
   }
@@ -433,7 +550,16 @@
       if (lastSec) current = lastSec.getAttribute('id');
     }
     tocLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      const isCurrent = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('#config-journey .journey-step').forEach(step => {
+      const isCurrent = step.getAttribute('href') === '#' + current;
+      step.classList.toggle('is-current', isCurrent);
+      if (isCurrent) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
     });
     if (readProgressBar) {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -449,7 +575,6 @@
   // =====================================================
   // 7. Emergency Rescue Modal
   // =====================================================
-  const rescueModal = document.getElementById('rescue-modal');
   const rescueClose = document.getElementById('rescue-close');
   let lastRescueFocus = null;
 
@@ -457,11 +582,13 @@
     lastRescueFocus = trigger || document.activeElement;
     rescueModal.hidden = false;
     rescueModal.classList.add('open');
+    syncOverlayLock();
     rescueClose.focus();
   }
   function closeRescueModal() {
     rescueModal.classList.remove('open');
     rescueModal.hidden = true;
+    syncOverlayLock();
     if (lastRescueFocus && typeof lastRescueFocus.focus === 'function' && !lastRescueFocus.closest('[inert]')) {
       lastRescueFocus.focus();
     } else if (drawerMQ.matches && tocToggle) {
@@ -482,6 +609,22 @@
   if (gotoSec7) gotoSec7.addEventListener('click', closeRescueModal);
 
   document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && rescueModal.classList.contains('open')) {
+      const focusables = [...rescueModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.hidden && el.offsetParent !== null);
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       if (rescueModal.classList.contains('open')) closeRescueModal();
       else if (tocSidebar.classList.contains('open')) setTocOpen(false);
@@ -496,14 +639,6 @@
   const BASE_DATA = window.NBT_RELEASES_DATA || { lastSyncedAt: '', trackedRepos: [], releases: [] };
   let liveExtraReleases = [];
   let activeFilter = 'all';
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
 
   function sanitizeHttpUrl(rawUrl, allowRelativeDownload = false) {
     try {
@@ -625,23 +760,25 @@
     const titleEl = document.getElementById('quick-dl-title');
     const linksEl = document.getElementById('quick-dl-links');
     if (titleEl) {
-      titleEl.textContent = `推荐下载：valinet ${latestValinet.tag}${latestValinet.isLiveDiscover ? '（⚡ 实时发现）' : '（内置一键安装器）'}`;
+      titleEl.textContent = `推荐下载：valinet ${latestValinet.tag}${latestValinet.isLiveDiscover ? '（实时发现）' : '（内置一键安装器）'}`;
     }
     if (linksEl && latestValinet.assets && latestValinet.assets.length) {
       const exeAsset = latestValinet.assets.find(a => /\.exe$/i.test(a.name));
       const pyAsset = latestValinet.assets.find(a => /\.zip$/i.test(a.name));
       const btns = [];
+      const zapSvg = uiIcon('zap', 'ui-icon-xs');
+      const dlSvg = uiIcon('download', 'ui-icon-xs');
       if (exeAsset) {
         const safeRaw = sanitizeHttpUrl(exeAsset.url);
         const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
         const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">⚡ CF 中转 · Windows 安装器 (.exe)</a>${original}</span>`);
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span></a>${original}</span>`);
       }
       if (pyAsset) {
         const safeRaw = sanitizeHttpUrl(pyAsset.url);
         const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
         const original = href !== safeRaw ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">⚡ CF 中转 · Python 版</a>${original}</span>`);
+        btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Python 版</span></a>${original}</span>`);
       }
       if (!btns.length) {
         latestValinet.assets.slice(0, 2).forEach((a, i) => {
@@ -649,8 +786,8 @@
           const href = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
           const isRelayed = href !== safeRaw;
           const original = isRelayed ? ` <a class="dl-original-link" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
-          const label = isRelayed ? '⚡ CF 中转' : '⬇ 下载';
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${label} · ${escapeHtml(a.name)}</a>${original}</span>`);
+          const labelHtml = isRelayed ? `${zapSvg}<span>CF 中转` : `${dlSvg}<span>下载`;
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${labelHtml} · ${escapeHtml(a.name)}</span></a>${original}</span>`);
         });
       }
       btns.push('<a class="dl-btn secondary" href="#changelog">全部版本</a>');
@@ -727,9 +864,11 @@
       .join(' ')
       .toLowerCase();
     const fullText = `${headerText} ${changesText}`;
-    const matched = terms.every(term => fullText.includes(term));
+    const fullTextTrad = window.NBT_ZH ? window.NBT_ZH.toTraditional(fullText).toLowerCase() : fullText;
+    const changesTextTrad = window.NBT_ZH ? window.NBT_ZH.toTraditional(changesText).toLowerCase() : changesText;
+    const matched = terms.every(term => fullText.includes(term) || fullTextTrad.includes(term));
     if (!matched) return { matched: false, matchedInChanges: false };
-    const matchedInChanges = terms.some(term => changesText.includes(term));
+    const matchedInChanges = terms.some(term => changesText.includes(term) || changesTextTrad.includes(term));
     return { matched: true, matchedInChanges };
   }
 
@@ -771,9 +910,12 @@
     }
   }
 
-  function renderChangelog() {
+  function renderChangelog(options = {}) {
     const container = document.getElementById('changelog-timeline');
     if (!container) return;
+
+    const animate = options.animate !== false;
+    container.classList.toggle('no-stagger', !animate);
 
     const merged = getMergedReleases();
     const repoFiltered = activeFilter === 'all' ? merged : merged.filter(r => r.repoId === activeFilter);
@@ -818,7 +960,7 @@
       const staggerMs = Math.min(idx, 8) * 45;
       const repoCls = rel.repoId === 'valinet' ? 'repo-tag valinet' : 'repo-tag';
       const preTag = rel.prerelease ? '<span class="repo-tag prerelease">Pre-release</span>' : '';
-      const liveTag = rel.isLiveDiscover ? '<span class="repo-tag live-tag">⚡ 刚刚实时发现</span>' : '';
+      const liveTag = rel.isLiveDiscover ? `<span class="repo-tag live-tag">${uiIcon('zap', 'ui-icon-xs')} 刚刚实时发现</span>` : '';
       const extras = (rel.extraTags || []).map(t => `<span class="repo-tag">${escapeHtml(t)}</span>`).join('');
       const dateStr = rel.publishedAt ? `<span class="repo-tag">${escapeHtml(rel.publishedAt.slice(0, 10))}</span>` : '';
 
@@ -829,7 +971,7 @@
             const downloadHref = sanitizeHttpUrl(getDownloadHref(safeRaw), true);
             const fallback = downloadHref !== safeRaw ? ` <a class="asset-fallback" href="${escapeHtml(safeRaw)}" target="_blank" rel="noopener noreferrer" title="中转下载失败时，打开 GitHub 原始下载地址">GitHub 原始地址</a>` : '';
             const relayBadge = downloadHref !== safeRaw ? '<span class="relay-label">CF 中转</span>' : '';
-            return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">⬇ ${escapeHtml(a.name)}${sz}${relayBadge}</a>${fallback}</span>`;
+            return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">${uiIcon('download', 'ui-icon-xs')}<span>${escapeHtml(a.name)}${sz}</span>${relayBadge}</a>${fallback}</span>`;
           }).join('')}</div>`
         : '';
 
@@ -863,27 +1005,35 @@
       `;
     }).join('');
 
+    if (window.NBT_ZH && window.NBT_ZH.getLang() === 'zh-TW') {
+      window.NBT_ZH.apply(container);
+    }
+
     if (terms.length) {
+      const displayTerms = window.NBT_ZH
+        ? [...new Set(terms.flatMap(t => [t, window.NBT_ZH.toCurrent(t)]))]
+        : terms;
       container.querySelectorAll('.ver-tag, .repo-tag, .release-summary, .change-list').forEach(el => {
-        highlightTextNodes(el, terms);
+        highlightTextNodes(el, displayTerms);
       });
     }
   }
 
-  function showLiveBanner(type, htmlContent) {
+  function showLiveBanner(type, htmlContent, iconName = '') {
     const el = document.getElementById('live-banner');
     if (!el) return;
     el.className = `live-banner show ${type}`;
-    el.innerHTML = `<div>${htmlContent}</div><button class="live-banner-close" type="button" aria-label="关闭通知">×</button>`;
+    const iconHtml = iconName ? uiIcon(iconName, 'ui-icon-sm') : '';
+    el.innerHTML = `<div class="live-banner-body">${iconHtml}<div>${htmlContent}</div></div><button class="live-banner-close" type="button" aria-label="关闭通知">${uiIcon('close', 'ui-icon-sm')}</button>`;
     const closeBtn = el.querySelector('.live-banner-close');
     if (closeBtn) closeBtn.addEventListener('click', () => { el.className = 'live-banner'; });
   }
 
-  function setLiveStatusPill(cls, text) {
+  function setLiveStatusPill(cls, text, iconName = '') {
     const pill = document.getElementById('live-status-pill');
     if (!pill) return;
     pill.className = `live-pill${cls ? ' ' + cls : ''}`;
-    pill.textContent = text;
+    pill.innerHTML = iconName ? `${uiIcon(iconName, 'ui-icon-xs')}<span>${escapeHtml(text)}</span>` : escapeHtml(text);
   }
 
   function readCachedLive() {
@@ -902,17 +1052,18 @@
     const btnSide = document.getElementById('btn-live-sidebar');
     const btnTop = document.getElementById('btn-live-topbar');
     const setLoading = (loading) => {
+      const iconHtml = loading ? uiIcon('spinner', 'ui-icon-xs ui-icon-spin') : uiIcon('refresh', 'ui-icon-xs');
       if (btnHero) {
         btnHero.disabled = loading;
-        btnHero.textContent = loading ? '⏳ 查询中...' : '🔄 查实时版本';
+        btnHero.innerHTML = `${iconHtml}<span>${loading ? '查询中...' : '查实时版本'}</span>`;
       }
       if (btnSide) {
         btnSide.disabled = loading;
-        btnSide.textContent = loading ? '⏳ 正在查询 GitHub...' : '🔄 检查 GitHub 实时更新';
+        btnSide.innerHTML = `${iconHtml}<span>${loading ? '正在查询 GitHub...' : '检查 GitHub 实时更新'}</span>`;
       }
       if (btnTop) {
         btnTop.disabled = loading;
-        btnTop.textContent = loading ? '⏳ 查询中' : '🔄 查更新';
+        btnTop.innerHTML = `${iconHtml}<span>${loading ? '查询中' : '查更新'}</span>`;
       }
     };
 
@@ -923,15 +1074,15 @@
         updateHeaderBadges();
         renderChangelog();
         if (liveExtraReleases.length) {
-          setLiveStatusPill('ok', `⚡ 发现 ${liveExtraReleases.length} 个新版本`);
+          setLiveStatusPill('ok', `发现 ${liveExtraReleases.length} 个新版本`, 'zap');
           const links = liveExtraReleases.map(r =>
             `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
           ).join('、');
-          showLiveBanner('success', `<strong>⚡ 检测到 ${liveExtraReleases.length} 个尚未归档的实时新版本：</strong>${links}（已自动置顶显示在第 10 节及页顶下载栏）。`);
+          showLiveBanner('success', `<strong>检测到 ${liveExtraReleases.length} 个尚未归档的实时新版本：</strong>${links}（已自动置顶显示在第 10 节及页顶下载栏）。`, 'zap');
         } else {
-          setLiveStatusPill('ok', '✓ 已是最新');
+          setLiveStatusPill('ok', '已是最新', 'check');
           if (manual) {
-            showLiveBanner('info', `<strong>✅ 已是最新版本</strong>（15 分钟缓存内已核对；如需跳过缓存请再次点击按钮）。`);
+            showLiveBanner('info', `<strong>已是最新版本</strong>（15 分钟缓存内已核对；如需跳过缓存请再次点击按钮）。`, 'checkCircle');
           }
         }
         return;
@@ -1007,7 +1158,7 @@
       if (rateLimited && !found.length) {
         setLiveStatusPill('warn', 'GitHub 限流 · 用本地归档');
         if (manual) {
-          showLiveBanner('warn', '<strong>⚠️ GitHub 匿名 API 已达当前 IP 每小时 60 次限额</strong>，已自动展示稳定的本地归档版本（GitHub Actions 仍会每 2 小时在后台自动增量同步，不受影响）。');
+          showLiveBanner('warn', '<strong>GitHub 匿名 API 已达当前 IP 每小时 60 次限额</strong>，已自动展示稳定的本地归档版本（GitHub Actions 仍会每 2 小时在后台自动增量同步，不受影响）。', 'alertTriangle');
         }
         return;
       }
@@ -1026,21 +1177,21 @@
       renderChangelog();
 
       if (found.length) {
-        setLiveStatusPill('ok', `⚡ 发现 ${found.length} 个新版本`);
+        setLiveStatusPill('ok', `发现 ${found.length} 个新版本`, 'zap');
         const links = found.map(r =>
           `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
         ).join('、');
-        showLiveBanner('success', `<strong>⚡ 发现 ${found.length} 个上游实时新版本：</strong>${links}！已增量置顶至页顶下载栏与 <a href="#changelog">第 10 节版本日志</a>。`);
+        showLiveBanner('success', `<strong>发现 ${found.length} 个上游实时新版本：</strong>${links}！已增量置顶至页顶下载栏与 <a href="#changelog">第 10 节版本日志</a>。`, 'zap');
       } else {
-        setLiveStatusPill('ok', '✓ 已是最新');
+        setLiveStatusPill('ok', '已是最新', 'check');
         if (manual) {
-          showLiveBanner('info', `<strong>✅ 核对完成：当前页面已是上游最新版本</strong>（检查时间：${formatShortTime(new Date().toISOString())}）。`);
+          showLiveBanner('info', `<strong>核对完成：当前页面已是上游最新版本</strong>（检查时间：${formatShortTime(new Date().toISOString())}）。`, 'checkCircle');
         }
       }
     } catch (_) {
       setLiveStatusPill('warn', '离线 / 使用本地归档');
       if (manual) {
-        showLiveBanner('warn', '<strong>⚠️ 当前网络无法连接 GitHub API（或处于离线状态）</strong>，正在展示完整离线归档内容。');
+        showLiveBanner('warn', '<strong>当前网络无法连接 GitHub API（或处于离线状态）</strong>，正在展示完整离线归档内容。', 'alertTriangle');
       }
     } finally {
       setLoading(false);
@@ -1054,13 +1205,17 @@
       activeFilter = 'all';
       searchQuery = '';
       document.querySelectorAll('#repo-filters .filter-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.filter === 'all');
+        const isAll = b.dataset.filter === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
       });
       const input = document.getElementById('changelog-search');
       const clearBtn = document.getElementById('changelog-search-clear');
+      const kbdHint = document.getElementById('changelog-search-kbd');
       if (input) input.value = '';
       if (clearBtn) clearBtn.hidden = true;
-      renderChangelog();
+      if (kbdHint) kbdHint.hidden = false;
+      renderChangelog({ animate: true });
       showToast('已重置版本筛选条件');
       if (input) input.focus();
       return;
@@ -1082,11 +1237,14 @@
   // Search filter controls
   const changelogSearchInput = document.getElementById('changelog-search');
   const changelogSearchClear = document.getElementById('changelog-search-clear');
+  const changelogSearchKbd = document.getElementById('changelog-search-kbd');
   if (changelogSearchInput) {
     const syncSearch = (val) => {
       searchQuery = val;
-      if (changelogSearchClear) changelogSearchClear.hidden = !String(val || '').trim();
-      renderChangelog();
+      const hasValue = Boolean(String(val || '').trim());
+      if (changelogSearchClear) changelogSearchClear.hidden = !hasValue;
+      if (changelogSearchKbd) changelogSearchKbd.hidden = hasValue;
+      renderChangelog({ animate: false });
     };
     changelogSearchInput.addEventListener('input', e => syncSearch(e.target.value));
     changelogSearchInput.addEventListener('keydown', e => {
@@ -1107,11 +1265,16 @@
 
   // Filter pills
   document.querySelectorAll('#repo-filters .filter-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#repo-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#repo-filters .filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       activeFilter = btn.dataset.filter;
-      renderChangelog();
+      renderChangelog({ animate: true });
     });
   });
 
@@ -1126,9 +1289,9 @@
   if (cachedInit) {
     liveExtraReleases = cachedInit.newReleases;
     if (liveExtraReleases.length) {
-      setLiveStatusPill('ok', `⚡ 发现 ${liveExtraReleases.length} 个新版本`);
+      setLiveStatusPill('ok', `发现 ${liveExtraReleases.length} 个新版本`, 'zap');
     } else {
-      setLiveStatusPill('ok', '✓ 已是最新');
+      setLiveStatusPill('ok', '已是最新', 'check');
     }
   }
   updateHeaderBadges();
@@ -1136,6 +1299,16 @@
   if (window.location.protocol !== 'file:' && (!cachedInit || Date.now() - cachedInit.checkedAt >= CACHE_TTL_MS)) {
     window.setTimeout(() => checkLiveUpdates(true, false), 250);
   }
+
+  document.addEventListener('nbt-lang-change', (e) => {
+    renderChangelog({ animate: false });
+    if (e.detail && e.detail.persist) {
+      if (typeof setTocOpen === 'function' && tocSidebar && tocSidebar.classList.contains('open')) {
+        setTocOpen(false);
+      }
+      showToast(e.detail.lang === 'zh-TW' ? '已切換為繁體中文' : '已切换为简体中文');
+    }
+  });
 
   // Keyboard shortcut: press / to focus release changelog search
   document.addEventListener('keydown', function (e) {

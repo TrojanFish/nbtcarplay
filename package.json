@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check data/releases-data.js && node --check assets/app.js && node --check src/index.js",
-    "lint": "node --check server.js && node --check data/releases-data.js && node --check assets/app.js && node --check src/index.js",
+    "build": "node --check server.js && node --check data/releases-data.js && node --check assets/zh-convert.js && node --check assets/app.js && node --check src/index.js",
+    "lint": "node --check server.js && node --check data/releases-data.js && node --check assets/zh-convert.js && node --check assets/app.js && node --check src/index.js",
     "test": "node --test scripts/test_app.mjs"
   },
   "dependencies": {

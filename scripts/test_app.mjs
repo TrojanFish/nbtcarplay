@@ -33,8 +33,16 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
 
   assert.match(html, /<link\s+rel="stylesheet"\s+href="assets\/styles\.css"\s*\/?>/);
   assert.match(html, /<script\s+src="data\/releases-data\.js"><\/script>/);
+  assert.match(html, /<script\s+src="assets\/zh-convert\.js"><\/script>/);
   assert.match(html, /<script\s+src="assets\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script[^>]+type=["']module["']/i, 'Keep classic non-module scripts for file:// compatibility');
+  assert.doesNotMatch(html, /btn-print-pdf|导出\s*PDF/);
+  assert.match(html, /class="ui-icon/);
+
+  const emojiRe = /[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F]/u;
+  for (const rel of ['index.html', 'assets/app.js', 'data/releases-data.js']) {
+    assert.doesNotMatch(readText(rel), emojiRe, `${rel} must use SVG icons instead of emoji glyphs`);
+  }
 
   assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/);
   assert.match(html, /<meta\s+property="og:type"\s+content="website"\s*\/?>/);
@@ -43,13 +51,16 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
 
   const requiredIds = [
     'read-progress-bar',
-    'btn-print-pdf',
+    'btn-lang-toggle',
+    'btn-lang-toggle-sidebar',
+    'config-reset-btn',
     'config-journey',
     'checklist-reset',
     'checklist-fill',
     'back-to-top',
     'app-toast',
     'changelog-search',
+    'changelog-search-kbd',
     'changelog-timeline',
     'rescue-modal',
   ];
@@ -76,14 +87,127 @@ test('assets/styles.css paths, print styles, and reduced-motion support', () => 
   assert.ok(css.includes('url("nbt-night-interior.webp")'), 'Expected relative hero image path inside assets/styles.css');
   assert.ok(!css.includes('url("assets/'), 'assets/styles.css must not use double assets/ prefix');
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'nbt-night-interior.webp')));
+  assert.ok(css.includes('body.overlay-open'), 'Expected overlay scroll lock rule');
+  assert.ok(css.includes('.timeline.no-stagger .release-item'), 'Expected live-search no-stagger rule');
   assert.ok(css.includes('@media print'), 'Expected print stylesheet');
   assert.ok(css.includes('prefers-reduced-motion: reduce'), 'Expected reduced-motion media query');
 });
 
-test('assets/app.js search shortcut and legacy branch migration', () => {
+test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migration', () => {
   const js = readText('assets/app.js');
   assert.match(js, /e\.key\s*[!=]==\s*['"]\/['"]/);
   assert.match(js, /userConfig\.branch\s*!==\s*['"]valinet['"]\s*&&\s*userConfig\.branch\s*!==\s*['"]jayjay['"]/);
+  assert.match(js, /syncOverlayLock/);
+  assert.match(js, /no-stagger/);
+  assert.match(js, /aria-current/);
+
+  // Execute top-level startup inside a minimal DOM stub to catch TDZ / ReferenceError regressions
+  const makeEl = () => {
+    const cls = new Set();
+    return {
+      style: {},
+      dataset: {},
+      classList: {
+        add: (...c) => c.forEach((x) => cls.add(x)),
+        remove: (...c) => c.forEach((x) => cls.delete(x)),
+        toggle: (c, force) => {
+          const next = force === undefined ? !cls.has(c) : Boolean(force);
+          if (next) cls.add(c);
+          else cls.delete(c);
+          return next;
+        },
+        contains: (c) => cls.has(c),
+      },
+      setAttribute() {},
+      removeAttribute() {},
+      getAttribute: () => null,
+      addEventListener() {},
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      closest: () => null,
+      focus() {},
+    };
+  };
+  const docEl = makeEl();
+  const sandbox = {
+    CSS: { escape: (s) => String(s) },
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    navigator: { clipboard: { writeText: async () => {} } },
+    Event: class { constructor(type) { this.type = type; } },
+    NodeFilter: { SHOW_TEXT: 4 },
+    document: {
+      documentElement: docEl,
+      body: makeEl(),
+      getElementById: () => makeEl(),
+      querySelector: () => makeEl(),
+      querySelectorAll: () => [],
+      addEventListener() {},
+    },
+    window: null,
+  };
+  sandbox.window = {
+    location: { protocol: 'file:', hostname: '', origin: 'file://', href: 'file:///index.html' },
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    addEventListener() {},
+    dispatchEvent() {},
+    setTimeout,
+    print() {},
+    NBT_RELEASES_DATA: { schemaVersion: 1, trackedRepos: [], releases: [] },
+  };
+  Object.assign(sandbox, { document: sandbox.document, navigator: sandbox.navigator, localStorage: sandbox.localStorage });
+  vm.createContext(sandbox);
+  assert.doesNotThrow(() => vm.runInContext(js, sandbox), 'assets/app.js must initialize cleanly without ReferenceError');
+});
+
+test('assets/zh-convert.js Simplified/Traditional Chinese conversion & phrase overrides', () => {
+  const zhJs = readText('assets/zh-convert.js');
+  const makeNode = (value) => ({ nodeType: 3, nodeValue: value, parentElement: { closest: () => null } });
+  const textNode = makeNode('宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常');
+  const sandbox = {
+    localStorage: { getItem: () => null, setItem() {} },
+    CustomEvent: class { constructor(type, opts) { this.type = type; this.detail = opts?.detail; } },
+    NodeFilter: { SHOW_TEXT: 4 },
+    document: {
+      title: '宝马原厂 NBT 教程',
+      documentElement: { setAttribute() {} },
+      body: {
+        nodeType: 1,
+        hasAttribute: () => false,
+        querySelectorAll: () => [],
+      },
+      createTreeWalker: () => {
+        let yielded = false;
+        return {
+          nextNode() {
+            if (yielded) return null;
+            yielded = true;
+            return textNode;
+          },
+        };
+      },
+      querySelectorAll: () => [],
+      dispatchEvent() {},
+    },
+    window: {},
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(zhJs, sandbox);
+
+  const api = sandbox.window.NBT_ZH;
+  assert.ok(api && typeof api.toTraditional === 'function');
+  assert.equal(
+    api.toTraditional('宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常'),
+    '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常'
+  );
+
+  api.setLang('zh-TW', true);
+  assert.equal(textNode.nodeValue, '寶馬原廠主機重啟後恢復設置裡默認複製與反覆摺疊干擾，里程表正常');
+  assert.equal(sandbox.document.title, '寶馬原廠 NBT 教程');
+
+  api.setLang('zh-CN', true);
+  assert.equal(textNode.nodeValue, '宝马原厂主机重启后恢复设置里默认复制与反复折叠干扰，里程表正常');
+  assert.equal(sandbox.document.title, '宝马原厂 NBT 教程');
 });
 
 test('data/releases-data.js schema, tracked repos, and release URLs', () => {
@@ -159,6 +283,10 @@ test('server.js static assets and download relay validation', async (t) => {
   const jsRes = await fetch(`${base}/assets/app.js`);
   assert.equal(jsRes.status, 200);
   assert.match(jsRes.headers.get('content-type') || '', /javascript/);
+
+  const zhRes = await fetch(`${base}/assets/zh-convert.js`);
+  assert.equal(zhRes.status, 200);
+  assert.match(zhRes.headers.get('content-type') || '', /javascript/);
 
   const dataRes = await fetch(`${base}/data/releases-data.js`);
   assert.equal(dataRes.status, 200);
