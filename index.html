@@ -2735,13 +2735,18 @@
     }
 
     function loadCachedLive() {
+      const cached = readCachedLive();
+      if (cached && Date.now() - cached.checkedAt < CACHE_TTL_MS) return cached;
+      return null;
+    }
+
+    function readCachedLive() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (Date.now() - parsed.checkedAt < CACHE_TTL_MS) {
-          return parsed;
-        }
+        if (!Number.isFinite(parsed.checkedAt) || !Array.isArray(parsed.newReleases)) return null;
+        return parsed;
       } catch (_) {}
       return null;
     }
@@ -2886,24 +2891,23 @@
     });
 
     // Live check buttons
-    let clickCount = 0;
     ['btn-live-hero', 'btn-live-sidebar'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
-        el.addEventListener('click', () => {
-          clickCount += 1;
-          checkLiveUpdates(clickCount > 1);
-        });
+        el.addEventListener('click', () => checkLiveUpdates(true));
       }
     });
 
-    // Initial render from local incremental database + silent cache restore
-    const cachedInit = loadCachedLive();
-    if (cachedInit && cachedInit.newReleases && cachedInit.newReleases.length) {
+    // Show the last successful result immediately, then refresh automatically when stale.
+    const cachedInit = readCachedLive();
+    if (cachedInit) {
       liveExtraReleases = cachedInit.newReleases;
     }
     updateHeaderBadges();
     renderChangelog();
+    if (window.location.protocol !== 'file:' && (!cachedInit || Date.now() - cachedInit.checkedAt >= CACHE_TTL_MS)) {
+      window.setTimeout(() => checkLiveUpdates(true), 250);
+    }
   </script>
 </body>
 </html>

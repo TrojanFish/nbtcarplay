@@ -4,7 +4,7 @@
 
 本项目采用 **实时增量更新 + GitHub Pages / Cloudflare Workers 双平台静态托管架构**：
 1. **GitHub Actions 定时增量归档**：每 2 小时自动检查 `valinet/nbt-android-auto`、`JayJay3071/nbt-android-auto` 与 `Kammelleon/NBT-CarPlay` 的最新 Release，仅增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志，并自动部署到 GitHub Pages。
-2. **前端手动实时检测**：网页内置「检查 GitHub 实时更新」按钮（带 15 分钟 `localStorage` 缓存防限流），发现未归档新版本时即时置顶展示并提供安装包下载。
+2. **前端实时检测与自动刷新**：页面先恢复上次查询结果；15 分钟缓存过期后会自动重新查询 GitHub。按钮可随时强制拉取，发现未归档的新版本时即时置顶展示并提供安装包下载。
 3. **Cloudflare 下载中转**：Worker 对指定 GitHub Release 路径进行流式转发；网站也镜像提供用户提交的 HU Tool 压缩包，保留来源和安全提示。
 4. **静态网站资源**：包含夜间车内背景、教程截图、`data/` 版本数据。GitHub Pages 工作流将网页及 `assets/` 一并发布；Cloudflare Workers 用 Wrangler 静态资源规则排除后台脚本和配置。
 5. **离线查阅与 PDF 打印**：数据文件采用 `<script src="data/releases-data.js">` 加载；下载完整站点文件后，可离线打开页面，按 `Ctrl+P` / `Cmd+P` 导出 PDF。
