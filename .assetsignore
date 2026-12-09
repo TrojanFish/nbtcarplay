@@ -1,8 +1,0 @@
-.git
-.github
-scripts
-README.md
-wrangler.jsonc
-.nojekyll
-.assetsignore
-_site
