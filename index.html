@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface: rgba(255, 255, 255, .92);
+      --surface-alt: rgba(248, 250, 252, .9);
       --text: #1e293b;
       --text-muted: #475569;
       --border: #e2e8f0;
@@ -1697,6 +1697,39 @@
       .toc-toggle, .toc-scrim, .sidebar-close { display: none !important; }
       .sidebar { display: none !important; }
       .layout { display: block; }
+    }
+
+    body {
+      background-color: #111a21;
+      background-image: linear-gradient(rgba(8, 17, 25, .42), rgba(8, 17, 25, .56)), url("assets/nbt-night-interior.webp");
+      background-position: center center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(8, 25, 39, .91), rgba(19, 64, 116, .86));
+      backdrop-filter: blur(8px);
+    }
+
+    .sidebar, .card, footer, .release-item {
+      background-color: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(12px);
+    }
+
+    .release-item.latest, .release-item.live-fresh {
+      background: linear-gradient(115deg, rgba(240, 248, 244, .94), rgba(255, 255, 255, .9) 70%);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .sidebar, .card, footer, .release-item { background-color: #fff; }
+      .hero { background: linear-gradient(135deg, #0b2545, #134074); }
+    }
+
+    @media print {
+      body { background: #fff !important; background-image: none !important; }
+      .sidebar, .card, footer, .release-item, .hero { backdrop-filter: none; }
     }
   </style>
 </head>
