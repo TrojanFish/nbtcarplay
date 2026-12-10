@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-10T07:54:37+08:00",
+  "lastSyncedAt": "2026-12-10T08:17:56+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -148,7 +148,7 @@ window.NBT_RELEASES_DATA = {
       "repoId": "valinet",
       "repoLabel": "valinet 主线",
       "tag": "v2026.12.08.15-100c12bd",
-      "publishedAt": "2026-12-08T15:00:00Z",
+      "publishedAt": "2026-12-08T20:56:01Z",
       "prerelease": false,
       "curated": true,
       "autoAdded": false,
@@ -206,7 +206,7 @@ window.NBT_RELEASES_DATA = {
       "repoId": "jayjay",
       "repoLabel": "JayJay3071",
       "tag": "v2026.12.08",
-      "publishedAt": "2026-12-08T10:00:00Z",
+      "publishedAt": "2026-12-08T00:19:32Z",
       "prerelease": true,
       "curated": true,
       "autoAdded": false,
@@ -250,9 +250,9 @@ window.NBT_RELEASES_DATA = {
     {
       "id": "valinet:v2026.12.04.13-fbab094a",
       "repoId": "valinet",
-      "repoLabel": "valinet 上游",
-      "tag": "2026.12.04.13",
-      "publishedAt": "2026-12-04T13:00:00Z",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.04.13-fbab094a",
+      "publishedAt": "2026-12-04T06:20:19Z",
       "prerelease": false,
       "curated": true,
       "autoAdded": false,
@@ -260,7 +260,7 @@ window.NBT_RELEASES_DATA = {
         "含 Kammelleon 12.08 修复"
       ],
       "summary": "确立免蓝牙 USB 音源、60fps 硬解与倒车重启衍生修复",
-      "url": "https://github.com/valinet/nbt-android-auto/releases",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.04.13-fbab094a",
       "assets": [
         {
           "name": "NBT-AndroidAuto-Installer-2026.12.04.13-fbab094a-python.zip",
@@ -290,12 +290,422 @@ window.NBT_RELEASES_DATA = {
       ]
     },
     {
+      "id": "valinet:v2026.12.03.12-60062dff",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.03.12-60062dff",
+      "publishedAt": "2026-12-03T23:37:32Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "仅 CarPlay 通话模式与仪表盘列表",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.03.12-60062dff",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.03.12-60062dff-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.03.12-60062dff/NBT-AndroidAuto-Installer-2026.12.03.12-60062dff-python.zip",
+          "sizeMB": 2.24
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.03.12-60062dff.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.03.12-60062dff/NBT-AndroidAuto-Installer-2026.12.03.12-60062dff.exe",
+          "sizeMB": 17.71
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.03.12-60062dff/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "<strong>「仅 CarPlay 通话」模式</strong>：通话全程走 <code>natp</code> 通道、不依赖蓝牙，含来电响铃、接听、挂断完整路径与多项安全规则（外来防护、焦点保护、紧急开关）。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>仪表盘列表</strong>：通话、曲目与覆盖菜单进仪表盘显示；暂停曲目前加「||」、收藏前加星标；<code>CarPlay</code> 通话数据（信号、最近通话、收藏、曲目）与拨号/挂断指令打通。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>高级设置「蓝牙关闭时 CALL/TEL 切到 CarPlay」</strong>：「保持蓝牙」默认关闭；无蓝牙连接时方向盘电话键直通 CarPlay。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>CarPlay 车标与导航</strong>：车标改用车辆自带 logo，点击回菜单或收藏 8；方向盘 <code>NAV</code> 键打开手机导航；显示器点亮时画面保持在前。"
+        },
+        {
+          "type": "fix",
+          "html": "<strong>通话后音乐 15 秒内恢复</strong>：通话结束尝试 15 秒恢复播放；用 <code>PHONE</code> 键拨号后不再误回退。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>外观与浮窗可调</strong>：CarPlay 默认直角、可选圆角；行车电脑框位置可调；音量弹窗加宽到 540px。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.12.01.11-1bb7fbf4",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.01.11-1bb7fbf4",
+      "publishedAt": "2026-12-01T19:43:55Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "CarPlay 通话全面走车机麦克风",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.12.01.11-1bb7fbf4",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.01.11-1bb7fbf4-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.01.11-1bb7fbf4/NBT-AndroidAuto-Installer-2026.12.01.11-1bb7fbf4-python.zip",
+          "sizeMB": 2.17
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.01.11-1bb7fbf4.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.01.11-1bb7fbf4/NBT-AndroidAuto-Installer-2026.12.01.11-1bb7fbf4.exe",
+          "sizeMB": 17.52
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.12.01.11-1bb7fbf4/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "fix",
+          "html": "<strong>CarPlay 通话走车机麦克风</strong>：通过 <code>natp</code> 回声消除与降噪拾音，从 CarPlay 拨出的通话优先用车机麦克风；通话音频经 <code>libnbt_a2i_shim.so</code> 接入车机通话通道。"
+        },
+        {
+          "type": "fix",
+          "html": "<strong>通话后音乐自动恢复</strong>：通话结束音乐不恢复时自动播放；连续通话不再提前结束上一通。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>音量弹窗与确认页</strong>：通话时音量弹窗显示电话音量；重启/复位页统一加 Yes/No 确认，BACK 键返回。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>通话归属收敛到 iDrive</strong>：电话键把本车通话留给 iDrive；会话进行中菜单不再显示「设备已连接」。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>重启改走车载网关</strong>：重启系统经车载网关调用 <code>nbt_reset</code>。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.9-0b6e1aee",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.9-0b6e1aee",
+      "publishedAt": "2026-11-29T19:45:42Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "新增恢复音频源，菜单文案统一",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.9-0b6e1aee",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.9-0b6e1aee-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.9-0b6e1aee/NBT-AndroidAuto-Installer-2026.11.29.9-0b6e1aee-python.zip",
+          "sizeMB": 1.48
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.9-0b6e1aee.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.9-0b6e1aee/NBT-AndroidAuto-Installer-2026.11.29.9-0b6e1aee.exe",
+          "sizeMB": 16.83
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.9-0b6e1aee/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "<strong>高级设置新增「恢复音频源」</strong>：会话结束时自动回到开始前的音源。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>菜单文案统一</strong>：菜单项由「CarPlay &amp; Android Auto」改为「CarPlay / Android Auto」。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>模拟器支持</strong>：<code>build_all.py --emulator</code> 可在 <code>BMW NBT Emulator</code> 里测试插件，入口约启动 2 分钟后出现。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.8-bde73626",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.8-bde73626",
+      "publishedAt": "2026-11-29T18:18:01Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "文档：一键安装与手工编译说明",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.8-bde73626",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.8-bde73626-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.8-bde73626/NBT-AndroidAuto-Installer-2026.11.29.8-bde73626-python.zip",
+          "sizeMB": 1.48
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.8-bde73626.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.8-bde73626/NBT-AndroidAuto-Installer-2026.11.29.8-bde73626.exe",
+          "sizeMB": 16.83
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.8-bde73626/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong>文档更新</strong>：<code>build_all.py --install</code> 一键编译、安装、重启；补充手工编译步骤，不再依赖 <code>qnx650-env.bat</code>。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.7-77f1d979",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.7-77f1d979",
+      "publishedAt": "2026-11-29T18:08:46Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "CI 升级 Node 24，固定 yasm 版本",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.7-77f1d979",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.7-77f1d979-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.7-77f1d979/NBT-AndroidAuto-Installer-2026.11.29.7-77f1d979-python.zip",
+          "sizeMB": 1.48
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.7-77f1d979.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.7-77f1d979/NBT-AndroidAuto-Installer-2026.11.29.7-77f1d979.exe",
+          "sizeMB": 16.83
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.7-77f1d979/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong>CI 升级到 Node.js 24</strong>：<code>checkout / setup-python / upload-artifact</code> 均升到 v6。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>Windows 构建固定用指定版本 <code>yasm</code></strong>：不再用 <code>PATH</code> 里的版本。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.6-b0d20b92",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.6-b0d20b92",
+      "publishedAt": "2026-11-29T18:05:33Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "CI 清理步骤精简",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.6-b0d20b92",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.6-b0d20b92-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.6-b0d20b92/NBT-AndroidAuto-Installer-2026.11.29.6-b0d20b92-python.zip",
+          "sizeMB": 2.15
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.6-b0d20b92.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.6-b0d20b92/NBT-AndroidAuto-Installer-2026.11.29.6-b0d20b92.exe",
+          "sizeMB": 17.49
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.6-b0d20b92/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong>CI 精简</strong>：去掉私有文件清理步骤。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.5-414406bd",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.5-414406bd",
+      "publishedAt": "2026-11-29T18:00:34Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "本地 QNX 工具链编译，并行加速",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.5-414406bd",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.5-414406bd-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.5-414406bd/NBT-AndroidAuto-Installer-2026.11.29.5-414406bd-python.zip",
+          "sizeMB": 2.15
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.5-414406bd.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.5-414406bd/NBT-AndroidAuto-Installer-2026.11.29.5-414406bd.exe",
+          "sizeMB": 17.49
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.5-414406bd/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong>改用本地 QNX 6.5.0 Windows 工具链编译</strong>：不再依赖虚拟机；工具链与许可证自动定位；并行编译并显示耗时。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.4-2e5554de",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.4-2e5554de",
+      "publishedAt": "2026-11-29T15:17:16Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "一键编译安装重启，改走系统关机",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.4-2e5554de",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.4-2e5554de-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.4-2e5554de/NBT-AndroidAuto-Installer-2026.11.29.4-2e5554de-python.zip",
+          "sizeMB": 2.15
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.4-2e5554de.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.4-2e5554de/NBT-AndroidAuto-Installer-2026.11.29.4-2e5554de.exe",
+          "sizeMB": 17.49
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.4-2e5554de/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong><code>build_all.py</code> 一条命令走完编译、安装、重启</strong>：构建改在 <code>QEMU</code> 虚拟机里跑；SSH 失败时显示关键诊断行；<code>.local</code> 私有文件改由 <code>.local.7z</code> 提供，CI 密钥从 11 个减到 2 个。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>重启改走系统关机</strong>：<code>shutdown -S reboot</code> 替代 <code>nbt_reset</code> 与网关复位。"
+        }
+      ]
+    },
+    {
+      "id": "valinet:v2026.11.29.3-f2c664ce",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.11.29.3-f2c664ce",
+      "publishedAt": "2026-11-29T13:23:07Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "首版安装器：有线 CarPlay、硬解与行车电脑",
+      "url": "https://github.com/valinet/nbt-android-auto/releases/tag/v2026.11.29.3-f2c664ce",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.3-f2c664ce-python.zip",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.3-f2c664ce/NBT-AndroidAuto-Installer-2026.11.29.3-f2c664ce-python.zip",
+          "sizeMB": 2.16
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.11.29.3-f2c664ce.exe",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.3-f2c664ce/NBT-AndroidAuto-Installer-2026.11.29.3-f2c664ce.exe",
+          "sizeMB": 17.5
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-android-auto/releases/download/v2026.11.29.3-f2c664ce/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "<strong>有线 CarPlay 首发</strong>：iPhone 直插 USB 即可用 CarPlay，画面、声音、Siri 与通话都走车机；<code>nbt_carplay</code> 自研实现 <code>iAP2</code>、配对与 AirPlay 接收。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>1280×720 硬解全屏画面</strong>：<code>nbt_decoder</code> 调用车机自带 H.264 硬解，默认 60fps 全屏点对点画面，可选回 800×480；行车电脑浮窗、音量条、夜晚模式一并上线。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>无线 CarPlay 首版</strong>：通过 <code>Radxa ZERO 3W</code> 桥接板实现无线 CarPlay（含无线音频 <code>AAC-LC / Opus</code>）。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>安装器与一键重启</strong>：安装器带网关搜索框；<code>build_all.py</code> 一条命令编译、安装、重启；启动时自动拉起服务，拨线不再卡死。"
+        },
+        {
+          "type": "fix",
+          "html": "<strong>通话与音源基础修复</strong>：通话期间音乐暂停、结束后恢复；<code>AUX</code> 音源切换不再丢声；拔线、重连、会话结束不再触发整机重启。"
+        }
+      ]
+    },
+    {
       "id": "jayjay:v2026.11.28",
       "repoId": "jayjay",
       "repoLabel": "JayJay3071",
       "tag": "v2026.11.28",
-      "publishedAt": "2026-11-28T12:00:00Z",
-      "prerelease": false,
+      "publishedAt": "2026-11-28T19:30:42Z",
+      "prerelease": true,
       "curated": true,
       "autoAdded": false,
       "extraTags": [],
@@ -330,8 +740,8 @@ window.NBT_RELEASES_DATA = {
       "repoId": "jayjay",
       "repoLabel": "JayJay3071",
       "tag": "v2026.11.26",
-      "publishedAt": "2026-11-26T12:00:00Z",
-      "prerelease": false,
+      "publishedAt": "2026-11-26T21:05:16Z",
+      "prerelease": true,
       "curated": true,
       "autoAdded": false,
       "extraTags": [],
@@ -366,15 +776,15 @@ window.NBT_RELEASES_DATA = {
       "repoId": "jayjay",
       "repoLabel": "JayJay3071",
       "tag": "v2026.11.10.2 – 11.24.2",
-      "publishedAt": "2026-11-24T12:00:00Z",
-      "prerelease": false,
+      "publishedAt": "2026-11-25T00:47:27Z",
+      "prerelease": true,
       "curated": true,
       "autoAdded": false,
       "extraTags": [
         "引入 valinet 核心组件"
       ],
       "summary": "初代原型、首次有线 CarPlay 与 1280×480 点对点硬解",
-      "url": "https://github.com/JayJay3071/nbt-android-auto/releases",
+      "url": "https://github.com/JayJay3071/nbt-android-auto/releases/tag/v2026.11.24.2",
       "assets": [],
       "changes": [
         {
