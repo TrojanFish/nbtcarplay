@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-10T08:17:56+08:00",
+  "lastSyncedAt": "2026-12-11T05:28:39+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -23,6 +23,44 @@ window.NBT_RELEASES_DATA = {
     }
   ],
   "releases": [
+    {
+      "id": "valinet:v2026.12.10.18-17899863",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.10.18-17899863",
+      "publishedAt": "2026-12-10T21:04:27Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步"
+      ],
+      "summary": "2026.12.10.18-17899863",
+      "url": "https://github.com/valinet/nbt-aacp/releases/tag/v2026.12.10.18-17899863",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.10.18-17899863-python.zip",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.10.18-17899863/NBT-AndroidAuto-Installer-2026.12.10.18-17899863-python.zip",
+          "sizeMB": 2.31
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.10.18-17899863.exe",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.10.18-17899863/NBT-AndroidAuto-Installer-2026.12.10.18-17899863.exe",
+          "sizeMB": 17.79
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.10.18-17899863/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "Add a form for the Compatibility Reports discussion category"
+        }
+      ]
+    },
     {
       "id": "valinet:v2026.12.09.17-4355f6bc",
       "repoId": "valinet",
