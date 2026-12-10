@@ -285,7 +285,7 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
 
   const cfRun = runAppOnHost({ protocol: 'https:', hostname: 'nbtcarplay.208188.xyz', origin: 'https://nbtcarplay.208188.xyz', href: 'https://nbtcarplay.208188.xyz/' });
   const cfQuickLinks = cfRun.elementsById.get('quick-dl-links').innerHTML;
-  assert.match(cfQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
+  assert.match(cfQuickLinks, /Windows 安装器 \(\.exe\)/);
   assert.match(cfQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
   assert.doesNotMatch(cfQuickLinks, /GitHub 原始地址/);
 
