@@ -34,13 +34,14 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
   assert.match(html, /<link\s+rel="stylesheet"\s+href="assets\/styles\.css"\s*\/?>/);
   assert.match(html, /<script\s+src="data\/releases-data\.js"><\/script>/);
   assert.match(html, /<script\s+src="assets\/zh-convert\.js"><\/script>/);
+  assert.match(html, /<script\s+src="assets\/qr-gen\.js"><\/script>/);
   assert.match(html, /<script\s+src="assets\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script[^>]+type=["']module["']/i, 'Keep classic non-module scripts for file:// compatibility');
   assert.doesNotMatch(html, /btn-print-pdf|导出\s*PDF/);
   assert.match(html, /class="ui-icon/);
 
   const emojiRe = /[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F]/u;
-  for (const rel of ['index.html', 'assets/app.js', 'data/releases-data.js']) {
+  for (const rel of ['index.html', 'assets/app.js', 'assets/qr-gen.js', 'data/releases-data.js']) {
     assert.doesNotMatch(readText(rel), emojiRe, `${rel} must use SVG icons instead of emoji glyphs`);
   }
 
@@ -53,7 +54,9 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
     'read-progress-bar',
     'btn-lang-toggle',
     'btn-lang-toggle-sidebar',
+    'btn-share-topbar',
     'config-reset-btn',
+    'config-share-btn',
     'config-journey',
     'checklist-reset',
     'checklist-fill',
@@ -74,11 +77,25 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
     'qr-zoom-out',
     'qr-zoom-reset',
     'qr-zoom-value',
+    'share-modal',
+    'share-poster-canvas',
+    'share-poster-preview',
+    'share-save-poster',
+    'share-copy-poster',
+    'share-card-text',
+    'share-copy-card',
+    'share-url-input',
+    'share-copy-url',
     'usage-branch-note',
+    'enet-cable-ref',
+    'permanent-ssh22-disclosure',
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Expected element #${id} in index.html`);
   }
+  assert.match(html, /src="assets\/enet-cable\.jpg"/, 'Expected ENET cable reference image in index.html');
+  assert.match(html, /href="https:\/\/u\.jd\.com\/m170EX3"/, 'Expected JD purchase link for ENET cable');
+  assert.match(html, /setk SYS_DEBUG=0x01/, 'Expected permanent 22-port sysetshell guide in index.html');
   assert.match(html, /data-open-qr/, 'Expected direct click-to-zoom trigger on support QR');
   assert.match(html, /data-qr-preset="70"/, 'Expected 70% full-poster QR preset');
   assert.match(html, /data-qr-preset="100"/, 'Expected 100% optimal scan QR preset');
@@ -129,6 +146,8 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
   assert.match(js, /syncOverlayLock/);
   assert.match(js, /no-stagger/);
   assert.match(js, /aria-current/);
+  assert.match(js, /const SHARE_HOST = ['"]nbtcarplay\.208188\.xyz['"];/);
+  assert.match(js, /const SHARE_BASE_URL = `https:\/\/\$\{SHARE_HOST\}\/`;/);
 
   // Execute top-level startup inside a minimal DOM stub to catch TDZ / ReferenceError regressions
   const makeEl = () => {
@@ -363,6 +382,42 @@ test('assets/zh-convert.js Simplified/Traditional Chinese conversion, standalone
   assert.equal(sandbox.document.title, '宝马原厂 NBT 教程');
 });
 
+test('assets/qr-gen.js generates valid ISO 18004 QR matrices for homepage and customized route URLs', () => {
+  const qrJs = readText('assets/qr-gen.js');
+  const sandbox = { window: {}, TextEncoder };
+  vm.createContext(sandbox);
+  vm.runInContext(qrJs, sandbox);
+
+  const qrApi = sandbox.window.NBT_QR;
+  assert.ok(qrApi && typeof qrApi.encode === 'function' && typeof qrApi.drawToCanvas === 'function');
+
+  const urls = [
+    'https://nbtcarplay.208188.xyz/',
+    'https://nbtcarplay.208188.xyz/#cfg=mode=major&branch=jayjay&os=unix&port=31&full=1',
+  ];
+  for (const url of urls) {
+    const res = qrApi.encode(url);
+    assert.equal(res.size, res.version * 4 + 17);
+    assert.equal(res.modules.length, res.size);
+    // Verify top-left, top-right, bottom-left 7x7 finder corners and dark module
+    const m = res.modules;
+    const n = res.size;
+    assert.equal(m[0][0], 1);
+    assert.equal(m[3][3], 1);
+    assert.equal(m[1][1], 0);
+    assert.equal(m[0][n - 1], 1);
+    assert.equal(m[3][n - 4], 1);
+    assert.equal(m[n - 1][0], 1);
+    assert.equal(m[n - 4][3], 1);
+    assert.equal(m[n - 8][8], 1, 'Dark module at (4v+9, 8) must be set');
+    // Timing pattern alternating bits on row 6 / col 6
+    assert.equal(m[6][8], 1);
+    assert.equal(m[6][9], 0);
+    assert.equal(m[8][6], 1);
+    assert.equal(m[9][6], 0);
+  }
+});
+
 test('data/releases-data.js schema, tracked repos, and release URLs', () => {
   const raw = readText('data/releases-data.js');
   const sandbox = { window: {} };
@@ -446,6 +501,10 @@ test('server.js static assets and download relay validation', async (t) => {
 
   const bgRes = await fetch(`${base}/assets/nbt-night-interior.webp`);
   assert.equal(bgRes.status, 200);
+
+  const enetRes = await fetch(`${base}/assets/enet-cable.jpg`);
+  assert.equal(enetRes.status, 200);
+  assert.match(enetRes.headers.get('content-type') || '', /image\/jpeg/);
 
   const badPath = await fetch(`${base}/download/bad`);
   assert.equal(badPath.status, 400);

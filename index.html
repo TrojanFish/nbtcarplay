@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程</title>
   <meta name="description" content="无需外接解码盒，通过 ENET 线与 SSH 为宝马原厂 NBT（NEXT 地图）主机部署 1280×480 点对点 60fps 有线 CarPlay / Android Auto，支持免蓝牙 USB 独立音频、A/B 双槽位无缝回滚与 U 盘免电脑救砖。" />
+  <link rel="canonical" href="https://nbtcarplay.208188.xyz/" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nbtcarplay.208188.xyz/" />
   <meta property="og:title" content="宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程" />
   <meta property="og:description" content="涵盖主机鉴别、valinet / JayJay3071 分支选型、SSH 解锁、一键安装、A/B 双槽位回滚与 U 盘免电脑救砖的全流程中文实操指南。" />
   <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
@@ -44,6 +46,7 @@
           <button class="topbar-btn topbar-sync-btn" id="btn-live-topbar" type="button" title="检查 GitHub 上游实时版本" aria-label="查更新"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button>
           <button class="topbar-btn topbar-lang-btn icon-only" id="btn-lang-toggle" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文" aria-label="切换为繁体中文"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
           <button class="topbar-btn topbar-rescue-btn" type="button" data-open-rescue title="车机异常或无限重启急救通道" aria-label="急救"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></button>
+          <button class="topbar-btn topbar-share-btn" id="btn-share-topbar" type="button" data-share-guide="page" title="分享教程链接" aria-label="分享教程链接"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           <a class="topbar-btn topbar-coffee" href="#support" title="请作者 Keiyee 喝杯咖啡" aria-label="请作者 Keiyee 喝杯咖啡"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></a>
           <span class="topbar-divider" aria-hidden="true"></span>
           <button class="topbar-btn topbar-icon-btn theme-toggle-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
@@ -161,7 +164,7 @@
         <div class="tips-grid">
           <div class="tip-item">
             <h3>需要准备什么</h3>
-            <p>ENET 线（宝马诊断网线，OBD 口转电脑网口；淘宝/京东搜「宝马 ENET 线」，几十元；笔记本没网口再配个 USB 转网口）、Windows 或 macOS 笔记本（或安卓手机 + Type-C 转网口跑 Python 版）、FAT32 U 盘（32GB 及以下）、支持数据传输的 iPhone 数据线、全程稳定供电（怠速着车或稳压电源）。</p>
+            <p><a href="#enet-cable-ref">ENET 线（点击查看实物图与参考链接）</a>（宝马诊断网线，OBD 口转电脑网口，几十元；笔记本没网口再配个 USB 转网口）、Windows 或 macOS 笔记本（或安卓手机 + Type-C 转网口跑 Python 版）、FAT32 U 盘（32GB 及以下）、支持数据传输的 iPhone 数据线、全程稳定供电（怠速着车或稳压电源）。</p>
           </div>
           <div class="tip-item">
             <h3>要花多少钱</h3>
@@ -188,6 +191,7 @@
           <div class="config-title"><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span>定制你的安装路线</span></div>
           <div class="config-head-actions">
             <button class="config-reset-btn" id="config-reset-btn" type="button" hidden>恢复默认</button>
+            <button class="config-share-btn" id="config-share-btn" type="button" data-share-guide="route" title="复制包含当前定制参数的专属链接"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>分享当前路线</span></button>
             <button class="config-mode-toggle" id="toggle-full-view" type="button" aria-pressed="false">显示完整图文（不折叠无关步骤）</button>
           </div>
         </div>
@@ -423,11 +427,29 @@
         </div>
         <ul class="checklist" id="prep-checklist">
           <li><input type="checkbox" id="c1" aria-labelledby="c1-label"><span id="c1-label"><strong>已核对 NEXT 地图</strong>：确认为原厂 NBT 主机，非 ROUTE / EVO / CIC。</span></li>
-          <li><input type="checkbox" id="c2" aria-labelledby="c2-label"><span id="c2-label"><strong>电脑与 ENET 线</strong>：Windows/macOS 笔记本 + ENET 线（无网口配 USB 转网口）；也可用安卓手机 + Type-C 转网口跑 Python 版。</span></li>
+          <li><input type="checkbox" id="c2" aria-labelledby="c2-label"><span id="c2-label"><strong>电脑与 ENET 线</strong>：Windows/macOS 笔记本 + ENET 线（无网口配 USB 转网口，<a href="#enet-cable-ref">看实物图 / 购买参考</a>）；也可用安卓手机 + Type-C 转网口跑 Python 版。</span></li>
           <li><input type="checkbox" id="c3" aria-labelledby="c3-label"><span id="c3-label"><strong>iPhone 数据线</strong>：支持数据传输的苹果数据线，接中央扶手箱原车 USB 口。</span></li>
           <li><input type="checkbox" id="c4" aria-labelledby="c4-label"><span id="c4-label"><strong>FAT32 空白 U 盘</strong>：首次走补丁开 SSH，或后续存放 <code translate="no">disable_aacp.txt</code> 应急禁用使用（建议 32GB 及以下）。</span></li>
           <li><input type="checkbox" id="c5" aria-labelledby="c5-label"><span id="c5-label"><strong>全程稳定供电</strong>：解锁、安装、卸载与重启期间保持通电（建议怠速着车或外接稳压电源）。</span></li>
         </ul>
+
+        <aside class="hardware-ref-card" id="enet-cable-ref" aria-label="宝马 ENET 诊断线硬件参考">
+          <a class="hardware-ref-media" href="https://u.jd.com/m170EX3" target="_blank" rel="noopener noreferrer" title="前往京东查看宝马 ENET 诊断数据线">
+            <img src="assets/enet-cable.jpg" width="600" height="600" alt="宝马 ENET 诊断数据线实物图（黑色 OBD 接口转黄色 RJ45 网口）" loading="lazy" decoding="async">
+          </a>
+          <div class="hardware-ref-body">
+            <div class="hardware-ref-head">
+              <span class="hardware-ref-kicker">必备硬件参考 · OBD → RJ45</span>
+              <span class="status-pill status-exp">宝马 F 系 NBT 通用</span>
+            </div>
+            <h3>宝马 ENET 诊断数据线（自己刷机必备）</h3>
+            <p>一端插主驾方向盘下方 OBD 接口，另一端插电脑 RJ45 有线网口（轻薄本无网口另配 USB / Type-C 转 RJ45 网卡）。几十元即可搞定，首次开 SSH、装 CarPlay、后期更新与应急救砖都要用到，无需外接解码盒。</p>
+            <div class="hardware-ref-actions">
+              <a class="dl-btn" href="https://u.jd.com/m170EX3" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>前往京东查看 / 购买 ENET 线</span></a>
+              <span class="hardware-ref-note">没有线可直接参考或自行比价，认准「宝马 F 系 OBD 转 RJ45 网口 ENET 线」即可。</span>
+            </div>
+          </div>
+        </aside>
 
         <div class="callout callout-danger">
           <span class="callout-title">三条绝对安全红线（防变砖）</span>
@@ -523,7 +545,7 @@
         </div>
 
         <div class="section-body" id="ssh-unlock-body">
-          <p>原厂 NBT 默认关闭 SSH。首次安装前选择一种可用方式：FeatureInstaller 通常开启 <code translate="no">22</code> 端口；U 盘 BIN 补丁先测试 <code translate="no">31</code> 端口。切换下方标签会自动联动第 04 节的验证命令。</p>
+          <p>原厂 NBT 默认关闭 SSH。首次安装前任选一种方式：方法一直接开启永久 <code translate="no">22</code> 端口；方法二 / 三通过 U 盘补丁先开启临时 <code translate="no">31</code> 端口——<strong>只刷 CarPlay 用 31 端口就已足够</strong>，追求极致免插 U 盘的车主可在通 31 端口后按本节下方进阶步骤永久开启 <code translate="no">22</code> 端口。切换标签会自动联动第 04 节的验证命令。</p>
 
           <div class="table-wrap">
             <table>
@@ -539,35 +561,35 @@
               <tbody>
                 <tr>
                   <td><strong>方法一：FeatureInstaller</strong></td>
-                  <td><code translate="no">22</code></td>
+                  <td><code translate="no">22</code>（永久）</td>
                   <td>需购激活码</td>
                   <td><span class="compat-rating" aria-label="5/5 兼容性 最高"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>最高</span></span></td>
                   <td>开发者实测方案，最稳妥，需 Windows 联网并绑定车架号 VIN。</td>
                 </tr>
                 <tr>
                   <td><strong>方法二：社区 UPD01234.bin</strong></td>
-                  <td><code translate="no">31</code>（临时 SSH）</td>
+                  <td><code translate="no">31</code> 临时；可选转永久 <code translate="no">22</code></td>
                   <td>免费</td>
                   <td><span class="compat-rating" aria-label="3/5 兼容性 中等"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>中等</span></span></td>
-                  <td>无需运行电脑端软件，直接 U 盘升级口测试；较新固件可能已封堵。</td>
+                  <td>无需运行电脑端软件，直接 U 盘触发 31 端口即可刷机；较新固件可能已封堵。</td>
                 </tr>
                 <tr>
-                  <td><strong>方法三：HU Tool 2.6（UPD12345.bin）</strong></td>
-                  <td><code translate="no">31</code> 初始；可选转为 <code translate="no">22</code></td>
+                  <td><strong>方法三：HU Tool 2.6（UPD12345.BIN）</strong></td>
+                  <td><code translate="no">31</code> 临时；可选转永久 <code translate="no">22</code></td>
                   <td>网络流传版</td>
                   <td><span class="compat-rating" aria-label="4/5 兼容性 较高"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>较高</span></span></td>
-                  <td>需输入主机内部 VIN 生成补丁；先尝试 31 端口，22 端口为社区报告的可选后续设置。</td>
+                  <td>按主机内部 VIN 生成补丁：前半段开 31 端口即可直接刷 CarPlay，后半段可进阶固化永久 22 端口。</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="callout callout-info" style="margin-top:0;">
-            <span class="callout-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>不知道选哪种？推荐尝试顺序</span></span>
+            <span class="callout-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>两段式思路与推荐尝试顺序</span></span>
             <ul style="margin-bottom:0;">
-              <li><strong>想零成本先试水</strong>：优先试 <strong>方法二（UPD01234.bin）</strong>——它是社区做好的通用静态文件，不用在电脑运行任何第三方程序，最安全省事；能直接通 31 端口就足够完成 CarPlay 安装。</li>
-              <li><strong>方法二报“不兼容”或主机为拆车加装件</strong>：再改用 <strong>方法三（HU Tool 2.6）</strong>，按主机内部真实 VIN 现算生成绑定 VIN 的 <code translate="no">UPD12345.bin</code>（注意在虚拟机/隔离环境运行生成器）。</li>
-              <li><strong>追求一步到位省心</strong>：直接走 <strong>方法一（FeatureInstaller）</strong>，固件通吃且直接开永久 <code translate="no">22</code> 端口。</li>
+              <li><strong>想零成本先试水</strong>：先试 <strong>方法二（UPD01234.bin）</strong>；若提示不兼容或是拆车加装主机，再改用 <strong>方法三（HU Tool 2.6）</strong> 按主机内部 VIN 现算 <code translate="no">UPD12345.BIN</code>（建议在虚拟机/隔离环境运行生成器）。</li>
+              <li><strong>前半段 31 端口就够刷 CarPlay</strong>：U 盘补丁开出临时 <code translate="no">31</code> 端口后，如果不执着于永久 SSH，<strong>直接跳到第 04 / 05 节就能完成 CarPlay 安装</strong>。</li>
+              <li><strong>追求极致免插 U 盘（进阶可选）</strong>：想一劳永逸永久开启 <code translate="no">22</code> 端口（方便以后直连更新与 <code translate="no">.exe</code> 安装器），通 31 端口后再展开下方 <a href="#permanent-ssh22-disclosure">「通过临时 31 端口永久开启 22 端口」</a>；或者直接走 <strong>方法一（FeatureInstaller）</strong> 一步到位。</li>
             </ul>
           </div>
 
@@ -617,55 +639,116 @@
                   <div class="step-verify">验证：若提示“不兼容”或找不到文件，说明当前固件封堵了该漏洞，请切换方法一或方法三。</div>
                 </li>
                 <li>
-                  <span class="step-title">拔盘并重启主机</span>
-                  更新结束后（或无弹窗时静置 30–60 秒），拔下 U 盘，长按中控音量旋钮约 25–30 秒强制重启主机，待重启完毕后进入第 04 节测试 31 端口。若端口未开放，按 HU Tool 方法的说明让车机完成完整休眠后再测。
+                  <span class="step-title">测通 31 端口（可直接刷机，或进阶固化 22 端口）</span>
+                  更新结束后（或屏幕提示“目前无法进行操作，请稍后再试”后静置 30–60 秒），先保持通电进第 04 节测试 <strong>31 端口</strong>；若暂未开放，拔盘长按中控音量旋钮 25–30 秒重启（或完成一次完整休眠）后再测。
+                  <div class="step-verify">下一步二选一：仅装 CarPlay 直接用 31 端口进入第 04 / 05 节；追求极致免插 U 盘可展开下方 <a href="#permanent-ssh22-disclosure">进阶步骤永久开启 22 端口</a>。</div>
                 </li>
               </ol>
             </div>
 
             <div id="tab-hutool" class="tab-panel">
-              <div class="print-panel-title">开 SSH 方法三：HU Tool 2.6 生成 UPD12345.bin（先开 31，可选转 22）</div>
+              <div class="print-panel-title">开 SSH 方法三：HU Tool 2.6 生成 UPD12345.BIN（前半段开 31 端口即可刷机；后半段可选永久 22 端口）</div>
               <div class="callout callout-warn">
                 <span class="callout-title">HU Tool 2.6 安全与核对提醒</span>
                 <ul style="margin-bottom:0;">
                   <li>本页提供的是网络收集的 HU Tool 2.6 PRE 压缩包，<a href="https://autoprogs.ru/diagnostika-bmw-remont-elektroniki-231/generator-fsc-kodov-nbt-nbt-evo-cic-44909/" target="_blank" rel="noopener noreferrer">压缩包内 HUTOOL.txt 指向的论坛来源</a>不是宝马官方发布。文件标注为 <code translate="no">PRIVATE BETA PRE-RELEASE</code>，程序未签名且未经独立安全审计；下载和使用请自行判断风险。</li>
                   <li><a class="asset-link" href="assets/downloads/HUTOOL2-PRE-network-archive.7z" download><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 HU Tool 2.6 PRE 网络收集包（7z）</span></a>　解压密码：<code translate="no">12345678</code>。SHA-256：<code translate="no" style="overflow-wrap:anywhere">24C1FBF763CD241AB8A395AE8EC20EC5B52270FC4487382A828BB510D6ADB14A</code>（用于核对镜像完整性，不代表安全）。建议先在隔离虚拟机中检查，只在离线环境生成补丁；不要把包内其它文件刷入车机。</li>
-                  <li><strong>端口说明：</strong>NBT-SSH U 盘补丁的近期社区实车报告显示，完整休眠后先开放临时 <code translate="no">31</code> 端口；若需要长期 <code translate="no">22</code> 端口，还要执行下方可选设置。固件和主机状态不同，结果可能不同。</li>
+                  <li><strong>两段式说明：</strong>前半段 U 盘触发后会先开放临时 <code translate="no">31</code> 端口，<strong>不追求永久开启的话，用 31 端口已经可以完成 CarPlay 安装</strong>；追求极致希望以后免插 U 盘直连 <code translate="no">22</code> 端口，再执行下方进阶折页里的写入步骤。</li>
                   <li><strong>核对主机内部 VIN：</strong>若 NBT 为后期加装拆车件，需填写主机内部真实存储的 VIN（或先用 E-Sys 写入本车 VIN），否则车机拒认。</li>
                 </ul>
               </div>
               <ol class="steps">
                 <li>
-                  <span class="step-title">离线生成绑定 VIN 的补丁</span>
-                  在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，在 Patching 中选择 <strong>NBT - SSH</strong> 并生成补丁文件（<code translate="no">UPD12345.bin</code>）。
+                  <span class="step-title">离线生成绑定 VIN 的补丁（UPD12345.BIN）</span>
+                  在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，进入 <strong>Patching</strong> 选择 <strong>NBT - SSH</strong>，生成并保存为 <code translate="no">UPD12345.BIN</code>。
                   <figure class="tool-screenshot">
                     <img src="assets/hutool/patch-generator.png" width="513" height="266" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
                     <figcaption>来自本地压缩包的 HU Tool 2.6 PRE 界面示例，展示补丁类型选择；截图不代表该程序或生成的补丁已验证兼容所有主机。</figcaption>
                   </figure>
                 </li>
                 <li>
-                  <span class="step-title">原名拷贝至 FAT32 U 盘根目录</span>
-                  保持 <code translate="no">UPD12345.bin</code> 原文件名不要改动（车机只认 <code translate="no">UPD+5位数字+.bin</code> 格式），直接放入空白 FAT32 U 盘根目录，勿与官网蓝牙升级包混放。
+                  <span class="step-title">原名拷贝至 FAT32 空白 U 盘根目录</span>
+                  保持 <code translate="no">UPD12345.BIN</code> 原文件名不要改动（车机只认 <code translate="no">UPD+5位数字+.BIN</code> 格式），直接拷贝至空白 <code translate="no">FAT32</code> U 盘（建议 32GB 及以下）根目录，勿放其他升级包或杂项文件。
                 </li>
                 <li>
-                  <span class="step-title">插扶手箱 USB 口触发自动重启</span>
-                  车机完全启动后插入 U 盘。若提示“当前不可用”，社区报告称这可能是正常现象；保持 U 盘插着，让车辆和主机完成一次完整休眠/断电周期后再唤醒。
-                  <div class="step-verify">验证：连接 ENET 后先测试 <strong>31 端口</strong>。快速重启可能不够；若完整休眠后仍未开放，不要反复强刷。</div>
+                  <span class="step-title">着车插扶手箱 USB 口触发临时 31 端口</span>
+                  启动发动机保持供电稳定，将 U 盘插入中央扶手箱原车 USB-A 口，在车机依次进入 <strong>设置（Settings）→ 软件更新（Software Update）→ 更新软件（Update Software）</strong>。屏幕弹出“<strong>目前无法进行操作，请稍后再试</strong>”属于正常触发信号，此时车机已开启临时 <strong>31 端口</strong>（少数固件需保持 U 盘插着让车辆完整休眠一次后再唤醒）。
+                  <div class="step-verify">下一步二选一：① <strong>省事方案</strong>：直接进入第 04 节验证 31 端口并按第 05 节安装 CarPlay；② <strong>极致方案（永久 22 端口）</strong>：展开下方进阶步骤，趁 31 端口连通固化永久 22 端口。</div>
                 </li>
               </ol>
-              <details class="disclosure">
-                <summary>可选：将临时 31 端口设为长期 22 端口（高阶诊断命令）</summary>
-                <div class="disclosure-body">
-                  <p style="margin-top:8px;">这一步来自一位 NBT 车主的单车实测记录，不是 HU Tool 的自动步骤，也未在所有固件上验证。若只需安装 CarPlay，可先使用 31 端口完成安装；不熟悉 NBT 命令时请跳过。</p>
-                  <ol>
-                    <li>先按第 04 节通过 31 端口 SSH 登录，再依次进入车机诊断 shell 并输入：<code translate="no">sysetshell</code> → <code translate="no">connect</code> → <code translate="no">login Diagnose</code> → <code translate="no">setk SYS_DEBUG=0x01</code> → <code translate="no">store</code> → <code translate="no">exit</code>。</li>
-                    <li>退出后拔下 U 盘，让车辆完成一次完整休眠，再唤醒并测试 22 端口。若命令返回与预期不同，立即停止，不要继续尝试写入。</li>
-                  </ol>
-                  <p>参考：<a href="https://www.bimmerfest.com/threads/enable-ssh.1495527/" target="_blank" rel="noopener noreferrer">Bimmerfest：Enable SSH</a>；<a href="https://github.com/JayJay3071/nbt-android-auto/issues/91" target="_blank" rel="noopener noreferrer">JayJay3071/nbt-android-auto #91（单车端口报告）</a>。</p>
-                </div>
-              </details>
             </div>
           </div>
+
+          <details class="disclosure ssh22-disclosure" id="permanent-ssh22-disclosure">
+            <summary>进阶可选：通过临时 31 端口永久开启 22 端口（追求极致免插 U 盘 · 含完整命令）</summary>
+            <div class="disclosure-body">
+              <p style="margin-top:10px;"><strong>适用对象：</strong>已通过方法二（<code translate="no">UPD01234.bin</code>）或方法三（<code translate="no">HU Tool 2.6 / UPD12345.BIN</code>）成功打开临时 <code translate="no">31</code> 端口的车主。<strong>仅刷一次 CarPlay 可直接跳过本折页</strong>；如果你希望以后随时升级、排查或救砖都免插 U 盘，并直接兼容默认 22 端口的 Windows <code translate="no">.exe</code> 安装器，按以下 5 步固化即可。</p>
+
+              <div class="callout callout-warn" style="margin:12px 0;">
+                <span class="callout-title">写入期间防变砖红线</span>
+                <p style="margin-bottom:0;">执行步骤 3 中 <code translate="no">setk SYS_DEBUG=0x01</code>、<code translate="no">store</code> 至 <code translate="no">exit</code> 期间，<strong>严禁熄火、断电或拔掉 ENET 线</strong>，避免车机持久化存储写入损坏。若终端输出明显异常，请立即停止操作，改用 31 端口安装 CarPlay 即可。</p>
+              </div>
+
+              <ol class="steps">
+                <li>
+                  <span class="step-title">连接 ENET 线并确认 31 端口已开放</span>
+                  保持车辆通电（建议怠速着车），插好 ENET 线等待约 30 秒让电脑有线网卡自动获取 <code translate="no">169.254.x.x</code>（<strong>建议先临时关闭电脑 Wi-Fi、VPN 与防火墙</strong>，保持有线网卡 DHCP 自动获取即可）。在 Windows 命令提示符（CMD）中依次探测网络与 31 端口：
+                  <div class="code-box">
+                    <code translate="no">ping 169.254.199.99</code>
+                    <button class="copy-btn" type="button" data-copy="ping 169.254.199.99">复制</button>
+                  </div>
+                  <div class="code-box">
+                    <code translate="no">powershell Test-NetConnection 169.254.199.99 -Port 31</code>
+                    <button class="copy-btn" type="button" data-copy="powershell Test-NetConnection 169.254.199.99 -Port 31">复制</button>
+                  </div>
+                  <div class="step-verify">验证：<code translate="no">ping</code> 有毫秒级回复，且 <code translate="no">Test-NetConnection</code> 返回 <code translate="no">TcpTestSucceeded : True</code>（macOS / Linux 可直接跳过探测进下一步）。</div>
+                </li>
+                <li>
+                  <span class="step-title">使用旧算法兼容参数 SSH 登录 31 端口</span>
+                  NBT 车机内置旧版 QNX SSH，现代终端需附带旧算法参数；首次连接输入 <code translate="no">yes</code> 保存指纹，提示 password 时输入 <code translate="no">ts&amp;SK412</code>（屏幕不会显示星号）：
+                  <div class="code-box">
+                    <code translate="no">ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96</code>
+                    <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96">复制</button>
+                  </div>
+                  <p style="font-size:13px;color:var(--text-muted);margin:6px 0 0;">若新版 Windows OpenSSH 仍提示 <code translate="no">no matching key exchange method</code> 或加密算法不匹配，使用完整兜底命令：</p>
+                  <div class="code-box">
+                    <code translate="no">ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96 -o KexAlgorithms=+diffie-hellman-group1-sha1 -o Ciphers=+aes128-cbc,3des-cbc</code>
+                    <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96 -o KexAlgorithms=+diffie-hellman-group1-sha1 -o Ciphers=+aes128-cbc,3des-cbc">复制</button>
+                  </div>
+                  <div class="step-verify">验证：登录成功后终端出现 <code translate="no">hu-intel:/dev/shmem&gt;</code>（或 <code translate="no">#</code>）提示符。</div>
+                </li>
+                <li>
+                  <span class="step-title">进入诊断 Shell 写入永久 22 端口参数（切勿断电）</span>
+                  看到 <code translate="no">hu-intel:/dev/shmem&gt;</code> 后，<strong>逐行输入并回车</strong>（每输入一行确认无异常后再输下一行）：
+                  <div class="code-box code-multiline">
+                    <code translate="no">sysetshell
+connect
+login Diagnose
+setk SYS_DEBUG=0x01
+store
+exit</code>
+                    <button class="copy-btn" type="button" data-copy="sysetshell&#10;connect&#10;login Diagnose&#10;setk SYS_DEBUG=0x01&#10;store&#10;exit">复制全部</button>
+                  </div>
+                  <div class="step-verify">验证：执行 <code translate="no">exit</code> 后安全返回 <code translate="no">hu-intel:/dev/shmem&gt;</code>，即可关闭终端窗口。</div>
+                </li>
+                <li>
+                  <span class="step-title">安全拔线拔盘，锁车深度休眠 10 分钟（必须）</span>
+                  参数已保存完成：先<strong>拔掉扶手箱 U 盘并拔下 ENET 线</strong>（避免锁车触发 OBD 防盗报警或阻碍主机休眠），随后熄火下车锁车，静置至少 <strong>10 分钟</strong>让 NBT 主机彻底深度休眠断电。
+                </li>
+                <li>
+                  <span class="step-title">唤醒验证永久 22 端口生效</span>
+                  10 分钟后重新上车着车并插好 ENET 线（<strong>无需再插 U 盘</strong>），等电脑获取 <code translate="no">169.254.x.x</code> 后检测 22 端口：
+                  <div class="code-box">
+                    <code translate="no">powershell Test-NetConnection 169.254.199.99 -Port 22</code>
+                    <button class="copy-btn" type="button" data-copy="powershell Test-NetConnection 169.254.199.99 -Port 22">复制</button>
+                  </div>
+                  <div class="step-verify">验证：返回 <code translate="no">TcpTestSucceeded : True</code> 即代表永久 22 端口已开启！后续将上方配置器端口切回 <strong>22 端口</strong>，直接按第 04 / 05 节刷入 CarPlay。</div>
+                </li>
+              </ol>
+
+              <p style="font-size:12.8px;color:var(--text-muted);margin-bottom:0;">社区实车参考：<a href="https://www.bimmerfest.com/threads/enable-ssh.1495527/" target="_blank" rel="noopener noreferrer">Bimmerfest：Enable SSH</a>；<a href="https://github.com/JayJay3071/nbt-android-auto/issues/91" target="_blank" rel="noopener noreferrer">JayJay3071/nbt-android-auto #91（实车端口报告）</a>。因 NBT 固件版本存在差异，若部分主机休眠后 22 端口未生效，继续使用 31 端口完成 CarPlay 安装即可。</p>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -682,11 +765,11 @@
         </div>
 
         <div class="section-body" id="ssh-verify-body">
-          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code translate="no">169.254.x.x</code>（若连不上，手动设静态 IP <code translate="no">169.254.199.90</code>，掩码 <code translate="no">255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
+          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，<strong>建议先临时关闭 Wi-Fi、VPN 与防火墙</strong>，确认有线网卡 DHCP 自动获取到 <code translate="no">169.254.x.x</code>（若连不上，手动设静态 IP <code translate="no">169.254.199.90</code>，掩码 <code translate="no">255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
 
           <div class="ssh-port-card highlighted" data-port-card="22" role="button" tabindex="0" aria-pressed="true">
             <div class="ssh-port-head">
-              <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>22 端口（FeatureInstaller，或已按可选步骤启用 22 的主机）</span></strong>
+              <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>22 端口（FeatureInstaller，或已按第 03 节进阶步骤永久开启 22 的主机）</span></strong>
               <span class="status-pill status-ok" data-port-tag="22">当前选用</span>
             </div>
             <div class="code-box">
@@ -694,19 +777,24 @@
               <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99">复制</button>
             </div>
             <details class="disclosure" style="margin:6px 0 0;">
-              <summary>报错密钥/算法过旧不兼容？点此复制 QNX 6.5 兼容参数命令</summary>
+              <summary>报错密钥/算法过旧不兼容？或需 Windows 快速探活端口？点此展开</summary>
               <div class="disclosure-body">
-                <div class="code-box" style="margin-top:8px;margin-bottom:0;">
-                  <code translate="no">ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1</code>
-                  <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1">复制</button>
+                <div class="code-box" style="margin-top:8px;">
+                  <code translate="no">ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96</code>
+                  <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96">复制</button>
                 </div>
+                <div class="code-box" style="margin-bottom:6px;">
+                  <code translate="no">powershell Test-NetConnection 169.254.199.99 -Port 22</code>
+                  <button class="copy-btn" type="button" data-copy="powershell Test-NetConnection 169.254.199.99 -Port 22">复制</button>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:0;">若新版 OpenSSH 仍报 <code translate="no">no matching key exchange method</code>，在 SSH 命令末尾追加 <code translate="no">-o KexAlgorithms=+diffie-hellman-group1-sha1 -o Ciphers=+aes128-cbc,3des-cbc</code>。</p>
               </div>
             </details>
           </div>
 
           <div class="ssh-port-card" data-port-card="31" role="button" tabindex="0" aria-pressed="false">
             <div class="ssh-port-head">
-              <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>31 端口（U 盘补丁：UPD01234.bin / HU Tool UPD12345.bin）</span></strong>
+              <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>31 端口（U 盘补丁：UPD01234.bin / HU Tool UPD12345.BIN）</span></strong>
               <span class="status-pill status-exp" data-port-tag="31" style="display:none;">当前选用</span>
             </div>
             <div class="code-box">
@@ -714,12 +802,17 @@
               <button class="copy-btn" type="button" data-copy="ssh -p 31 root@169.254.199.99">复制</button>
             </div>
             <details class="disclosure" style="margin:6px 0 0;">
-              <summary>31 端口报错算法不兼容？点此复制 QNX 6.5 兼容参数命令</summary>
+              <summary>31 端口报错算法不兼容？或需 Windows 快速探活端口？点此展开</summary>
               <div class="disclosure-body">
-                <div class="code-box" style="margin-top:8px;margin-bottom:0;">
-                  <code translate="no">ssh -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1 root@169.254.199.99</code>
-                  <button class="copy-btn" type="button" data-copy="ssh -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1 root@169.254.199.99">复制</button>
+                <div class="code-box" style="margin-top:8px;">
+                  <code translate="no">ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96</code>
+                  <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96">复制</button>
                 </div>
+                <div class="code-box" style="margin-bottom:6px;">
+                  <code translate="no">powershell Test-NetConnection 169.254.199.99 -Port 31</code>
+                  <button class="copy-btn" type="button" data-copy="powershell Test-NetConnection 169.254.199.99 -Port 31">复制</button>
+                </div>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:0;">若新版 OpenSSH 仍报 <code translate="no">no matching key exchange method</code>，在 SSH 命令末尾追加 <code translate="no">-o KexAlgorithms=+diffie-hellman-group1-sha1 -o Ciphers=+aes128-cbc,3des-cbc</code>。连上 31 端口后如需永久固化 22 端口，可回看 <a href="#permanent-ssh22-disclosure">第 03 节进阶步骤</a>。</p>
               </div>
             </details>
           </div>
@@ -732,7 +825,7 @@
 
           <div class="callout callout-success" style="margin-bottom:0;">
             <span class="callout-title">连通标志</span>
-            终端出现 <code translate="no">#</code> 提示符且无报错，即说明 SSH 通道完全正常。输入 <code translate="no">exit</code> 退出终端后再打开安装器。
+            终端出现 <code translate="no">hu-intel:/dev/shmem&gt;</code> 或 <code translate="no">#</code> 提示符且无报错，即说明 SSH 通道完全正常。输入 <code translate="no">exit</code> 退出终端后再打开安装器。
           </div>
         </div>
       </section>
@@ -764,6 +857,7 @@
             <ul>
               <li>若图形安装器带 Port 输入框，直接改为 <code translate="no">31</code>；若无独立端口栏可尝试 IP 填 <code translate="no">169.254.199.99:31</code>。</li>
               <li>若 <code translate="no">.exe</code> 写死 22 端口，改用 Python 版安装器，在 <code translate="no">nbt_aa_installer.py</code> 中把 <code translate="no">port=22</code> 改为 <code translate="no">31</code> 后运行。</li>
+              <li><strong>一劳永逸方案：</strong>也可以先执行 <a href="#permanent-ssh22-disclosure">第 03 节「通过临时 31 端口永久开启 22 端口」</a>，休眠生效后即可直接用 22 端口运行 <code translate="no">.exe</code> 一键安装器，后续升级也无需再插 U 盘。</li>
             </ul>
           </div>
         </details>
@@ -1168,12 +1262,91 @@
     </div>
   </div>
 
+  <!-- Share Workbench Modal (Poster Card + Scannable QR + WeChat Group Copy) -->
+  <div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+    <div class="share-dialog">
+      <div class="share-dialog-head">
+        <div class="share-dialog-title-wrap">
+          <h2 id="share-modal-title"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>分享教程与定制路线</span></h2>
+          <span class="share-dialog-sub">生成高清带码海报发微信朋友圈 / 小红书，或一键复制车友群推荐文案</span>
+        </div>
+        <button class="icon-btn" id="share-modal-close" type="button" aria-label="关闭分享窗口"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+
+      <div class="share-scope-bar" role="group" aria-label="选择分享内容范围">
+        <button class="share-scope-btn active" id="share-scope-page" type="button" data-share-scope="page" aria-pressed="true">
+          <span class="share-scope-title">整站通用教程</span>
+          <span class="share-scope-desc">适合分享给所有宝马 F 系 NBT 车友</span>
+        </button>
+        <button class="share-scope-btn" id="share-scope-route" type="button" data-share-scope="route" aria-pressed="false">
+          <span class="share-scope-title">我的当前定制路线</span>
+          <span class="share-scope-desc" id="share-scope-route-desc">附带已选分支 / 系统 / 端口参数</span>
+        </button>
+      </div>
+
+      <div class="share-body">
+        <div class="share-poster-col">
+          <div class="share-poster-frame">
+            <canvas id="share-poster-canvas" width="840" height="1120" hidden></canvas>
+            <img id="share-poster-preview" alt="宝马原厂 NBT CarPlay 分享海报（含可扫码直达二维码）" width="840" height="1120" />
+          </div>
+          <div class="share-poster-actions">
+            <button class="share-action-btn primary" id="share-save-poster" type="button">
+              <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>保存海报 PNG</span>
+            </button>
+            <button class="share-action-btn" id="share-copy-poster" type="button">
+              <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>复制海报图片</span>
+            </button>
+          </div>
+          <p class="share-poster-tip">电脑端复制图片后可在微信聊天框直接 Ctrl+V 发送；手机端长按海报即可转发好友或存相册发朋友圈 / 小红书。</p>
+        </div>
+
+        <div class="share-tools-col">
+          <div class="share-panel-block">
+            <div class="share-panel-head">
+              <span class="share-panel-label">微信群 / 车友群推荐文案</span>
+              <span class="share-panel-tag">带亮点摘要 + 直达链接</span>
+            </div>
+            <textarea class="share-text-preview" id="share-card-text" rows="9" readonly aria-label="微信群推荐分享文案"></textarea>
+            <button class="share-action-btn primary share-full-btn" id="share-copy-card" type="button">
+              <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>复制推荐文案 + 链接（发微信群推荐）</span>
+            </button>
+          </div>
+
+          <div class="share-panel-block">
+            <div class="share-panel-head">
+              <span class="share-panel-label">直达链接</span>
+              <span class="share-panel-tag" id="share-url-tag">全站主页</span>
+            </div>
+            <div class="share-url-row">
+              <input class="share-url-input" id="share-url-input" type="text" readonly aria-label="分享链接地址" />
+              <button class="share-action-btn" id="share-copy-url" type="button">复制链接</button>
+            </div>
+          </div>
+
+          <button class="share-action-btn share-full-btn" id="share-native-btn" type="button" hidden>
+            <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span>调用系统分享面板（转发微信 / 隔空投送）</span>
+          </button>
+
+          <div class="share-platform-note">
+            <strong>各平台最佳分享方式：</strong>微信群 / QQ 群建议点上方「复制推荐文案 + 链接」或直接粘贴海报图；微信朋友圈、小红书不支持正文外链跳转，保存左侧高清带码海报发图最方便，车友微信扫一扫或长按即可直达。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <button class="back-to-top" id="back-to-top" type="button" aria-label="回到页面顶部"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
   <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
 
   <!-- Local incremental release database (works both on GitHub Pages and offline file://) -->
   <script src="data/releases-data.js"></script>
   <script src="assets/zh-convert.js"></script>
+  <script src="assets/qr-gen.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

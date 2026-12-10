@@ -23,7 +23,8 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     refresh: '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
     spinner: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
-    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>'
   };
 
   function uiIcon(name, extraClass = '') {
@@ -71,19 +72,26 @@
   // =====================================================
   // 2. Copy Buttons (Code Blocks & Inline Chips)
   // =====================================================
+  async function copyTextToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+  }
+
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
+      await copyTextToClipboard(text);
       const hasIcon = !!btn.querySelector('svg');
       const origText = btn.textContent;
       const origHtml = btn.innerHTML;
@@ -181,6 +189,7 @@
       item.classList.toggle('checked', checkbox.checked);
     } catch (_) {}
     item.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
       if (e.target !== checkbox) checkbox.checked = !checkbox.checked;
       item.classList.toggle('checked', checkbox.checked);
       try {
@@ -190,6 +199,24 @@
       } catch (_) {}
       updateChecklistProgress(true);
     });
+  });
+
+  // Auto-open target <details> (and collapsed section bodies) when jumping via internal #anchor links
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const collapsedBody = target.closest && target.closest('.section-body.collapsed');
+    if (collapsedBody) collapsedBody.classList.remove('collapsed');
+    if (target.tagName === 'DETAILS') {
+      target.open = true;
+    } else if (target.closest) {
+      const parentDetails = target.closest('details');
+      if (parentDetails) parentDetails.open = true;
+    }
   });
   if (checklistResetBtn) {
     checklistResetBtn.addEventListener('click', () => {
@@ -242,19 +269,32 @@
       if (full === '0' || full === '1') userConfig.fullView = full === '1';
     } catch (_) {}
   }
+  function getConfigHashString() {
+    const params = new URLSearchParams({
+      mode: userConfig.mode,
+      branch: userConfig.branch,
+      os: userConfig.os,
+      port: userConfig.port,
+      full: userConfig.fullView ? '1' : '0',
+    });
+    return `${CFG_HASH_PREFIX}${params.toString()}`;
+  }
   function writeConfigHash() {
     try {
-      const params = new URLSearchParams({
-        mode: userConfig.mode,
-        branch: userConfig.branch,
-        os: userConfig.os,
-        port: userConfig.port,
-        full: userConfig.fullView ? '1' : '0',
-      });
-      window.history.replaceState(null, '', `${CFG_HASH_PREFIX}${params.toString()}`);
+      window.history.replaceState(null, '', getConfigHashString());
     } catch (_) {}
   }
   readConfigHash();
+
+  function isDefaultUserConfig() {
+    return (
+      userConfig.mode === 'fresh' &&
+      userConfig.branch === 'valinet' &&
+      userConfig.os === 'win' &&
+      userConfig.port === '22' &&
+      !userConfig.fullView
+    );
+  }
 
   function activateTabElement(group, btn, focus = false) {
     const btns = group.querySelectorAll('.tab-btn');
@@ -564,12 +604,14 @@
   const drawerMQ = window.matchMedia('(max-width: 1239px)');
   const rescueModal = document.getElementById('rescue-modal');
   const qrModal = document.getElementById('qr-modal');
+  const shareModal = document.getElementById('share-modal');
 
   function syncOverlayLock() {
     const drawerOpen = Boolean(drawerMQ.matches && tocSidebar.classList.contains('open'));
     const modalOpen = Boolean(
       (rescueModal && rescueModal.classList.contains('open')) ||
-      (qrModal && qrModal.classList.contains('open'))
+      (qrModal && qrModal.classList.contains('open')) ||
+      (shareModal && shareModal.classList.contains('open'))
     );
     document.body.classList.toggle('overlay-open', drawerOpen || modalOpen);
   }
@@ -826,10 +868,480 @@
     }, { passive: true });
   }
 
+  // =====================================================
+  // 7.5 Share Workbench Modal (Poster Card + Scannable QR + Social Copy)
+  // =====================================================
+  const shareModalCloseBtn = document.getElementById('share-modal-close');
+  const shareScopeBtns = document.querySelectorAll('[data-share-scope]');
+  const shareScopeRouteDesc = document.getElementById('share-scope-route-desc');
+  const sharePosterCanvas = document.getElementById('share-poster-canvas');
+  const sharePosterPreview = document.getElementById('share-poster-preview');
+  const shareSavePosterBtn = document.getElementById('share-save-poster');
+  const shareCopyPosterBtn = document.getElementById('share-copy-poster');
+  const shareCardTextEl = document.getElementById('share-card-text');
+  const shareCopyCardBtn = document.getElementById('share-copy-card');
+  const shareUrlInput = document.getElementById('share-url-input');
+  const shareUrlTag = document.getElementById('share-url-tag');
+  const shareCopyUrlBtn = document.getElementById('share-copy-url');
+  const shareNativeBtn = document.getElementById('share-native-btn');
+
+  let shareActiveScope = 'page';
+  let lastShareFocus = null;
+
+  function toCurrentZh(str) {
+    return window.NBT_ZH ? window.NBT_ZH.toCurrent(str) : str;
+  }
+
+  function getLatestShareVersionTag() {
+    const data = window.NBT_RELEASES_DATA;
+    const rels = (data && Array.isArray(data.releases)) ? data.releases : [];
+    const targetRepo = userConfig.branch === 'jayjay' ? 'jayjay' : 'valinet';
+    const match = rels.find(r => r.repoId === targetRepo) || rels[0];
+    if (!match) return 'valinet 最新版';
+    const shortTag = String(match.tag || '').replace(/-[0-9a-f]{7,}$/i, '');
+    return `${match.repoId === 'jayjay' ? 'JayJay3071' : 'valinet'} ${shortTag}`;
+  }
+
+  const SHARE_HOST = 'nbtcarplay.208188.xyz';
+  const SHARE_BASE_URL = `https://${SHARE_HOST}/`;
+
+  function buildShareState(scope) {
+    const isRoute = scope === 'route';
+    const baseUrl = SHARE_BASE_URL;
+    const displayHost = SHARE_HOST;
+    const hash = isRoute ? getConfigHashString() : '';
+    const url = `${baseUrl}${hash}`;
+
+    const modeNames = { fresh: '首次全新安装', minor: '同架构更新', major: '跨代/跨分支升级' };
+    const branchNames = { valinet: 'valinet 主线', jayjay: 'JayJay3071' };
+    const modeLabel = modeNames[userConfig.mode] || '首次全新安装';
+    const branchLabel = branchNames[userConfig.branch] || 'valinet 主线';
+    const osLabel = userConfig.os === 'win' ? 'Windows' : 'macOS / Linux';
+    const routeLine = `${modeLabel} · ${branchLabel} · ${osLabel} + ${userConfig.port} 端口`;
+
+    const lines = [
+      '【宝马原厂 NBT 主机直刷原生 CarPlay / Android Auto 教程】',
+      '免拆机、不用外接解码盒，一根 ENET 线直刷原厂主机：',
+      '- 1280×480 点对点 60fps 全屏，复用扶手箱原车 USB',
+      '- 免蓝牙 USB 独立音源，支持 A/B 双槽回滚与 U 盘免电脑救砖',
+      '- 内置最新 valinet / JayJay3071 一键安装器中转直链',
+    ];
+    if (isRoute) {
+      lines.push(`- 我的实操路线：${routeLine}`);
+    }
+    lines.push(`直达教程：${url}`);
+
+    return {
+      isRoute,
+      url,
+      displayHost,
+      modeLabel,
+      branchLabel,
+      osLabel,
+      routeLine: toCurrentZh(routeLine),
+      versionTag: getLatestShareVersionTag(),
+      title: toCurrentZh(isRoute
+        ? `宝马 NBT CarPlay 定制路线（${branchLabel} · ${modeLabel}）`
+        : '宝马原厂 NBT 主机原生有线 CarPlay / Android Auto 完整教程'),
+      cardText: toCurrentZh(lines.join('\n')),
+    };
+  }
+
+  function flashShareBtnFeedback(btn, doneText) {
+    if (!btn) return;
+    if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+    if (btn._flashTimer) clearTimeout(btn._flashTimer);
+    const label = toCurrentZh(doneText);
+    btn.innerHTML = `${uiIcon('check', 'ui-icon-xs')}<span>${escapeHtml(label)}</span>`;
+    btn.classList.add('copied');
+    btn._flashTimer = setTimeout(() => {
+      btn.innerHTML = btn.dataset.origHtml;
+      if (window.NBT_ZH && typeof window.NBT_ZH.apply === 'function') {
+        window.NBT_ZH.apply(btn);
+      }
+      btn.classList.remove('copied');
+    }, 1800);
+  }
+
+  function renderSharePoster(state) {
+    if (!sharePosterCanvas || typeof sharePosterCanvas.getContext !== 'function' || !window.NBT_QR) return;
+    const ctx = sharePosterCanvas.getContext('2d');
+    if (!ctx) return;
+
+    const W = 840;
+    const H = 1120;
+    const fontSans = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+    const fontMono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+    // 1) Archival paper background & crisp workshop frame
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(0, 0, W, H);
+
+    const pad = 28;
+    const frameW = W - pad * 2;
+    const frameH = H - pad * 2;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(pad, pad, frameW, frameH);
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(pad + 2, pad + 2, frameW - 4, frameH - 4);
+
+    // Top Workshop Manual safety-orange accent stripe
+    ctx.fillStyle = '#EA580C';
+    ctx.fillRect(pad + 4, pad + 4, frameW - 8, 12);
+
+    // 2) Header tag bar
+    const contentX = 64;
+    const contentW = W - contentX * 2;
+    const brandTag = 'BMW HU_NBT · WORKSHOP MANUAL';
+    ctx.font = `700 17px ${fontMono}`;
+    const brandTagW = Math.min(360, Math.ceil(ctx.measureText(brandTag).width) + 28);
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(contentX, 70, brandTagW, 36);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(brandTag, contentX + 14, 88);
+
+    // Latest version pill on right
+    const verText = state.versionTag;
+    ctx.font = `700 16px ${fontMono}`;
+    const verW = Math.min(350, Math.ceil(ctx.measureText(verText).width) + 28);
+    const verX = contentX + contentW - verW;
+    ctx.fillStyle = '#EBF0F5';
+    ctx.fillRect(verX, 70, verW, 36);
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(verX, 70, verW, 36);
+    ctx.fillStyle = '#0F172A';
+    ctx.fillText(verText, verX + 14, 88);
+
+    // 3) Headline & subtitle
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#0F172A';
+    ctx.font = `800 42px ${fontSans}`;
+    ctx.fillText(toCurrentZh('宝马原厂 NBT 主机'), contentX, 136);
+    ctx.fillText(toCurrentZh('原生有线 CarPlay / AA 教程'), contentX, 194);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = `500 21px ${fontSans}`;
+    ctx.fillText(toCurrentZh('免拆机 · 零外接解码盒 · 一根 ENET 线直刷原厂主机'), contentX, 264);
+
+    // 4) 2x2 Technical Spec Table
+    const specY = 320;
+    const specH = 192;
+    const halfW = contentW / 2;
+    const halfH = specH / 2;
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(contentX, specY, contentW, specH);
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(contentX, specY, contentW, specH);
+
+    // Hairline cross dividers
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(contentX + halfW, specY);
+    ctx.lineTo(contentX + halfW, specY + specH);
+    ctx.moveTo(contentX, specY + halfH);
+    ctx.lineTo(contentX + contentW, specY + halfH);
+    ctx.stroke();
+
+    const specs = [
+      { k: toCurrentZh('适用主机'), v: toCurrentZh('原厂 NBT（NEXT 地图 · F系）'), col: 0, row: 0 },
+      { k: toCurrentZh('显示规格'), v: toCurrentZh('1280×480 点对点 · 60fps'), col: 1, row: 0 },
+      { k: toCurrentZh('音频方案'), v: toCurrentZh('免蓝牙 USB 独立音源 + 原车麦'), col: 0, row: 1 },
+      { k: toCurrentZh('安全兜底'), v: toCurrentZh('A/B 双槽回滚 + U 盘免电脑救砖'), col: 1, row: 1 },
+    ];
+    specs.forEach(item => {
+      const cx = contentX + item.col * halfW + 18;
+      const cy = specY + item.row * halfH + 18;
+      ctx.fillStyle = '#64748B';
+      ctx.font = `700 15px ${fontSans}`;
+      ctx.fillText(item.k, cx, cy);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = `700 20px ${fontSans}`;
+      ctx.fillText(item.v, cx, cy + 28);
+    });
+
+    // 5) Route / Scope Highlight Strip
+    const stripY = 542;
+    const stripH = 114;
+    if (state.isRoute) {
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(contentX, stripY, contentW, stripH);
+      ctx.fillStyle = '#EA580C';
+      ctx.fillRect(contentX, stripY, 8, stripH);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = `600 17px ${fontSans}`;
+      ctx.fillText(toCurrentZh('专属定制安装路线 · 扫码即可还原同款步骤'), contentX + 24, stripY + 22);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = `700 24px ${fontSans}`;
+      ctx.fillText(state.routeLine, contentX + 24, stripY + 58, contentW - 44);
+    } else {
+      ctx.fillStyle = '#EBF0F5';
+      ctx.fillRect(contentX, stripY, contentW, stripH);
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(contentX, stripY, contentW, stripH);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(contentX, stripY, 8, stripH);
+      ctx.fillStyle = '#475569';
+      ctx.font = `600 17px ${fontSans}`;
+      ctx.fillText(toCurrentZh('全流程开源免费中文指南 · 自动同步上游最新版本'), contentX + 24, stripY + 22);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = `700 24px ${fontSans}`;
+      ctx.fillText(toCurrentZh('主机鉴别  ->  开启 SSH  ->  一键安装  ->  调优救砖'), contentX + 24, stripY + 58, contentW - 44);
+    }
+
+    // Divider above QR footer
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(contentX, 692);
+    ctx.lineTo(contentX + contentW, 692);
+    ctx.stroke();
+
+    // 6) Scannable QR Code Dock
+    const qrBoxY = 728;
+    const qrBoxSize = 296;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(contentX, qrBoxY, qrBoxSize, qrBoxSize);
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(contentX, qrBoxY, qrBoxSize, qrBoxSize);
+
+    try {
+      const qr = window.NBT_QR.encode(state.url);
+      window.NBT_QR.drawToCanvas(ctx, qr, contentX + 8, qrBoxY + 8, qrBoxSize - 16, {
+        quietModules: 3,
+        fg: '#0F172A',
+        bg: '#FFFFFF',
+      });
+    } catch (_) {
+      ctx.fillStyle = '#475569';
+      ctx.font = `600 18px ${fontSans}`;
+      ctx.fillText('QR', contentX + 128, qrBoxY + 136);
+    }
+
+    // Right QR instructions
+    const infoX = contentX + qrBoxSize + 34;
+    const infoW = contentX + contentW - infoX;
+
+    const scanBadge = toCurrentZh('微信扫一扫 / 长按识别');
+    ctx.font = `700 16px ${fontSans}`;
+    const scanBadgeW = Math.min(infoW, Math.ceil(ctx.measureText(scanBadge).width) + 28);
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(infoX, qrBoxY + 6, scanBadgeW, 34);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(scanBadge, infoX + 14, qrBoxY + 23);
+
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#0F172A';
+    ctx.font = `800 28px ${fontSans}`;
+    ctx.fillText(toCurrentZh(state.isRoute ? '直达我的定制安装路线' : '直达完整中文实操手册'), infoX, qrBoxY + 58, infoW);
+
+    ctx.fillStyle = '#334155';
+    ctx.font = `500 19px ${fontSans}`;
+    const bullets = [
+      toCurrentZh('- 内置最新一键安装器中转直链'),
+      toCurrentZh('- 支持简 / 繁体与车内暗黑模式'),
+      toCurrentZh('- 开源免费维护 · 无加群收费门槛'),
+    ];
+    bullets.forEach((line, idx) => {
+      ctx.fillText(line, infoX, qrBoxY + 112 + idx * 36, infoW);
+    });
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = `700 18px ${fontMono}`;
+    ctx.fillText(state.displayHost, infoX, qrBoxY + 244, infoW);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = `500 15px ${fontSans}`;
+    ctx.fillText(toCurrentZh(state.isRoute ? '已内嵌当前路线配置参数' : '建议收藏或转发给同款车友'), infoX, qrBoxY + 272, infoW);
+
+    if (sharePosterPreview && typeof sharePosterCanvas.toDataURL === 'function') {
+      sharePosterPreview.src = sharePosterCanvas.toDataURL('image/png');
+    }
+  }
+
+  function syncShareModalContent() {
+    const state = buildShareState(shareActiveScope);
+    if (state.isRoute) writeConfigHash();
+
+    shareScopeBtns.forEach(btn => {
+      const active = btn.dataset.shareScope === shareActiveScope;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (shareScopeRouteDesc) {
+      shareScopeRouteDesc.textContent = state.routeLine;
+    }
+    if (shareCardTextEl) {
+      shareCardTextEl.value = state.cardText;
+    }
+    if (shareUrlInput) {
+      shareUrlInput.value = state.url;
+    }
+    if (shareUrlTag) {
+      shareUrlTag.textContent = toCurrentZh(state.isRoute ? '含定制路线参数' : '全站主页');
+    }
+    if (shareNativeBtn) {
+      shareNativeBtn.hidden = typeof navigator.share !== 'function';
+    }
+    renderSharePoster(state);
+    return state;
+  }
+
+  function openShareModal(initialScope, trigger) {
+    if (!shareModal) return;
+    lastShareFocus = trigger || document.activeElement;
+    if (initialScope === 'route') {
+      shareActiveScope = 'route';
+    } else if (initialScope === 'page') {
+      shareActiveScope = isDefaultUserConfig() ? 'page' : 'route';
+    }
+    syncShareModalContent();
+    shareModal.hidden = false;
+    shareModal.classList.add('open');
+    syncOverlayLock();
+    if (shareModalCloseBtn) shareModalCloseBtn.focus();
+  }
+
+  function closeShareModal() {
+    if (!shareModal) return;
+    shareModal.classList.remove('open');
+    shareModal.hidden = true;
+    syncOverlayLock();
+    if (lastShareFocus && typeof lastShareFocus.focus === 'function' && !lastShareFocus.closest('[inert]')) {
+      lastShareFocus.focus();
+    }
+  }
+
+  function getPosterBlob() {
+    return new Promise(resolve => {
+      if (!sharePosterCanvas || typeof sharePosterCanvas.toBlob !== 'function') {
+        resolve(null);
+        return;
+      }
+      sharePosterCanvas.toBlob(blob => resolve(blob || null), 'image/png');
+    });
+  }
+
+  document.querySelectorAll('[data-share-guide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTocOpen(false);
+      openShareModal(btn.dataset.shareGuide || 'page', btn);
+    });
+  });
+
+  shareScopeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      shareActiveScope = btn.dataset.shareScope === 'route' ? 'route' : 'page';
+      syncShareModalContent();
+    });
+  });
+
+  if (shareModalCloseBtn) {
+    shareModalCloseBtn.addEventListener('click', closeShareModal);
+  }
+  if (shareModal) {
+    shareModal.addEventListener('click', e => {
+      if (e.target === shareModal) closeShareModal();
+    });
+  }
+
+  if (shareSavePosterBtn) {
+    shareSavePosterBtn.addEventListener('click', () => {
+      if (!sharePosterCanvas || typeof sharePosterCanvas.toDataURL !== 'function') return;
+      const link = document.createElement('a');
+      link.download = shareActiveScope === 'route' ? 'nbt-carplay-route-poster.png' : 'nbt-carplay-guide-poster.png';
+      link.href = sharePosterCanvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      flashShareBtnFeedback(shareSavePosterBtn, '已开始下载');
+      showToast('已保存高清带码海报，可直接发朋友圈、小红书或微信群');
+    });
+  }
+
+  if (shareCopyPosterBtn) {
+    shareCopyPosterBtn.addEventListener('click', async () => {
+      try {
+        const blob = await getPosterBlob();
+        if (!blob || typeof ClipboardItem === 'undefined' || !navigator.clipboard || typeof navigator.clipboard.write !== 'function') {
+          throw new Error('Image clipboard unsupported');
+        }
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        flashShareBtnFeedback(shareCopyPosterBtn, '已复制图片');
+        showToast('海报图片已复制，切到微信聊天框按 Ctrl+V 即可直接发送');
+      } catch (_) {
+        showToast('当前浏览器不支持直接复制图片，请点「保存海报 PNG」或长按/右键复制图片');
+      }
+    });
+  }
+
+  if (shareCopyCardBtn) {
+    shareCopyCardBtn.addEventListener('click', async () => {
+      const state = buildShareState(shareActiveScope);
+      await copyTextToClipboard(state.cardText);
+      flashShareBtnFeedback(shareCopyCardBtn, '已复制推荐文案 + 链接');
+      showToast('已复制推荐文案与链接，可直接粘贴发送到微信群');
+    });
+  }
+
+  if (shareCopyUrlBtn) {
+    shareCopyUrlBtn.addEventListener('click', async () => {
+      const state = buildShareState(shareActiveScope);
+      await copyTextToClipboard(state.url);
+      flashShareBtnFeedback(shareCopyUrlBtn, '已复制');
+      showToast(state.isRoute ? '已复制当前定制路线直达链接' : '已复制教程直达链接');
+    });
+  }
+
+  if (shareUrlInput) {
+    shareUrlInput.addEventListener('click', () => {
+      shareUrlInput.select();
+    });
+  }
+
+  if (shareNativeBtn) {
+    shareNativeBtn.addEventListener('click', async () => {
+      if (typeof navigator.share !== 'function') return;
+      const state = buildShareState(shareActiveScope);
+      try {
+        const blob = await getPosterBlob();
+        if (blob && typeof File === 'function' && typeof navigator.canShare === 'function') {
+          const filename = state.isRoute ? 'nbt-carplay-route.png' : 'nbt-carplay-guide.png';
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: state.title, text: state.cardText, files: [file] });
+            showToast('已打开系统分享面板');
+            return;
+          }
+        }
+        await navigator.share({ title: state.title, text: state.cardText, url: state.url });
+        showToast('已打开系统分享面板');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        await copyTextToClipboard(state.cardText);
+        showToast('系统分享不可用，已自动复制推荐文案与链接');
+      }
+    });
+  }
+
+  document.addEventListener('nbt-lang-change', () => {
+    if (shareModal && shareModal.classList.contains('open')) {
+      syncShareModalContent();
+    }
+  });
+
   document.addEventListener('keydown', event => {
-    const activeModal = rescueModal.classList.contains('open')
-      ? rescueModal
-      : (qrModal && qrModal.classList.contains('open') ? qrModal : null);
+    const activeModal = shareModal && shareModal.classList.contains('open')
+      ? shareModal
+      : (rescueModal.classList.contains('open')
+        ? rescueModal
+        : (qrModal && qrModal.classList.contains('open') ? qrModal : null));
     if (qrModal && qrModal.classList.contains('open')) {
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
@@ -848,7 +1360,7 @@
       }
     }
     if (event.key === 'Tab' && activeModal) {
-      const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
         .filter(el => !el.hidden && el.offsetParent !== null);
       if (focusables.length) {
         const first = focusables[0];
@@ -864,7 +1376,8 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (qrModal && qrModal.classList.contains('open')) closeQrModal();
+      if (shareModal && shareModal.classList.contains('open')) closeShareModal();
+      else if (qrModal && qrModal.classList.contains('open')) closeQrModal();
       else if (rescueModal.classList.contains('open')) closeRescueModal();
       else if (tocSidebar.classList.contains('open')) setTocOpen(false);
     }
