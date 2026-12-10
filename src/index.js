@@ -1,5 +1,6 @@
 const RELEASE_REPOS = new Set([
   'valinet/nbt-android-auto',
+  'valinet/nbt-aacp',
   'JayJay3071/nbt-android-auto',
   'Kammelleon/NBT-CarPlay'
 ]);
