@@ -304,8 +304,9 @@ html[data-theme="dark"] .topbar-dock {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  width: 34px;
   height: 34px;
-  padding: 0 12px;
+  padding: 0;
   border-radius: 9px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
@@ -973,6 +974,11 @@ html[data-theme="dark"] .btn-sync-sm { color: #061826; }
   border-color: #ffffff;
 }
 .hero-btn.primary:hover { background: #e2ecf8; }
+#btn-live-hero {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
 
 .hero h1 {
   font-size: clamp(24px, 3vw, 34px);
@@ -2516,8 +2522,12 @@ html[data-theme="dark"] .coffee-icon-chip {
   height: 32px;
 }
 .coffee-copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
   height: 32px;
-  padding: 0 12px;
+  padding: 0;
   border: none;
   border-left: 1px solid var(--border-strong);
   background: var(--primary-soft);
@@ -2624,8 +2634,9 @@ html[data-theme="dark"] .coffee-qr-box {
   align-items: center;
   justify-content: center;
   gap: 5px;
+  width: 32px;
   height: 32px;
-  padding: 0 13px;
+  padding: 0;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
@@ -2842,9 +2853,11 @@ html[data-theme="dark"] .coffee-qr-box {
 .qr-save-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  width: 36px;
   height: 36px;
-  padding: 0 14px;
+  padding: 0;
   border-radius: 9px;
   border: 1px solid transparent;
   background: var(--primary);
@@ -2969,8 +2982,9 @@ footer a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   gap: 6px;
+  width: 40px;
   height: 40px;
-  padding: 0 14px 0 12px;
+  padding: 0;
   border-radius: 12px;
   border: 1px solid transparent;
   background: var(--primary);
@@ -3134,7 +3148,7 @@ html[data-theme="dark"] .back-to-top:hover {
   .card { padding: 18px 15px; }
   .code-box { font-size: 12.5px; padding-left: 12px; }
   .seg-btn, .tab-btn, .unit-pill, .filter-btn, .changes-toggle, .checklist-reset-btn, .config-reset-btn, .config-mode-toggle { min-height: 44px; }
-  .topbar-btn { min-height: 40px; }
+  .topbar-btn { width: 40px; min-height: 40px; }
   .icon-btn { min-width: 36px; height: 36px; }
   .search-kbd { display: none; }
   .back-to-top {

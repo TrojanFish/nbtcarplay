@@ -84,12 +84,22 @@
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
-      const orig = btn.textContent;
-      btn.textContent = '已复制';
+      const hasIcon = !!btn.querySelector('svg');
+      const origText = btn.textContent;
+      const origHtml = btn.innerHTML;
+      if (hasIcon) {
+        btn.innerHTML = '<svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      } else {
+        btn.textContent = '已复制';
+      }
       btn.classList.add('copied');
       showToast('已复制到剪贴板');
       setTimeout(() => {
-        btn.textContent = orig;
+        if (hasIcon) {
+          btn.innerHTML = origHtml;
+        } else {
+          btn.textContent = origText;
+        }
         btn.classList.remove('copied');
       }, 1600);
     });
@@ -1298,7 +1308,7 @@
       const iconHtml = loading ? uiIcon('spinner', 'ui-icon-xs ui-icon-spin') : uiIcon('refresh', 'ui-icon-xs');
       if (btnHero) {
         btnHero.disabled = loading;
-        btnHero.innerHTML = `${iconHtml}<span>${loading ? '查询中...' : '查实时版本'}</span>`;
+        btnHero.innerHTML = loading ? uiIcon('spinner', 'ui-icon-lg ui-icon-spin') : uiIcon('refresh', 'ui-icon-lg');
       }
       if (btnSide) {
         btnSide.disabled = loading;
@@ -1306,7 +1316,7 @@
       }
       if (btnTop) {
         btnTop.disabled = loading;
-        btnTop.innerHTML = `${iconHtml}<span>${loading ? '查询中' : '查更新'}</span>`;
+        btnTop.innerHTML = loading ? uiIcon('spinner', 'ui-icon-lg ui-icon-spin') : uiIcon('refresh', 'ui-icon-lg');
       }
     };
 

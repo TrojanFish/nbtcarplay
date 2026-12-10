@@ -233,7 +233,7 @@
       const labelEl = btn.querySelector && btn.querySelector('[data-lang-label]');
       if (labelEl) {
         labelEl.textContent = nextText;
-      } else {
+      } else if (!btn.classList.contains('icon-only')) {
         btn.textContent = nextText;
       }
       btn.classList.toggle('active', isTrad);
