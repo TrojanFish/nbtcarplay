@@ -388,10 +388,16 @@
         { num: '05', label: userConfig.mode === 'major' ? '先卸再装' : '推送安装', href: '#install', skipped: false, primary: userConfig.mode !== 'fresh' },
         { num: '06', label: '调优避坑', href: '#usage', skipped: false, primary: false }
       ];
+      // The first non-skipped step is current on first paint; the scroll spy
+      // keeps it in sync afterwards. (Without this, the map shows no current
+      // step until a scroll event lands on a journey section.)
+      const firstVisible = steps.findIndex((step) => !step.skipped);
       journeyEl.innerHTML = steps.map((step, idx) => {
-        const cls = `journey-step${step.primary ? ' is-primary' : ''}${step.skipped ? ' is-skipped' : ''}`;
+        const isCurrent = idx === firstVisible;
+        const cls = `journey-step${step.primary ? ' is-primary' : ''}${step.skipped ? ' is-skipped' : ''}${isCurrent ? ' is-current' : ''}`;
         const suffix = step.skipped ? '（已跳过）' : '';
-        const node = `<a class="${cls}" href="${step.href}" title="${step.num} ${step.label}${suffix}"><span class="journey-step-num">${step.num}</span><span class="journey-step-label">${step.label}</span></a>`;
+        const currentAttr = isCurrent ? ' aria-current="step"' : '';
+        const node = `<a class="${cls}" href="${step.href}" title="${step.num} ${step.label}${suffix}"${currentAttr}><span class="journey-step-num">${step.num}</span><span class="journey-step-label">${step.label}</span></a>`;
         return idx < steps.length - 1 ? `${node}<span class="journey-arrow" aria-hidden="true">→</span>` : node;
       }).join('');
     }
@@ -588,8 +594,14 @@
       if (isCurrent) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    // The journey only covers prep/ssh-unlock/ssh-verify/install/usage. When the
+    // reader is in a section outside that set (newbie overview, configurator,
+    // install-modes, or anything below usage), the first journey step stays
+    // current instead of the map going blank.
+    const journeyIds = new Set(['prep', 'ssh-unlock', 'ssh-verify', 'install', 'usage']);
+    const journeyCurrent = journeyIds.has(current) ? current : 'prep';
     document.querySelectorAll('#config-journey .journey-step').forEach(step => {
-      const isCurrent = step.getAttribute('href') === '#' + current;
+      const isCurrent = step.getAttribute('href') === '#' + journeyCurrent;
       step.classList.toggle('is-current', isCurrent);
       if (isCurrent) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
