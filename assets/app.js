@@ -617,6 +617,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+  // Back-to-top hides while scrolling down (so it never covers text being
+  // read) and returns on scroll-up or when scrolling stops.
+  let lastScrollY = window.scrollY;
+  let scrollStopTimer = null;
   window.addEventListener('scroll', () => {
     let current = 'prep';
     sections.forEach(sec => {
@@ -650,7 +654,17 @@
       readProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     if (backToTopBtn) {
-      backToTopBtn.classList.toggle('show', window.scrollY > 480);
+      const scrollingDown = window.scrollY > lastScrollY;
+      lastScrollY = window.scrollY;
+      if (scrollingDown) {
+        backToTopBtn.classList.remove('show');
+      } else {
+        backToTopBtn.classList.toggle('show', window.scrollY > 480);
+      }
+      clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(() => {
+        backToTopBtn.classList.toggle('show', window.scrollY > 480);
+      }, 600);
     }
   }, { passive: true });
   window.dispatchEvent(new Event('scroll'));
