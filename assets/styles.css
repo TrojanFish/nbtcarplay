@@ -1118,18 +1118,6 @@ html[data-theme="dark"] .hero-btn.primary:hover { background: var(--primary-hove
   gap: 6px 9px;
 }
 
-.relay-label {
-  display: inline-block;
-  margin-left: 5px;
-  padding: 1px 5px;
-  border: 1px solid var(--border);
-  border-radius: 0;
-  background: var(--surface-hover);
-  color: var(--text-secondary);
-  font-size: 10px;
-  font-weight: 700;
-  vertical-align: 1px;
-}
 
 .dl-btn {
   display: inline-flex;

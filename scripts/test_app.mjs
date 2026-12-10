@@ -261,7 +261,7 @@ test('assets/app.js UX shortcuts, accessibility sync, and legacy branch migratio
 
   const localRun = runAppOnHost({ protocol: 'http:', hostname: 'localhost', origin: 'http://localhost:3000', href: 'http://localhost:3000/' });
   const localQuickLinks = localRun.elementsById.get('quick-dl-links').innerHTML;
-  assert.match(localQuickLinks, /CF 中转 · Windows 安装器 \(\.exe\)/);
+  assert.match(localQuickLinks, /Windows 安装器 \(\.exe\)/);
   assert.match(localQuickLinks, /href="\/download\/valinet\/nbt-android-auto\/releases\/download\//);
   assert.doesNotMatch(localQuickLinks, /GitHub 原始地址|https:\/\/github\.com\//, 'Quick download bar must only emit relay links');
   assert.equal(localRun.elementsById.get('topbar-sync-time').textContent, '2026-12-09 16:00', 'Sync time should render consistently in UTC+8');

@@ -1062,8 +1062,8 @@
     }
     if (subEl) {
       subEl.textContent = isJayjay
-        ? '当前已选 JayJay3071 分支 · 含仪表盘环岛/车道引导与连续重启防砖保护 · 统一走 Cloudflare 中转加速下载'
-        : '支持 A/B 双槽位回滚与 U 盘救砖 · 全部安装包与补丁统一走 Cloudflare 中转加速下载';
+        ? '当前已选 JayJay3071 分支 · 含仪表盘环岛/车道引导与连续重启防砖保护'
+        : '支持 A/B 双槽位回滚与 U 盘救砖';
     }
     if (linksEl && targetRelease.assets && targetRelease.assets.length) {
       const exeAsset = targetRelease.assets.find(a => /\.exe$/i.test(a.name));
@@ -1075,7 +1075,7 @@
         const relayed = getDownloadHref(safeRaw);
         const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
         if (href && href !== '#') {
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Windows 安装器 (.exe)</span></a></span>`);
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn" href="${escapeHtml(href)}">${zapSvg}<span>Windows 安装器 (.exe)</span></a></span>`);
         }
       }
       if (pyAsset) {
@@ -1083,7 +1083,7 @@
         const relayed = getDownloadHref(safeRaw);
         const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
         if (href && href !== '#') {
-          btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · Python 版</span></a></span>`);
+          btns.push(`<span class="quick-dl-choice"><a class="dl-btn secondary" href="${escapeHtml(href)}">${zapSvg}<span>Python 版</span></a></span>`);
         }
       }
       if (!btns.length) {
@@ -1092,7 +1092,7 @@
           const relayed = getDownloadHref(safeRaw);
           const href = relayed ? sanitizeHttpUrl(relayed, true) : '';
           if (href && href !== '#') {
-            btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${zapSvg}<span>CF 中转 · ${escapeHtml(a.name)}</span></a></span>`);
+            btns.push(`<span class="quick-dl-choice"><a class="dl-btn ${i ? 'secondary' : ''}" href="${escapeHtml(href)}">${zapSvg}<span>${escapeHtml(a.name)}</span></a></span>`);
           }
         });
       }
@@ -1298,7 +1298,7 @@
           const downloadHref = relayed ? sanitizeHttpUrl(relayed, true) : '';
           if (!downloadHref || downloadHref === '#') return '';
           const sz = a.sizeMB ? ` (${a.sizeMB} MB)` : '';
-          return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">${uiIcon('download', 'ui-icon-xs')}<span>${escapeHtml(a.name)}${sz}</span><span class="relay-label">CF 中转</span></a></span>`;
+          return `<span class="asset-choice"><a class="asset-link" href="${escapeHtml(downloadHref)}">${uiIcon('download', 'ui-icon-xs')}<span>${escapeHtml(a.name)}${sz}</span></a></span>`;
         })
         .filter(Boolean);
       const assetsHtml = relayedAssets.length
