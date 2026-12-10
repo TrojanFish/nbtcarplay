@@ -2056,9 +2056,20 @@ code {
   border: 1px solid var(--border);
   border-radius: 6px;
 }
+.tool-screenshot video {
+  display: block;
+  width: 100%;
+  max-width: 512px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #000;
+}
 .tool-screenshot figcaption { margin-top: 6px; color: var(--text-muted); font-size: 12px; }
 
 /* Changelog */
+.changelog-older { margin-top: 14px; }
+.changelog-older .disclosure-body { padding-left: 0; padding-right: 0; }
 .changelog-search-row {
   display: flex;
   flex-wrap: wrap;

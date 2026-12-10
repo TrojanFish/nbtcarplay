@@ -148,6 +148,30 @@
         </div>
       </section>
 
+      <!-- Newbie overview: prep, cost, time, risk -->
+      <section class="card" id="newbie-overview" aria-label="新手先看">
+        <h2>新手先看：动手前先搞清这四件事</h2>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <h4>需要准备什么</h4>
+            <p>ENET 线（宝马诊断网线，OBD 口转电脑网口；淘宝/京东搜「宝马 ENET 线」，几十元；笔记本没网口再配个 USB 转网口）、Windows 或 macOS 笔记本（或安卓手机 + Type-C 转网口跑 Python 版）、FAT32 U 盘（32GB 及以下）、支持数据传输的 iPhone 数据线、全程稳定供电（怠速着车或稳压电源）。</p>
+          </div>
+          <div class="tip-item">
+            <h4>要花多少钱</h4>
+            <p>程序本身免费开源。唯一可能花钱的是开 SSH：方法一 FeatureInstaller 激活码约 15–25 欧元（以商家标价为准）；方法二（社区 BIN 补丁）和方法三（HU Tool）免费，但有被封堵或安全风险。ENET 线等硬件几十元。</p>
+          </div>
+          <div class="tip-item">
+            <h4>要花多长时间</h4>
+            <p>首次安装建议预留 1–2 小时：确认主机型号约 3 分钟；开 SSH 顺利十几分钟，遇到重试会更久；安装器推送加两次重启约十几分钟；iPhone 首次连接需 2–3 分钟，耐心等它弹「信任」。</p>
+          </div>
+          <div class="tip-item">
+            <h4>变砖了怎么办</h4>
+            <p>最坏情况也只影响车机本身（黑屏、进不了菜单），不影响发动机、转向、刹车，车照常能开。valinet 12.08.15+ 有 A/B 双槽位回滚与 U 盘 <code>disable_aacp.txt</code> 免电脑救砖，大多数情况能自己恢复；极端情况下才需要拆机修复或更换主机。红线只有三条：别断电、别混用 EVO / MGU 工具、别在 SSH 里跑 <code>/sbin/shutdown</code>（详见第 01 节）。</p>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">术语小注：<strong>ENET 线</strong>是宝马诊断网线，接 OBD 口与电脑网口；<strong>SSH</strong>是远程登录车机的通道，开通一次即可；<strong>VIN</strong>是车架号，激活码绑定它；<strong>A/B 槽位</strong>是新旧两个版本并存，出问题一键切回旧版。</p>
+      </section>
+
       <!-- Live Update Notification Banner (Only shown when needed, avoiding CLS on normal load) -->
       <div id="live-banner" class="live-banner" role="status" aria-live="polite"></div>
 
@@ -201,6 +225,11 @@
 
         <h3>第一步：确认车机型号</h3>
         <p>进入车机 <strong>导航（Navigation）→ 按下 iDrive 旁边的 OPTION 键 → 导航系统版本（Navigation system version）</strong>，点击下方对应关键词快速自检：</p>
+
+        <figure class="tool-screenshot">
+          <img src="assets/demo-nbt-version-next.jpg" alt="导航版本页实拍：显示 Road Map NORTH AMERICA Next 与主机型号 NBT_O16255A" loading="lazy" decoding="async">
+          <figcaption>实拍示例：导航版本页显示 <code>Road Map … Next</code> 与主机型号 <code>NBT_O16255A</code>，即原厂 NBT。车机界面语言因车而异，关键看 <strong>Next</strong> 字样。</figcaption>
+        </figure>
 
         <div class="unit-checker">
           <div class="unit-checker-head"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>3 秒车机兼容性自检（点击你在车机看到的地图关键词）：</span></div>
@@ -810,6 +839,22 @@
             </ol>
           </div>
         </div>
+
+        <h3>装完常见问题速查</h3>
+        <ul>
+          <li><strong>重启后找不到菜单：</strong>先确认主机已设码 <code>REMOTE_HMI=aktiv</code>（仍没有再加选装 <code>6NR</code> 重新设码，详见第 07 节）；再确认入口：valinet 在「多媒体」（任意界面长按 <code>BACK</code> 也可进），JayJay 在 ConnectedDrive。</li>
+          <li><strong>SSH 连不上 / 密码错误：</strong>检查 ENET 线插紧、车辆通电、电脑拿到 <code>169.254.x.x</code> 地址；IP 填 <code>169.254.199.99</code>，端口与你开 SSH 的方法对应（22 或 31）；密码 <code>ts&amp;SK412</code>；报密钥算法过旧按第 04 节加 <code>-o</code> 参数。</li>
+          <li><strong>安装器连接超时：</strong>先按第 04 节验证端口确实通了；31 端口用户注意：部分 <code>.exe</code> 写死 22 端口，改用 Python 版安装器（见本节 macOS / Linux 说明）。</li>
+          <li><strong>iPhone 插上没反应：</strong>首次连接要 2–3 分钟，保持手机解锁、别拔线；换根支持数据传输的线，插扶手箱原车 USB 口；用有线 CarPlay 时关闭 iPhone 个人热点，否则约每分钟掉线一次。</li>
+          <li><strong>主机反复重启：</strong>立即拔掉手机；JayJay 12.08 有「3 分钟连启 3 次自动禁用」保护；valinet 用 FAT32 U 盘根目录放 <code>disable_aacp.txt</code> 停用，详见第 07 节。</li>
+        </ul>
+
+        <h3>刷完效果实拍</h3>
+        <p>同一台车（<code>NBT_O16255A</code>）：导航版本页确认 Next → 多媒体 → Android Auto / CarPlay → 全屏 CarPlay。</p>
+        <figure class="tool-screenshot">
+          <video controls preload="none" poster="assets/demo-carplay-home.jpg" src="assets/demo-carplay-demo.mp4" aria-label="刷完效果实拍视频：从导航版本页到全屏 CarPlay"></video>
+          <figcaption>实拍约 22 秒，无配音；车机界面为俄语，关键看 Next 字样与菜单位置。</figcaption>
+        </figure>
       </section>
 
       <!-- Section 06: Usage & Pitfalls -->

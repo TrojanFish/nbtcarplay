@@ -1180,7 +1180,7 @@
       chg: { cls: 'chg-chg', text: '变更' }
     };
 
-    container.innerHTML = matchedEntries.map(({ rel, matchedInChanges }, idx) => {
+    const itemsHtml = matchedEntries.map(({ rel, matchedInChanges }, idx) => {
       const isFirst = idx === 0 && activeFilter === 'all' && !terms.length;
       const defaultExpanded = terms.length ? matchedInChanges : idx === 0;
       const itemCls = rel.isLiveDiscover ? 'release-item live-fresh' : (isFirst ? 'release-item latest' : 'release-item');
@@ -1238,7 +1238,15 @@
           ${changesToggle}
         </div>
       `;
-    }).join('');
+    });
+
+    // Default view: show the newest 5 releases and fold the rest, so a
+    // first-time visitor is not buried in history. Search/filter always
+    // shows every match unfolded.
+    const foldOlder = !terms.length && activeFilter === 'all' && itemsHtml.length > 5;
+    container.innerHTML = foldOlder
+      ? itemsHtml.slice(0, 5).join('') + `<details class="disclosure changelog-older"><summary>查看更早的 ${itemsHtml.length - 5} 个版本</summary><div class="disclosure-body">${itemsHtml.slice(5).join('')}</div></details>`
+      : itemsHtml.join('');
 
     if (window.NBT_ZH && window.NBT_ZH.getLang() === 'zh-TW') {
       window.NBT_ZH.apply(container);
