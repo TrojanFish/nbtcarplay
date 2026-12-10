@@ -67,9 +67,10 @@
     <a href="#install" data-full-title="05 安装 / 更新程序"><span class="edge-label">安装</span><span class="edge-tick" aria-hidden="true"></span></a>
     <a href="#usage" data-full-title="06 高级设置与避坑"><span class="edge-label">设置</span><span class="edge-tick" aria-hidden="true"></span></a>
     <a href="#troubleshoot" data-full-title="07 救砖、回滚与设码"><span class="edge-label">救砖</span><span class="edge-tick" aria-hidden="true"></span></a>
-    <a href="#links" data-full-title="08 仓库直达链接"><span class="edge-label">链接</span><span class="edge-tick" aria-hidden="true"></span></a>
-    <a href="#feature-status" data-full-title="09 功能清单与限制"><span class="edge-label">清单</span><span class="edge-tick" aria-hidden="true"></span></a>
-    <a href="#changelog" data-full-title="10 版本演进日志"><span class="edge-label">日志</span><span class="edge-tick" aria-hidden="true"></span></a>
+    <a href="#faq" data-full-title="08 高频问答（Q&A）"><span class="edge-label">问答</span><span class="edge-tick" aria-hidden="true"></span></a>
+    <a href="#links" data-full-title="09 仓库直达链接"><span class="edge-label">链接</span><span class="edge-tick" aria-hidden="true"></span></a>
+    <a href="#feature-status" data-full-title="10 功能清单与限制"><span class="edge-label">清单</span><span class="edge-tick" aria-hidden="true"></span></a>
+    <a href="#changelog" data-full-title="11 版本演进日志"><span class="edge-label">日志</span><span class="edge-tick" aria-hidden="true"></span></a>
     <a href="#support" data-full-title="请作者喝杯咖啡（赞赏）"><span class="edge-label">赞赏</span><span class="edge-tick" aria-hidden="true"></span></a>
   </nav>
 
@@ -94,9 +95,10 @@
       <li><a href="#install"><span class="toc-num">05</span> 安装 / 更新程序</a></li>
       <li><a href="#usage"><span class="toc-num">06</span> 高级设置与避坑</a></li>
       <li><a href="#troubleshoot"><span class="toc-num">07</span> 救砖、回滚与设码</a></li>
-      <li><a href="#links"><span class="toc-num">08</span> 仓库直达链接</a></li>
-      <li><a href="#feature-status"><span class="toc-num">09</span> 功能清单与限制</a></li>
-      <li><a href="#changelog"><span class="toc-num">10</span> 版本演进日志</a></li>
+      <li><a href="#faq"><span class="toc-num">08</span> 高频问答（Q&amp;A）</a></li>
+      <li><a href="#links"><span class="toc-num">09</span> 仓库直达链接</a></li>
+      <li><a href="#feature-status"><span class="toc-num">10</span> 功能清单与限制</a></li>
+      <li><a href="#changelog"><span class="toc-num">11</span> 版本演进日志</a></li>
       <li><a href="#support"><span class="toc-num" aria-hidden="true"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span> 赞赏支持作者</a></li>
     </ul>
 
@@ -416,7 +418,7 @@
             </ul>
           </article>
         </div>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">注：早期针对 <code translate="no">12.04.13</code> 修复倒车影像崩溃的衍生分支 <code translate="no">Kammelleon/NBT-CarPlay</code> 现已被 <code translate="no">valinet 12.08.15+</code> 覆盖；如遇极少数兼容问题，可在 <a href="#links">第 08 节</a> 查看其备用仓库链接。</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">注：早期针对 <code translate="no">12.04.13</code> 修复倒车影像崩溃的衍生分支 <code translate="no">Kammelleon/NBT-CarPlay</code> 现已被 <code translate="no">valinet 12.08.15+</code> 覆盖；如遇极少数兼容问题，可在 <a href="#links">第 09 节</a> 查看其备用仓库链接。</p>
 
         <div class="checklist-head">
           <h3>第三步：动手前准备清单 <span id="checklist-progress" class="status-pill status-exp" aria-live="polite">0 / 5 完成</span></h3>
@@ -833,7 +835,7 @@ exit</code>
       <!-- Section 05: Install / Update CarPlay -->
       <section id="install" class="card">
         <h2><span class="step-badge">05</span> 推送安装或更新 CarPlay 主程序</h2>
-        <p>使用页顶快捷下载区（或 <a href="#changelog">第 10 节版本卡片</a>）获取对应安装包。<code translate="no">valinet 12.08.15+</code> 安装器在发送每条命令前都会做白名单安全校验，并支持 <code translate="no">--dry-run</code> 只读演练；新增的 <strong>Reboot head unit</strong> 按钮优先通过 SSH 调 <code translate="no">nbt_reset</code>，失败时自动降级走 ENET HSFZ 网关复位。</p>
+        <p>使用页顶快捷下载区（或 <a href="#changelog">第 11 节版本卡片</a>）获取对应安装包。<code translate="no">valinet 12.08.15+</code> 安装器在发送每条命令前都会做白名单安全校验，并支持 <code translate="no">--dry-run</code> 只读演练；新增的 <strong>Reboot head unit</strong> 按钮优先通过 SSH 调 <code translate="no">nbt_reset</code>，失败时自动降级走 ENET HSFZ 网关复位。</p>
 
         <details class="disclosure" id="unix-platform-disclosure">
           <summary>macOS / Linux / Win11 拦截 .exe / 安卓手机 Termux 运行 Python 版指南</summary>
@@ -941,14 +943,10 @@ exit</code>
           </div>
         </div>
 
-        <h3>装完常见问题速查</h3>
-        <ul>
-          <li><strong>重启后找不到菜单：</strong>先确认主机已设码 <code translate="no">REMOTE_HMI=aktiv</code>（仍没有再加选装 <code translate="no">6NR</code> 重新设码，详见第 07 节）；再确认入口：valinet 在「多媒体」（任意界面长按 <code translate="no">BACK</code> 也可进），JayJay 在 ConnectedDrive。</li>
-          <li><strong>SSH 连不上 / 密码错误：</strong>检查 ENET 线插紧、车辆通电、电脑拿到 <code translate="no">169.254.x.x</code> 地址；IP 填 <code translate="no">169.254.199.99</code>，端口与你开 SSH 的方法对应（22 或 31）；密码 <code translate="no">ts&amp;SK412</code>；报密钥算法过旧按第 04 节加 <code translate="no">-o</code> 参数。</li>
-          <li><strong>安装器连接超时：</strong>先按第 04 节验证端口确实通了；31 端口用户注意：部分 <code translate="no">.exe</code> 写死 22 端口，改用 Python 版安装器（见本节 macOS / Linux 说明）。</li>
-          <li><strong>iPhone 插上没反应：</strong>首次连接要 2–3 分钟，保持手机解锁、别拔线；换根支持数据传输的线，插扶手箱原车 USB 口；用有线 CarPlay 时关闭 iPhone 个人热点，否则约每分钟掉线一次。</li>
-          <li><strong>主机反复重启：</strong>立即拔掉手机；JayJay 12.08 有「3 分钟连启 3 次自动禁用」保护；valinet 用 FAT32 U 盘根目录放 <code translate="no">disable_aacp.txt</code> 停用，详见第 07 节。</li>
-        </ul>
+        <div class="callout callout-info" style="margin-top:16px;">
+          <span class="callout-title">装完遇到菜单不显示、连接超时、手机没反应或主机重启？</span>
+          <p style="margin-bottom:0;">已将全部高频故障排查与一句结论整理到 <a href="#faq">第 08 节高频问答（Q&amp;A）</a>（支持按关键词秒搜）；需要 U 盘免电脑禁用或设码修复请直接看 <a href="#troubleshoot">第 07 节</a>。</p>
+        </div>
 
         <h3>刷完效果实拍</h3>
         <p>同一台车（<code translate="no">NBT_O16255A</code>）：导航版本页确认 Next → 多媒体 → Android Auto / CarPlay → 全屏 CarPlay。</p>
@@ -1034,9 +1032,336 @@ exit</code>
         </div>
       </section>
 
-      <!-- Section 08: Links -->
+      <!-- Section 08: High-Frequency Q&A -->
+      <section id="faq" class="card">
+        <h2>
+          <span class="step-badge">08</span> 高频问答（Q&amp;A）
+          <span class="tag-pill">先看一句结论 · 按需展开</span>
+        </h2>
+        <p>汇总车友实操中最常问的 15 个问题，按场景分类筛选或输入关键词即可速查（支持手机单手点按展开与一键全部折叠）。</p>
+
+        <div class="qa-toolbar">
+          <div class="qa-search-row">
+            <div class="changelog-search-wrap qa-search-wrap">
+              <svg class="changelog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="qa-search"
+                name="qa-search"
+                class="changelog-search-input"
+                placeholder="搜关键词：热点、无线盒子、31 端口、4S 店、报毒、找不到菜单…"
+                aria-label="搜索常见问题"
+                autocomplete="off"
+              />
+              <button type="button" class="changelog-search-clear" id="qa-search-clear" aria-label="清空问答搜索" title="清空搜索" hidden><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </div>
+            <div class="qa-toolbar-meta">
+              <span class="qa-match-count" id="qa-match-count" aria-live="polite">共 15 条问答</span>
+              <button type="button" class="qa-toggle-all-btn" id="qa-toggle-all" aria-expanded="false">全部展开</button>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="qa-filters" role="group" aria-label="按场景筛选问答">
+            <button class="filter-btn active" type="button" data-qa-filter="all" aria-pressed="true">全部（15）</button>
+            <button class="filter-btn" type="button" data-qa-filter="prep" aria-pressed="false">动手前（4）</button>
+            <button class="filter-btn" type="button" data-qa-filter="ssh" aria-pressed="false">开 SSH 与连网（3）</button>
+            <button class="filter-btn" type="button" data-qa-filter="install" aria-pressed="false">安装与升级（3）</button>
+            <button class="filter-btn" type="button" data-qa-filter="usage" aria-pressed="false">日常音画（3）</button>
+            <button class="filter-btn" type="button" data-qa-filter="rescue" aria-pressed="false">卸载与救砖（2）</button>
+          </div>
+        </div>
+
+        <div class="qa-list" id="qa-list">
+          <!-- Prep (4) -->
+          <article class="qa-item" data-qa-cat="prep" data-qa-keywords="解码盒 盒子 模块 EVO 换主机 升级 对比 优点 缺点 音质 黑屏 卡机 安全隐患 线路 改装 有线 无线 拆车">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-1" id="qa-btn-1">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q01</span>
+                <span class="qa-cat-tag">动手前</span>
+                <span class="qa-q-text">相比换装 EVO 主机或加装副厂 CarPlay 模块，纯软件直刷有什么优缺点？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-1" role="region" aria-labelledby="qa-btn-1" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>零拆车、零破线、几十元成本即可完整保留 NBT 原车音质与原厂稳定性；唯一短板是原生仅支持有线 CarPlay。</p>
+                <p><strong>对比换装 EVO 主机：</strong>整套更换不仅价格昂贵（动辄数千元），拆改工作量大，还会降低老 NBT 原有的听感与音质表现，且二手拆车件来源和匹配稳定性参差不齐。</p>
+                <p><strong>对比加装副厂模块/解码盒：</strong>副厂盒子大多走模拟 AUX 音质有底噪，日常容易出现卡机、黑屏、切界面死机等问题；更关键的是必须拆中控、串接或改动原车线束并将副厂模块塞进仪表台内部，长期发热与接线松动甚至会带来线路改装安全隐患。</p>
+                <p><strong>纯软件直刷优势：</strong>不拆内饰、不动一根原车线，直接复用 NBT 原厂硬件解码（1280×480 点对点 60fps）与纯数字 USB 音源；若追求无线 CarPlay，只需另配微型 Linux 桥接板（Radxa ZERO 3W）外接扶手箱 USB 即可。</p>
+                <div class="qa-jump"><a href="#feature-status">查看第 10 节完整功能清单 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="prep" data-qa-keywords="4S 保养 年检 原车功能 倒车影像 蓝牙 质保 编程">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-2" id="qa-btn-2">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q02</span>
+                <span class="qa-cat-tag">动手前</span>
+                <span class="qa-q-text">刷完会影响原车功能、倒车影像、蓝牙，或去 4S 店保养/年检吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-2" role="region" aria-labelledby="qa-btn-2" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>原车导航、收音机、倒车影像/PDC、原车蓝牙与 Music Collection 全部保留，常规保养与年检完全不受影响。</p>
+                <p>程序只写入车机可写数据目录 <code translate="no">/var/opt/hmi/data/rw/</code>，不触碰原厂只读系统分区。但如果计划去 4S 店做<strong>全车 ISTA 编程升级</strong>，建议提前用安装器点一次 <strong>Uninstall</strong> 清理，避免官方升级覆盖目录或留存无关诊断记录。</p>
+                <div class="qa-jump"><a href="#troubleshoot">查看第 07 节透明写入说明 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="prep" data-qa-keywords="小屏 6.5 8.8 10.25 安卓屏 副厂 解码盒 改装 兼容">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-3" id="qa-btn-3">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q03</span>
+                <span class="qa-cat-tag">动手前</span>
+                <span class="qa-q-text">6.5 寸小屏，或者之前改过安卓大屏 / 副厂解码盒的车能刷吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-3" role="region" aria-labelledby="qa-btn-3" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>能否安装只取决于主机是否为原厂 NBT（地图含 <code translate="no">NEXT</code> 字样），小屏大都为 EntryNav（ROUTE），不支持。</p>
+                <p>请务必按第 01 节核对导航版本页，只有 <strong>Road Map ... NEXT</strong> 才是原厂 NBT。如果车上曾经加装过副厂解码盒，建议先拆除或恢复原车 LVDS/USB 直连，避免信号通道与 USB 供电冲突。</p>
+                <div class="qa-jump"><a href="#prep">去第 01 节 3 秒自检主机型号 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="prep" data-qa-keywords="ENET 线 京东 网卡 手机 安卓 macOS 笔记本 工具">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-4" id="qa-btn-4">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q04</span>
+                <span class="qa-cat-tag">动手前</span>
+                <span class="qa-q-text">买 ENET 线有什么讲究？没有 Windows 笔记本能自己刷吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-4" role="region" aria-labelledby="qa-btn-4" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>认准「宝马 F 系 OBD 转 RJ45 网口 ENET 线」几十元即可；没有 Windows 本，用 macOS、Linux 甚至安卓手机都能刷。</p>
+                <p>轻薄本没有网口只需配一个 USB / Type-C 转 RJ45 有线网卡；安卓手机用户接 Type-C 网卡 + ENET 线，在 Termux 里也能运行 Python 版安装器。<em>（注：方法一 FeatureInstaller 与方法三 HU Tool 生成器本身仅需在 Windows 上操作一次。）</em></p>
+                <div class="qa-jump"><a href="#enet-cable-ref">查看 ENET 线实物图与参考链接 -></a>　<a href="#unix-platform-disclosure">查看 macOS / 手机 Python 版指南 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SSH & Network (3) -->
+          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="31 端口 22 端口 永久 临时 区别 必须 HU Tool">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-5" id="qa-btn-5">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q05</span>
+                <span class="qa-cat-tag">开 SSH</span>
+                <span class="qa-q-text">临时 31 端口和永久 22 端口区别在哪？必须折腾永久 22 端口吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-5" role="region" aria-labelledby="qa-btn-5" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>不需要强求！只刷一次 CarPlay，用 U 盘开出临时 31 端口就已经完全够用。</p>
+                <p>临时 31 端口重启或拔 U 盘休眠后可能关闭，且部分写死 22 端口的 <code translate="no">.exe</code> 需换用 Python 版安装器。如果你追求极致、希望以后直连升级或救砖不用再插 U 盘，且直接兼容默认 <code translate="no">.exe</code>，可以在通 31 端口后多花 10 分钟固化永久 22 端口。</p>
+                <div class="qa-jump"><a href="#permanent-ssh22-disclosure">展开第 03 节「永久开启 22 端口」完整步骤 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="目前无法进行操作 请稍后再试 U盘 UPD12345 UPD01234 失败 报错">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-6" id="qa-btn-6">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q06</span>
+                <span class="qa-cat-tag">开 SSH</span>
+                <span class="qa-q-text">插 U 盘点软件更新提示“目前无法进行操作，请稍后再试”，是失败了吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-6" role="region" aria-labelledby="qa-btn-6" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>不是失败，这正是 U 盘补丁成功触发临时 31 端口的正常提示！</p>
+                <p>看到该提示后不要反复重刷，直接连 ENET 线按第 04 节探测 31 端口即可；若此时端口尚未响应，保持 U 盘插着让车辆锁车完整休眠一次后再唤醒测试。只有明确提示“不兼容”或根本识别不到文件时，才说明补丁未命中（需检查是否 FAT32 / 去掉了 <code translate="no">.txt</code> / 核对主机内部 VIN）。</p>
+                <div class="qa-jump"><a href="#ssh-unlock">回到第 03 节核对 U 盘补丁步骤 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="ping 不通 169.254.199.99 连不上 超时 密码 算法 不兼容 HostKeyAlgorithms MACs">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-7" id="qa-btn-7">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q07</span>
+                <span class="qa-cat-tag">开 SSH</span>
+                <span class="qa-q-text">ENET 线 ping 不通 169.254.199.99，或 SSH 报错算法过旧怎么办？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-7" role="region" aria-labelledby="qa-btn-7" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>ping 不通先关 Wi-Fi / VPN / 防火墙并等 30 秒拿 <code translate="no">169.254.x.x</code>；报算法不兼容直接复制第 04 节旧算法参数。</p>
+                <p>如果自动获取不到网段，给有线网卡手动设静态 IP <code translate="no">169.254.199.90</code>、掩码 <code translate="no">255.255.0.0</code>、网关留空。NBT 内置老旧 QNX SSH，新版 Windows / macOS 终端需附带 <code translate="no">-o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1...</code> 参数才能握手，默认密码为 <code translate="no">ts&amp;SK412</code>。</p>
+                <div class="qa-jump"><a href="#ssh-verify">前往第 04 节一键复制兼容连接命令 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Install & Upgrade (3) -->
+          <article class="qa-item" data-qa-cat="install" data-qa-keywords="找不到 菜单 多媒体 ConnectedDrive BACK REMOTE_HMI 6NR 设码">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-8" id="qa-btn-8">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q08</span>
+                <span class="qa-cat-tag">安装与升级</span>
+                <span class="qa-q-text">安装完成并重启后，车机里找不到 CarPlay / Android Auto 菜单怎么办？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-8" role="region" aria-labelledby="qa-btn-8" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>先确认有没有找对入口（valinet 在「多媒体」且可长按 <code translate="no">BACK</code>；JayJay 在 ConnectedDrive），仍无入口需设码 <code translate="no">REMOTE_HMI=aktiv</code>。</p>
+                <p>首先确认安装后已经执行了 <strong>Reboot head unit</strong> 重启主机；其次部分车辆未开通互联驾驶相关功能，需用 E-Sys 或 BimmerCode 把 <code translate="no">HU_NBT → REMOTE_HMI</code> 设为 <code translate="no">aktiv</code>（少数固件还需在 VO 加 <code translate="no">6NR</code> 后重新 VO 设码）。</p>
+                <div class="qa-jump"><a href="#troubleshoot">查看第 07 节设码修复详细步骤 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="install" data-qa-keywords="更新 升级 新版本 重新开 SSH 激活码 A/B 槽位 跨分支 卸载">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-9" id="qa-btn-9">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q09</span>
+                <span class="qa-cat-tag">安装与升级</span>
+                <span class="qa-q-text">以后出新版本怎么升级？需要重新花钱买激活码或重开 SSH 吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-9" role="region" aria-labelledby="qa-btn-9" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>已开永久 22 端口的车辆以后升级无需再开 SSH，也无需再花钱；同架构直接覆盖，跨分支必须先卸载再装。</p>
+                <p>在 <code translate="no">valinet 12.08.15+</code> 内部小版本更新时，直接插 ENET 线点 <strong>Install / Update</strong> 会自动写入 A/B 备用槽位，不满意还能一键切回旧版；如果是从早期旧版或 <code translate="no">JayJay3071</code> 切换过来，务必先 <strong>Uninstall → 重启 → 再安装新版</strong>。</p>
+                <div class="qa-jump"><a href="#install-modes">查看第 02 节三类升级路线对比 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="install" data-qa-keywords="报毒 拦截 杀毒软件 Defender exe Python paramiko 端口 31">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-10" id="qa-btn-10">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q10</span>
+                <span class="qa-cat-tag">安装与升级</span>
+                <span class="qa-q-text">Windows Defender 拦截 .exe 报毒，或者 .exe 连不上 31 端口怎么办？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-10" role="region" aria-labelledby="qa-btn-10" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>直接改用同页面的 <strong>Python 版（<code translate="no">-python.zip</code>）</strong>，纯源码明文透明、不怕杀软误报，且可直接改端口为 31。</p>
+                <p>Windows <code translate="no">.exe</code> 安装器由 PyInstaller 打包且无商业签名，容易被 Defender 误报；31 端口用户若遇 <code translate="no">.exe</code> 写死 22 端口，既可以用 Python 版改 <code translate="no">port=31</code>，也可以先完成第 03 节的永久 22 端口固化步骤。</p>
+                <div class="qa-jump"><a href="#unix-platform-disclosure">展开 Python 版运行命令 -></a>　<a href="#port31-disclosure">查看 31 端口安装器说明 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Daily Usage & AV (3) -->
+          <article class="qa-item" data-qa-cat="usage" data-qa-keywords="断连 掉线 热点 个人热点 没反应 信任 数据线 充电线 USB">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-11" id="qa-btn-11">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q11</span>
+                <span class="qa-cat-tag">日常音画</span>
+                <span class="qa-q-text">为什么 CarPlay 隔一两分钟就断连？或首次插上 iPhone 完全没反应？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-11" role="region" aria-labelledby="qa-btn-11" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>定时断连 90% 是开了 <strong>iPhone 个人热点</strong>；首次插线无反应通常是握手未满 2–3 分钟或用了仅充电线。</p>
+                <p>请关闭 iPhone 个人热点（开启时约每分钟触发一次 USB 重置）；确保数据线支持完整数据传输并插在<strong>中央扶手箱原车 USB 口</strong>（不要插点烟器充电口）；首次配对保持手机解锁耐心等 2–3 分钟，看到“信任此电脑”立即点信任。</p>
+                <div class="qa-jump"><a href="#usage">查看第 06 节使用避坑要点 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="usage" data-qa-keywords="无线 盒子 Carlinkit 君用 转无线 Radxa ZERO 3W Android Auto">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-12" id="qa-btn-12">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q12</span>
+                <span class="qa-cat-tag">日常音画</span>
+                <span class="qa-q-text">买个几十/百元的普通无线 CarPlay 盒子（Carlinkit 等）能插上变无线吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-12" role="region" aria-labelledby="qa-btn-12" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong><strong>不能，别白花钱！</strong>市面上常规有线转无线 CarPlay 盒子在原厂 NBT 上全部不可用。</p>
+                <p>原厂 NBT 硬件不支持标准 CarPlay 盒子所需的 USB 主从角色切换（Role Switch）。目前无线 CarPlay 只能使用基于微型 Linux 板（如 Radxa ZERO 3W）的专用桥接方案；不过<strong>无线 Android Auto</strong> 可以使用常规盒子（如 E-Boda AA30）。</p>
+                <div class="qa-jump"><a href="#feature-status">查看第 10 节无线扩展说明 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="usage" data-qa-keywords="声音 音量 增益 破音 夜间模式 白天 黑夜 分辨率 设置 不生效 星号">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-13" id="qa-btn-13">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q13</span>
+                <span class="qa-cat-tag">日常音画</span>
+                <span class="qa-q-text">声音偏小、想开夜间模式，或者改完高级设置后没有生效怎么办？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-13" role="region" aria-labelledby="qa-btn-13" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>音量与日夜主题都在车机 <code translate="no">Settings → Advanced</code> 里调；凡是名称带 <code translate="no">*</code> 号的选项，改完必须重启主机才生效。</p>
+                <p><code translate="no">valinet 12.08.15+</code> 内置 <strong>-24..+24 dB 实时音频增益</strong>（滑动即时试听）与 CarPlay / AA 双系统日夜主题（<code translate="no">Color scheme</code>）；调整带 <code translate="no">*</code> 号的解码或分辨率项后，直接点车机菜单里的 <strong>Advanced → Reboot</strong> 即可生效。</p>
+                <div class="qa-jump"><a href="#usage">查看第 06 节全部高级调优项 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Uninstall & Rescue (2) -->
+          <article class="qa-item" data-qa-cat="rescue" data-qa-keywords="反复重启 无限重启 黑屏 死机 变砖 救砖 disable_aacp U盘 回滚">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-14" id="qa-btn-14">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q14</span>
+                <span class="qa-cat-tag">卸载与救砖</span>
+                <span class="qa-q-text">车机突然反复重启、黑屏或新版不好用，怎么免电脑快速自救？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-14" role="region" aria-labelledby="qa-btn-14" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>先拔掉手机；<code translate="no">valinet 12.08.15+</code> 往 FAT32 U 盘根目录放空白 <code translate="no">disable_aacp.txt</code> 插入扶手箱重启即可免电脑停用。</p>
+                <p>如果只是新版体验不如上一版，直接进车机 <strong>Settings → About</strong> 一键切换 <strong>Slot A / B</strong> 回滚旧版；切记绝对不要在 SSH 里手敲 <code translate="no">/sbin/shutdown</code>，车机黑屏也不会影响发动机、刹车和转向，车照常能开。</p>
+                <div class="qa-jump"><a href="#troubleshoot">前往第 07 节完整救砖方案 -></a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="rescue" data-qa-keywords="卸载 还原 恢复出厂 彻底删除 留痕迹 卖车">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-15" id="qa-btn-15">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q15</span>
+                <span class="qa-cat-tag">卸载与救砖</span>
+                <span class="qa-q-text">卖车或不想用了，能彻底卸载恢复到原厂状态吗？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-15" role="region" aria-labelledby="qa-btn-15" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>完全可以一键彻底还原。连上 ENET 线打开安装器点击 <strong>Uninstall</strong> 并重启主机即可清空全部程序文件。</p>
+                <p>由于所有组件都隔离在 <code translate="no">/var/opt/hmi/data/rw/</code> 可写目录内，卸载重启后多媒体菜单和原车系统即刻恢复出厂状态，不残留任何插件进程。</p>
+                <div class="qa-jump"><a href="#install">查看第 05 节卸载与重启步骤 -></a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="qa-empty" id="qa-empty" hidden>
+          <p>没有找到包含当前关键词的问答。</p>
+          <button type="button" class="qa-toggle-all-btn" id="qa-reset-btn">清空筛选查看全部 15 条</button>
+        </div>
+      </section>
+
+      <!-- Section 09: Links -->
       <section id="links" class="card">
-        <h2><span class="step-badge">08</span> 仓库与版本直达链接</h2>
+        <h2><span class="step-badge">09</span> 仓库与版本直达链接</h2>
         <ul class="links-list" style="margin-bottom:0;">
           <li><strong>valinet 核心上游 Releases（首推）</strong>：<br><a href="https://github.com/valinet/nbt-android-auto/releases" target="_blank" rel="noopener noreferrer">https://github.com/valinet/nbt-android-auto/releases</a></li>
           <li><strong>JayJay3071 整合分支 Releases</strong>：<br><a href="https://github.com/JayJay3071/nbt-android-auto/releases" target="_blank" rel="noopener noreferrer">https://github.com/JayJay3071/nbt-android-auto/releases</a></li>
@@ -1046,10 +1371,10 @@ exit</code>
         </ul>
       </section>
 
-      <!-- Section 09: Feature Matrix & Known Limitations -->
+      <!-- Section 10: Feature Matrix & Known Limitations -->
       <section id="feature-status" class="card">
-        <h2><span class="step-badge">09</span> 功能正常清单与已知限制（人工核验快照）</h2>
-        <p>此表依据 <code translate="no">valinet 12.09.17</code> / <code translate="no">JayJay3071 12.08</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
+        <h2><span class="step-badge">10</span> 功能正常清单与已知限制（人工核验快照）</h2>
+        <p>此表依据 <code translate="no">valinet 12.09.17</code> / <code translate="no">JayJay3071 12.08</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 11 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
 
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
@@ -1116,9 +1441,9 @@ exit</code>
         </div>
       </section>
 
-      <!-- Section 10: Dynamic Incremental Changelog -->
+      <!-- Section 11: Dynamic Incremental Changelog -->
       <section id="changelog" class="card">
-        <h2><span class="step-badge">10</span> 各版本修复与增量演进日志（自动同步）</h2>
+        <h2><span class="step-badge">11</span> 各版本修复与增量演进日志（自动同步）</h2>
         <p>由 <strong>GitHub Actions 每 2 小时定时增量归档</strong>（只增不删，保留下方全部精校中文历史记录），也可点击页顶按钮立即查询上游实时 Release：</p>
 
         <div class="changelog-search-row">
@@ -1153,7 +1478,7 @@ exit</code>
 
         <div class="timeline" id="changelog-timeline">
           <noscript>
-            <div class="callout callout-warn">浏览器已禁用 JavaScript，请开启 JS 或直接访问上方第 08 节的 GitHub Releases 链接查看版本日志。</div>
+            <div class="callout callout-warn">浏览器已禁用 JavaScript，请开启 JS 或直接访问上方第 09 节的 GitHub Releases 链接查看版本日志。</div>
           </noscript>
         </div>
       </section>

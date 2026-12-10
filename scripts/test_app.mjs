@@ -89,6 +89,11 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
     'usage-branch-note',
     'enet-cable-ref',
     'permanent-ssh22-disclosure',
+    'faq',
+    'qa-search',
+    'qa-filters',
+    'qa-list',
+    'qa-toggle-all',
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Expected element #${id} in index.html`);

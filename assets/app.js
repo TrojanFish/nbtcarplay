@@ -1929,7 +1929,7 @@
           const links = liveExtraReleases.map(r =>
             `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
           ).join('、');
-          showLiveBanner('success', `<strong>检测到 ${liveExtraReleases.length} 个尚未归档的实时新版本：</strong>${links}（已自动置顶显示在第 10 节及页顶下载栏）。`, 'zap');
+          showLiveBanner('success', `<strong>检测到 ${liveExtraReleases.length} 个尚未归档的实时新版本：</strong>${links}（已自动置顶显示在第 11 节及页顶下载栏）。`, 'zap');
         } else {
           setLiveStatusPill('ok', '已是最新', 'check');
           if (manual) {
@@ -2032,7 +2032,7 @@
         const links = found.map(r =>
           `<a href="${escapeHtml(sanitizeHttpUrl(r.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoLabel)} ${escapeHtml(r.tag)}</a>`
         ).join('、');
-        showLiveBanner('success', `<strong>发现 ${found.length} 个上游实时新版本：</strong>${links}！已增量置顶至页顶下载栏与 <a href="#changelog">第 10 节版本日志</a>。`, 'zap');
+        showLiveBanner('success', `<strong>发现 ${found.length} 个上游实时新版本：</strong>${links}！已增量置顶至页顶下载栏与 <a href="#changelog">第 11 节版本日志</a>。`, 'zap');
       } else {
         setLiveStatusPill('ok', '已是最新', 'check');
         if (manual) {
@@ -2219,4 +2219,173 @@
     updateAll();
   }
   initTableScrollHints();
+
+  // =====================================================
+  // 10. High-Frequency Q&A Accordion, Filter, Search & Bulk Toggle
+  // =====================================================
+  function initQaSection() {
+    const qaList = document.getElementById('qa-list');
+    if (!qaList) return;
+    const qaItems = [...qaList.querySelectorAll('.qa-item')];
+    if (!qaItems.length) return;
+
+    const filterBtns = [...document.querySelectorAll('#qa-filters [data-qa-filter]')];
+    const searchInput = document.getElementById('qa-search');
+    const searchClear = document.getElementById('qa-search-clear');
+    const matchCountEl = document.getElementById('qa-match-count');
+    const toggleAllBtn = document.getElementById('qa-toggle-all');
+    const emptyEl = document.getElementById('qa-empty');
+    const resetBtn = document.getElementById('qa-reset-btn');
+
+    let qaCategory = 'all';
+    let qaQuery = '';
+
+    function setQaOpen(item, open) {
+      const btn = item.querySelector('.qa-trigger');
+      const panel = item.querySelector('.qa-panel');
+      item.classList.toggle('is-open', open);
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        if (open) {
+          panel.removeAttribute('inert');
+        } else {
+          panel.setAttribute('inert', '');
+        }
+      }
+    }
+
+    function getVisibleItems() {
+      return qaItems.filter(item => !item.hidden);
+    }
+
+    function syncQaMeta() {
+      const visible = getVisibleItems();
+      const total = qaItems.length;
+      if (matchCountEl) {
+        const text = (qaCategory === 'all' && !qaQuery)
+          ? `共 ${total} 条问答`
+          : `显示 ${visible.length} / ${total} 条`;
+        matchCountEl.textContent = toCurrentZh(text);
+      }
+      if (toggleAllBtn) {
+        const allOpen = visible.length > 0 && visible.every(item => item.classList.contains('is-open'));
+        toggleAllBtn.textContent = toCurrentZh(allOpen ? '全部收起' : '全部展开');
+        toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+        toggleAllBtn.disabled = visible.length === 0;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible.length > 0;
+      }
+    }
+
+    function applyQaFilter({ autoExpandMatches = false } = {}) {
+      const q = qaQuery.trim().toLowerCase();
+      const qAlt = (window.NBT_ZH && typeof window.NBT_ZH.toTraditional === 'function' && q)
+        ? window.NBT_ZH.toTraditional(q).toLowerCase()
+        : q;
+      const matched = [];
+
+      qaItems.forEach(item => {
+        const catOk = qaCategory === 'all' || item.dataset.qaCat === qaCategory;
+        let queryOk = true;
+        if (q) {
+          const hay = `${item.textContent || ''} ${item.dataset.qaKeywords || ''}`.toLowerCase();
+          queryOk = hay.includes(q) || (qAlt !== q && hay.includes(qAlt));
+        }
+        const show = catOk && queryOk;
+        item.hidden = !show;
+        if (show) matched.push(item);
+      });
+
+      if (autoExpandMatches && q && matched.length > 0 && matched.length <= 3) {
+        matched.forEach(item => setQaOpen(item, true));
+      }
+      syncQaMeta();
+    }
+
+    qaItems.forEach(item => {
+      const btn = item.querySelector('.qa-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        setQaOpen(item, !item.classList.contains('is-open'));
+        syncQaMeta();
+      });
+      btn.addEventListener('keydown', e => {
+        const visibleBtns = getVisibleItems().map(el => el.querySelector('.qa-trigger')).filter(Boolean);
+        const idx = visibleBtns.indexOf(btn);
+        if (idx === -1) return;
+        let next = -1;
+        if (e.key === 'ArrowDown') next = (idx + 1) % visibleBtns.length;
+        else if (e.key === 'ArrowUp') next = (idx - 1 + visibleBtns.length) % visibleBtns.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = visibleBtns.length - 1;
+        if (next !== -1) {
+          e.preventDefault();
+          visibleBtns[next].focus();
+        }
+      });
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        qaCategory = btn.dataset.qaFilter || 'all';
+        filterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        applyQaFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        qaQuery = searchInput.value;
+        if (searchClear) searchClear.hidden = !qaQuery;
+        applyQaFilter({ autoExpandMatches: true });
+      });
+    }
+
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        qaQuery = '';
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        searchClear.hidden = true;
+        applyQaFilter();
+      });
+    }
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const visible = getVisibleItems();
+        if (!visible.length) return;
+        const shouldOpen = !visible.every(item => item.classList.contains('is-open'));
+        visible.forEach(item => setQaOpen(item, shouldOpen));
+        syncQaMeta();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        qaCategory = 'all';
+        qaQuery = '';
+        if (searchInput) searchInput.value = '';
+        if (searchClear) searchClear.hidden = true;
+        filterBtns.forEach(b => {
+          const isAll = b.dataset.qaFilter === 'all';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
+        });
+        qaItems.forEach(item => setQaOpen(item, false));
+        applyQaFilter();
+      });
+    }
+
+    document.addEventListener('nbt-lang-change', syncQaMeta);
+    syncQaMeta();
+  }
+  initQaSection();
 })();
