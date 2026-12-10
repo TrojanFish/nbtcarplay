@@ -341,6 +341,7 @@
       const isMatch = card.dataset.portCard === userConfig.port;
       card.classList.toggle('highlighted', isMatch);
       card.classList.toggle('dimmed', !userConfig.fullView && !isMatch);
+      card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       const tag = card.querySelector('[data-port-tag]');
       if (tag) tag.style.display = isMatch ? 'inline-block' : 'none';
     });
@@ -475,13 +476,23 @@
   });
 
   document.querySelectorAll('[data-port-card]').forEach(card => {
-    card.addEventListener('click', e => {
-      if (e.target.closest('a, button, summary, details, code')) return;
+    const selectPort = () => {
       const nextPort = card.dataset.portCard;
       if (!nextPort || userConfig.port === nextPort) return;
       userConfig.port = nextPort;
       syncConfigUI(true);
       showToast(`已切换验证端口：${nextPort} 端口`);
+    };
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button, summary, details, code')) return;
+      selectPort();
+    });
+    card.addEventListener('keydown', e => {
+      if (e.target.closest('a, button, summary, details, code')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPort();
+      }
     });
   });
 

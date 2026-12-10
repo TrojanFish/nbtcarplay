@@ -17,6 +17,7 @@
   --primary-hover: #C2410C;
   --primary-soft: #FFF7ED;
   --accent: #C2410C;
+  --accent-deep: #C2410C;
 
   --success-bg: #F0FDF4;
   --success-border: #86EFAC;
@@ -65,6 +66,7 @@ html[data-theme="dark"] {
   --primary-hover: #FB923C;
   --primary-soft: rgba(249, 115, 22, 0.14);
   --accent: #F97316;
+  --accent-deep: #C2410C;
 
   --success-bg: rgba(22, 163, 74, 0.14);
   --success-border: rgba(74, 222, 128, 0.35);
@@ -1346,9 +1348,23 @@ html[data-theme="dark"] .hero-btn.primary:hover { background: var(--primary-hove
   color: var(--text);
   font-weight: 700;
 }
+/* Current step is the strongest signal: ink fill + paper text, same active-control
+   pattern as the segmented/tab/filter actives. The number stays orange per the
+   three-place rule; dark mode needs the deep orange because light orange on the
+   light fill is 2.68:1. Opacity 1 is required: at the inherited 0.85 the number
+   drops to 3.89:1 light / 3.92:1 dark. */
 .journey-step.is-current {
-  box-shadow: none;
-  border-color: var(--accent);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+.journey-step.is-current .journey-step-num {
+  color: var(--primary);
+  opacity: 1;
+}
+html[data-theme="dark"] .journey-step.is-current .journey-step-num {
+  color: var(--accent-deep);
 }
 .journey-step.is-skipped {
   opacity: 0.56;
@@ -1804,11 +1820,12 @@ details.disclosure > summary:hover { background: var(--surface-hover); }
   border-color: var(--text);
   box-shadow: none;
 }
-.route-card h4 {
+.card .route-card h3 {
   display: flex;
   align-items: center;
   gap: 7px;
   font-size: 14.5px;
+  margin-top: 0;
   margin-bottom: 8px;
   color: var(--text);
 }
@@ -2076,12 +2093,13 @@ code {
   border-radius: 0;
   padding: 15px 16px;
 }
-.tip-item h4 {
+.card .tip-item h3 {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 14.5px;
   color: var(--text);
+  margin-top: 0;
   margin-bottom: 8px;
 }
 .tip-item p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 0; }

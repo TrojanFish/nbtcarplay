@@ -160,19 +160,19 @@
         <h2>新手先看：动手前先搞清这四件事</h2>
         <div class="tips-grid">
           <div class="tip-item">
-            <h4>需要准备什么</h4>
+            <h3>需要准备什么</h3>
             <p>ENET 线（宝马诊断网线，OBD 口转电脑网口；淘宝/京东搜「宝马 ENET 线」，几十元；笔记本没网口再配个 USB 转网口）、Windows 或 macOS 笔记本（或安卓手机 + Type-C 转网口跑 Python 版）、FAT32 U 盘（32GB 及以下）、支持数据传输的 iPhone 数据线、全程稳定供电（怠速着车或稳压电源）。</p>
           </div>
           <div class="tip-item">
-            <h4>要花多少钱</h4>
+            <h3>要花多少钱</h3>
             <p>程序本身免费开源。唯一可能花钱的是开 SSH：方法一 FeatureInstaller 激活码约 15–25 欧元（以商家标价为准）；方法二（社区 BIN 补丁）和方法三（HU Tool）免费，但有被封堵或安全风险。ENET 线等硬件几十元。</p>
           </div>
           <div class="tip-item">
-            <h4>要花多长时间</h4>
+            <h3>要花多长时间</h3>
             <p>首次安装建议预留 1–2 小时：确认主机型号约 3 分钟；开 SSH 顺利十几分钟，遇到重试会更久；安装器推送加两次重启约十几分钟；iPhone 首次连接需 2–3 分钟，耐心等它弹「信任」。</p>
           </div>
           <div class="tip-item">
-            <h4>变砖了怎么办</h4>
+            <h3>变砖了怎么办</h3>
             <p>最坏情况也只影响车机本身（黑屏、进不了菜单），不影响发动机、转向、刹车，车照常能开。valinet 12.08.15+ 有 A/B 双槽位回滚与 U 盘 <code>disable_aacp.txt</code> 免电脑救砖，大多数情况能自己恢复；极端情况下才需要拆机修复或更换主机。红线只有三条：别断电、别混用 EVO / MGU 工具、别在 SSH 里跑 <code>/sbin/shutdown</code>（详见第 01 节）。</p>
           </div>
         </div>
@@ -234,7 +234,7 @@
         <p>进入车机 <strong>导航（Navigation）→ 按下 iDrive 旁边的 OPTION 键 → 导航系统版本（Navigation system version）</strong>，点击下方对应关键词快速自检：</p>
 
         <figure class="tool-screenshot">
-          <img src="assets/demo-nbt-version-next.jpg" alt="导航版本页实拍：显示 Road Map NORTH AMERICA Next 与主机型号 NBT_O16255A" loading="lazy" decoding="async">
+          <img src="assets/demo-nbt-version-next.jpg" width="1179" height="663" alt="导航版本页实拍：显示 Road Map NORTH AMERICA Next 与主机型号 NBT_O16255A" loading="lazy" decoding="async">
           <figcaption>实拍示例：导航版本页显示 <code>Road Map … Next</code> 与主机型号 <code>NBT_O16255A</code>，即原厂 NBT。车机界面语言因车而异，关键看 <strong>Next</strong> 字样。</figcaption>
         </figure>
 
@@ -446,15 +446,15 @@
 
         <div class="route-grid">
           <div class="route-card is-selected" data-route-card="fresh" role="button" tabindex="0" aria-pressed="true" title="点击切换路线：首次全新安装">
-            <h4><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>场景一：首次全新安装</span></h4>
+            <h3><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>场景一：首次全新安装</span></h3>
             <p class="route-flow">① 解锁 SSH（22 或 31 端口）→ ② 终端验证 SSH → ③ 运行新版安装器安装 → ④ 重启主机 → ⑤ iPhone 点“信任”</p>
           </div>
           <div class="route-card update-same" data-route-card="minor" role="button" tabindex="0" aria-pressed="false" title="点击切换路线：同架构常规更新">
-            <h4><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>场景二：同架构常规更新</span></h4>
+            <h3><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>场景二：同架构常规更新</span></h3>
             <p class="route-flow">跳过解锁 SSH → ① 连 ENET 线打开新版安装器 → ② 直接覆盖/写入另一槽位（A/B）→ ③ 重启生效</p>
           </div>
           <div class="route-card update-major" data-route-card="major" role="button" tabindex="0" aria-pressed="false" title="点击切换路线：跨代 / 跨分支升级">
-            <h4><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>场景三：跨代 / 跨分支升级（必须先卸再装）</span></h4>
+            <h3><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>场景三：跨代 / 跨分支升级（必须先卸再装）</span></h3>
             <p class="route-flow">从 <code>JayJay3071</code> 或 <code>valinet ≤12.04.13</code> 升至 <code>valinet 12.08.15+</code>：先 <strong>Uninstall</strong> → <strong>重启 NBT</strong> → 安装新版 → <strong>再次重启</strong></p>
           </div>
         </div>
@@ -639,7 +639,7 @@
                   <span class="step-title">离线生成绑定 VIN 的补丁</span>
                   在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，在 Patching 中选择 <strong>NBT - SSH</strong> 并生成补丁文件（<code>UPD12345.bin</code>）。
                   <figure class="tool-screenshot">
-                    <img src="assets/hutool/patch-generator.png" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
+                    <img src="assets/hutool/patch-generator.png" width="513" height="266" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
                     <figcaption>来自本地压缩包的 HU Tool 2.6 PRE 界面示例，展示补丁类型选择；截图不代表该程序或生成的补丁已验证兼容所有主机。</figcaption>
                   </figure>
                 </li>
@@ -684,7 +684,7 @@
         <div class="section-body" id="ssh-verify-body">
           <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code>169.254.x.x</code>（若连不上，手动设静态 IP <code>169.254.199.90</code>，掩码 <code>255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
 
-          <div class="ssh-port-card highlighted" data-port-card="22">
+          <div class="ssh-port-card highlighted" data-port-card="22" role="button" tabindex="0" aria-pressed="true">
             <div class="ssh-port-head">
               <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>22 端口（FeatureInstaller，或已按可选步骤启用 22 的主机）</span></strong>
               <span class="status-pill status-ok" data-port-tag="22">当前选用</span>
@@ -704,7 +704,7 @@
             </details>
           </div>
 
-          <div class="ssh-port-card" data-port-card="31">
+          <div class="ssh-port-card" data-port-card="31" role="button" tabindex="0" aria-pressed="false">
             <div class="ssh-port-head">
               <strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>31 端口（U 盘补丁：UPD01234.bin / HU Tool UPD12345.bin）</span></strong>
               <span class="status-pill status-exp" data-port-tag="31" style="display:none;">当前选用</span>
@@ -875,19 +875,19 @@
 
         <div class="tips-grid">
           <div class="tip-item">
-            <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span>音量增益、响度与混音设置</span></h4>
+            <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span>音量增益、响度与混音设置</span></h3>
             <p><strong>新版免蓝牙配对</strong>，音乐、导航与通话直走 USB 原车通道（同时保留原车 Music Collection 正常播放）。若觉得音量偏小或偏大，进 <code>Advanced → Audio gain</code> 可在 <strong>-24 dB 至 +24 dB</strong> 之间滑动实时试听（内置 2-band 响度最大化，不易破音）；Android Auto 默认将导航语音与音乐混音，也可在设置里改为导航静音。</p>
           </div>
           <div class="tip-item">
-            <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>日夜主题、画面与 DPI 调节</span></h4>
+            <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>日夜主题、画面与 DPI 调节</span></h3>
             <p><code>Advanced → Color scheme</code> 支持为 <strong>CarPlay 和 Android Auto 双双开启自动/白天/夜间模式</strong>。<code>12.08.16+</code> 升级了硬解流原地重配置，CarPlay 默认回归原厂点对点 <strong>1280×480</strong> 且与 AA 切换免重启；同时仍保留 <code>Use legacy 480p video in CarPlay *</code> 及 Android Auto <code>DPI</code> 滑块调节。<em>（注：改带 <code>*</code> 分辨率或软硬解后务必重启系统才出图。）</em></p>
           </div>
           <div class="tip-item">
-            <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></span><span>快捷键、自动启动与续播</span></h4>
+            <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></span><span>快捷键、自动启动与续播</span></h3>
             <p>支持 <code>Open when connected</code>（从不 / 仅开机 / 总是自动切入）、<code>Resume playback</code>（连接或切回时自动续播）、<code>Buttons redirected: MEDIA, TEL</code>（直接把实体 MEDIA/TEL/NAV 键转发给手机，<code>TEL</code> 键直开手机通话页）；<strong>任意界面长按 <code>BACK</code></strong> 可在 CarPlay 与原车上一页间快速切入/退回；长按方向盘滚轮可呼出 <code>Trip / Vehicle</code> 行车浮窗菜单（可设在左侧或右侧）。</p>
           </div>
           <div class="tip-item">
-            <h4><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>无线盒子避坑 &amp; 热点断连</span></h4>
+            <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>无线盒子避坑 &amp; 热点断连</span></h3>
             <p><strong>普通有线转无线 CarPlay 盒子（Carlinkit 等）在原厂 NBT 上无法使用</strong>（因原厂 NBT 硬件不支持 USB 角色切换）；无线 CarPlay 只能接微型 Linux 桥接板（如 Radxa ZERO 3W，新版已加入蓝牙死机自动自愈重启）；只有无线 Android Auto 支持常规盒子。使用有线 CarPlay 时请<strong>关闭 iPhone 个人热点</strong>，否则约每分钟掉线一次。</p>
           </div>
         </div>
@@ -1068,7 +1068,7 @@
         </div>
         <div class="coffee-qr-box">
           <button class="coffee-qr-frame" type="button" data-open-qr aria-label="放大查看微信赞赏码" title="点击放大扫码">
-            <img src="assets/coffee-qr.jpg" alt="给 Keiyee 赞赏（微信赞赏码）" loading="lazy" decoding="async" />
+            <img src="assets/coffee-qr.jpg" width="1024" height="1024" alt="给 Keiyee 赞赏（微信赞赏码）" loading="lazy" decoding="async" />
             <span class="coffee-qr-hover-badge" aria-hidden="true">
               <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
               <span>放大</span>
@@ -1128,7 +1128,7 @@
       </div>
       <div class="qr-modal-stage" id="qr-modal-stage">
         <div class="qr-modal-frame" id="qr-modal-frame" title="点击切换标准/超大缩放">
-          <img id="qr-modal-img" src="assets/coffee-qr.jpg" alt="给 Keiyee 赞赏（微信赞赏码大图）" decoding="async" />
+          <img id="qr-modal-img" src="assets/coffee-qr.jpg" width="1024" height="1024" alt="给 Keiyee 赞赏（微信赞赏码大图）" decoding="async" />
         </div>
       </div>
       <div class="qr-zoom-toolbar" role="group" aria-label="二维码缩放控制">
