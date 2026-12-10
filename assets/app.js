@@ -219,6 +219,43 @@
     }
   } catch (_) {}
 
+  // L5: configurator state is also reflected in the URL hash (#cfg=...) so a
+  // configuration is shareable and survives reload. Namespaced under cfg= so it
+  // never collides with section anchors (#prep, #ssh-unlock, ...); anchor links
+  // keep working natively, and the hash is only written via replaceState (no
+  // extra history entries, no scroll jump). The changelog filter is not
+  // reflected — it is a transient view filter, not part of the configuration.
+  const CFG_HASH_PREFIX = '#cfg=';
+  function readConfigHash() {
+    try {
+      if (!window.location.hash.startsWith(CFG_HASH_PREFIX)) return;
+      const params = new URLSearchParams(window.location.hash.slice(CFG_HASH_PREFIX.length));
+      const mode = params.get('mode');
+      if (mode === 'fresh' || mode === 'minor' || mode === 'major') userConfig.mode = mode;
+      const branch = params.get('branch');
+      if (branch === 'valinet' || branch === 'jayjay') userConfig.branch = branch;
+      const os = params.get('os');
+      if (os === 'win' || os === 'unix') userConfig.os = os;
+      const port = params.get('port');
+      if (port === '22' || port === '31') userConfig.port = port;
+      const full = params.get('full');
+      if (full === '0' || full === '1') userConfig.fullView = full === '1';
+    } catch (_) {}
+  }
+  function writeConfigHash() {
+    try {
+      const params = new URLSearchParams({
+        mode: userConfig.mode,
+        branch: userConfig.branch,
+        os: userConfig.os,
+        port: userConfig.port,
+        full: userConfig.fullView ? '1' : '0',
+      });
+      window.history.replaceState(null, '', `${CFG_HASH_PREFIX}${params.toString()}`);
+    } catch (_) {}
+  }
+  readConfigHash();
+
   function activateTabElement(group, btn, focus = false) {
     const btns = group.querySelectorAll('.tab-btn');
     btns.forEach(tab => {
@@ -275,6 +312,7 @@
   function syncConfigUI(persist = false) {
     if (persist) {
       try { localStorage.setItem(CONFIG_KEY, JSON.stringify(userConfig)); } catch (_) {}
+      writeConfigHash();
     }
 
     // 1) Update segmented buttons & reset visibility
@@ -890,9 +928,19 @@
     if (!iso) return '本地基线';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return iso;
-    const utc8 = new Date(d.getTime() + 8 * 60 * 60 * 1000);
-    const pad = n => String(n).padStart(2, '0');
-    const formatted = `${utc8.getUTCFullYear()}-${pad(utc8.getUTCMonth() + 1)}-${pad(utc8.getUTCDate())} ${pad(utc8.getUTCHours())}:${pad(utc8.getUTCMinutes())}`;
+    const parts = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(d);
+    const get = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+    let hour = get('hour');
+    if (hour === '24') hour = '00';
+    const formatted = `${get('year')}-${get('month')}-${get('day')} ${hour}:${get('minute')}`;
     return includeTz ? `${formatted} (UTC+8)` : formatted;
   }
 
@@ -914,7 +962,7 @@
         out += escapeHtml(input.slice(lastIndex, match.index));
       }
       if (match[1] !== undefined) {
-        out += `<code>${escapeHtml(match[1])}</code>`;
+        out += `<code translate="no">${escapeHtml(match[1])}</code>`;
       } else if (match[2] !== undefined && match[3] !== undefined) {
         const safeHref = sanitizeHttpUrl(match[3]);
         const safeLabel = escapeHtml(match[2]);
@@ -1082,7 +1130,7 @@
     const tbTime = document.getElementById('topbar-sync-time');
     if (tbTime) tbTime.textContent = syncTextCompact;
     const clMeta = document.getElementById('changelog-sync-meta');
-    if (clMeta) clMeta.textContent = `最近 Actions 归档：${syncTextWithTz}（共 ${merged.length} 条记录）`;
+    if (clMeta) clMeta.textContent = `最近 Actions 归档：${syncTextWithTz}（共 ${new Intl.NumberFormat('zh-CN').format(merged.length)} 条记录）`;
   }
 
   let searchQuery = '';
@@ -1252,7 +1300,7 @@
         ? `<div class="change-accordion${defaultExpanded ? ' is-open' : ''}" id="release-accordion-${idx}"${defaultExpanded ? '' : ' inert'}><div class="change-accordion-inner"><ul class="change-list" id="release-changes-${idx}">${changesHtml}</ul></div></div>`
         : '';
       const changesToggle = changeItems.length
-        ? `<button class="changes-toggle" type="button" aria-expanded="${defaultExpanded}" aria-controls="release-accordion-${idx}" data-count="${changeItems.length}">${defaultExpanded ? '收起变更日志' : `查看全部 ${changeItems.length} 条变更`}</button>`
+        ? `<button class="changes-toggle" type="button" aria-expanded="${defaultExpanded}" aria-controls="release-accordion-${idx}" data-count="${changeItems.length}">${defaultExpanded ? '收起变更日志' : `查看全部 ${new Intl.NumberFormat('zh-CN').format(changeItems.length)} 条变更`}</button>`
         : '';
 
       return `
@@ -1335,7 +1383,7 @@
       }
       if (btnSide) {
         btnSide.disabled = loading;
-        btnSide.innerHTML = `${iconHtml}<span>${loading ? '正在查询 GitHub...' : '检查 GitHub 实时更新'}</span>`;
+        btnSide.innerHTML = `${iconHtml}<span>${loading ? '正在查询 GitHub…' : '检查 GitHub 实时更新'}</span>`;
       }
       if (btnTop) {
         btnTop.disabled = loading;
@@ -1366,7 +1414,7 @@
     }
 
     setLoading(true);
-    setLiveStatusPill('', '正在核对上游...');
+    setLiveStatusPill('', '正在核对上游…');
     try {
       const cutoffMs = Date.parse(BASE_DATA.baselineCutoffDate || '2026-12-08T00:00:00Z');
       const existingIds = new Set((BASE_DATA.releases || []).map(r => r.id));
@@ -1507,7 +1555,7 @@
       accordion.inert = !open;
     }
     const count = Number(button.dataset.count) || (accordion ? accordion.querySelectorAll('.change-list > li').length : 0);
-    button.textContent = open ? '收起变更日志' : `查看全部 ${count} 条变更`;
+    button.textContent = open ? '收起变更日志' : `查看全部 ${new Intl.NumberFormat('zh-CN').format(count)} 条变更`;
   });
 
   // Search filter controls

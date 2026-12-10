@@ -105,13 +105,20 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
+/* L12: a keyboard-focused control scrolls clear of the sticky topbar.
+   Section anchors are excluded: their 76px landing already comes from
+   scroll-padding-top above, and adding scroll-margin there would stack
+   the two offsets. */
+button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]) { scroll-margin-top: 76px; }
 body {
   margin: 0;
   font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.75;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(234, 88, 12, 0.18);
   -webkit-font-smoothing: antialiased;
 }
 body.overlay-open { overflow: hidden; }
@@ -227,6 +234,7 @@ html[data-theme="dark"] .compat-star.filled {
 .topbar {
   position: sticky;
   top: 4px;
+  padding-top: env(safe-area-inset-top, 0px);
   z-index: 145;
   background: var(--surface);
   border-bottom: 2px solid var(--border-strong);
@@ -505,6 +513,9 @@ html[data-theme="dark"] .mobile-menu-btn {
   max-width: 1360px;
   margin: 0 auto;
   padding: 22px 28px 72px;
+  padding-left: calc(28px + env(safe-area-inset-left, 0px));
+  padding-right: calc(28px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 1240px) and (max-width: 1580px) {
@@ -776,7 +787,6 @@ html[data-theme="dark"] .icon-btn.theme-toggle-btn:hover .ui-icon {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 700;
-  opacity: 0.78;
 }
 
 .sidebar-tools {
@@ -991,6 +1001,7 @@ html[data-theme="dark"] .hero-btn.primary:hover { background: var(--primary-hove
   font-size: 14.5px;
   line-height: 1.72;
   max-width: 1020px;
+  text-wrap: pretty;
 }
 
 /* Hero spec table (Direction A: the spec table is the hero's proof) */
@@ -1058,7 +1069,8 @@ html[data-theme="dark"] .hero-btn.primary:hover { background: var(--primary-hove
   color: var(--text);
   font-size: 11px;
   font-weight: 600;
-  padding: 1px 6px;
+  min-height: 24px;
+  padding: 3px 8px;
   cursor: pointer;
 }
 .spec-copy:hover { background: var(--surface-hover); }
@@ -1170,7 +1182,13 @@ html[data-theme="dark"] .hero-btn.primary:hover { background: var(--primary-hove
   line-height: 1;
   cursor: pointer;
   opacity: 0.7;
-  padding: 2px 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 .live-banner-close:hover { opacity: 1; }
 
@@ -1454,6 +1472,7 @@ html[data-theme="dark"] .journey-step.is-current .journey-step-num {
 .card p {
   margin-bottom: 12px;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 .card ul, .card ol {
   padding-left: 22px;
@@ -2240,8 +2259,8 @@ code {
   right: 6px;
   top: 50%;
   transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -2729,6 +2748,7 @@ html[data-theme="dark"] .coffee-qr-box {
   width: min(460px, 100%);
   max-height: 94vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--surface);
   border: 2px solid var(--border-strong);
   border-radius: 0;
@@ -3098,6 +3118,10 @@ html[data-theme="dark"] .back-to-top:hover {
   .topbar-inner { padding: 8px 14px; }
   .topbar-meta, .topbar-sync-btn, .topbar-coffee { display: none; }
 
+  /* M4: 44px touch targets extend to tablets (601–900px), not just phones. */
+  .seg-btn, .tab-btn, .unit-pill, .filter-btn, .changes-toggle, .checklist-reset-btn, .config-reset-btn, .config-mode-toggle { min-height: 44px; }
+  .topbar-btn { width: 40px; height: 40px; }
+
   .config-grid, .branch-grid, .route-grid {
     grid-template-columns: 1fr;
   }
@@ -3199,8 +3223,8 @@ html[data-theme="dark"] .back-to-top:hover {
 
   .card { padding: 18px 15px; }
   .code-box { font-size: 12.5px; padding-left: 12px; }
-  .seg-btn, .tab-btn, .unit-pill, .filter-btn, .changes-toggle, .checklist-reset-btn, .config-reset-btn, .config-mode-toggle { min-height: 44px; }
   .icon-btn { min-width: 36px; height: 36px; }
+
   .search-kbd { display: none; }
   .back-to-top {
     right: 12px;

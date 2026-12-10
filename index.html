@@ -36,7 +36,7 @@
         <span class="topbar-meta">
           <span id="topbar-checklist-stat">准备 0/5</span>
           <span class="topbar-meta-sep" aria-hidden="true">·</span>
-          <span title="北京时间 (UTC+8)">归档 <span id="topbar-sync-time">加载中...</span></span>
+          <span title="北京时间 (UTC+8)">归档 <span id="topbar-sync-time">加载中…</span></span>
         </span>
       </div>
       <div class="topbar-right">
@@ -102,7 +102,7 @@
       <button class="sidebar-action-link" id="btn-lang-toggle-sidebar" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文">简 → 繁</button>
 
       <div class="sidebar-sync">
-        <div>归档时间：<span id="sidebar-sync-time">加载中...</span></div>
+        <div>归档时间：<span id="sidebar-sync-time">加载中…</span></div>
         <button class="btn-sync-sm" id="btn-live-sidebar" type="button"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>检查 GitHub 实时更新</span></button>
       </div>
     </div>
@@ -115,7 +115,7 @@
       <section class="hero">
         <div class="hero-top">
           <div class="hero-badges">
-            <span class="hero-badge" id="hero-latest-badge">同步 valinet v2026.12.09.17-4355f6bc &amp; JayJay3071 v2026.12.08</span>
+            <span class="hero-badge" id="hero-latest-badge" translate="no">同步 valinet v2026.12.09.17-4355f6bc &amp; JayJay3071 v2026.12.08</span>
             <span class="live-pill" id="live-status-pill" aria-live="polite">本地归档已就绪</span>
           </div>
           <div class="hero-actions">
@@ -135,16 +135,16 @@
         </dl>
 
         <div class="hero-specs">
-          <span class="spec-pill" id="hero-latest-pill">最新推荐：valinet v2026.12.09.17-4355f6bc</span>
+          <span class="spec-pill" id="hero-latest-pill" translate="no">最新推荐：valinet v2026.12.09.17-4355f6bc</span>
           <span class="spec-pill">适用主机：原厂 NBT（NEXT 地图）</span>
-          <span class="spec-pill"><span class="spec-label">默认 IP：</span><code>169.254.199.99</code> <button class="spec-copy" type="button" data-copy="169.254.199.99">复制</button></span>
-          <span class="spec-pill"><span class="spec-label">默认密码：</span><code>ts&amp;SK412</code> <button class="spec-copy" type="button" data-copy="ts&SK412">复制</button></span>
+          <span class="spec-pill"><span class="spec-label">默认 IP：</span><code translate="no">169.254.199.99</code> <button class="spec-copy" type="button" data-copy="169.254.199.99">复制</button></span>
+          <span class="spec-pill"><span class="spec-label">默认密码：</span><code translate="no">ts&amp;SK412</code> <button class="spec-copy" type="button" data-copy="ts&SK412">复制</button></span>
         </div>
 
         <!-- Instant Download Bar (Updated dynamically from releases-data.js / Live API) -->
         <div class="quick-dl-bar" id="hero-quick-dl">
           <div class="quick-dl-info">
-            <span class="quick-dl-title" id="quick-dl-title">推荐下载：valinet v2026.12.09.17-4355f6bc（内置一键安装器）</span>
+            <span class="quick-dl-title" id="quick-dl-title" translate="no">推荐下载：valinet v2026.12.09.17-4355f6bc（内置一键安装器）</span>
             <span class="quick-dl-sub" id="quick-dl-sub">支持 A/B 双槽位回滚与 U 盘救砖 · 全部安装包与补丁统一走 Cloudflare 中转加速下载</span>
           </div>
           <div class="quick-dl-links" id="quick-dl-links">
@@ -173,7 +173,7 @@
           </div>
           <div class="tip-item">
             <h3>变砖了怎么办</h3>
-            <p>最坏情况也只影响车机本身（黑屏、进不了菜单），不影响发动机、转向、刹车，车照常能开。valinet 12.08.15+ 有 A/B 双槽位回滚与 U 盘 <code>disable_aacp.txt</code> 免电脑救砖，大多数情况能自己恢复；极端情况下才需要拆机修复或更换主机。红线只有三条：别断电、别混用 EVO / MGU 工具、别在 SSH 里跑 <code>/sbin/shutdown</code>（详见第 01 节）。</p>
+            <p>最坏情况也只影响车机本身（黑屏、进不了菜单），不影响发动机、转向、刹车，车照常能开。valinet 12.08.15+ 有 A/B 双槽位回滚与 U 盘 <code translate="no">disable_aacp.txt</code> 免电脑救砖，大多数情况能自己恢复；极端情况下才需要拆机修复或更换主机。红线只有三条：别断电、别混用 EVO / MGU 工具、别在 SSH 里跑 <code translate="no">/sbin/shutdown</code>（详见第 01 节）。</p>
           </div>
         </div>
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">术语小注：<strong>ENET 线</strong>是宝马诊断网线，接 OBD 口与电脑网口；<strong>SSH</strong>是远程登录车机的通道，开通一次即可；<strong>VIN</strong>是车架号，激活码绑定它；<strong>A/B 槽位</strong>是新旧两个版本并存，出问题一键切回旧版。</p>
@@ -235,7 +235,7 @@
 
         <figure class="tool-screenshot">
           <img src="assets/demo-nbt-version-next.jpg" width="1179" height="663" alt="导航版本页实拍：显示 Road Map NORTH AMERICA Next 与主机型号 NBT_O16255A" loading="lazy" decoding="async">
-          <figcaption>实拍示例：导航版本页显示 <code>Road Map … Next</code> 与主机型号 <code>NBT_O16255A</code>，即原厂 NBT。车机界面语言因车而异，关键看 <strong>Next</strong> 字样。</figcaption>
+          <figcaption>实拍示例：导航版本页显示 <code translate="no">Road Map … Next</code> 与主机型号 <code translate="no">NBT_O16255A</code>，即原厂 NBT。车机界面语言因车而异，关键看 <strong>Next</strong> 字样。</figcaption>
         </figure>
 
         <div class="unit-checker">
@@ -263,22 +263,22 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><code>Road Map ... NEXT</code></td>
+                    <td><code translate="no">Road Map ... NEXT</code></td>
                     <td><strong>原厂 NBT（HU_NBT，2013–2016 F 系）</strong></td>
                     <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>支持（唯一适用型号）</span></td>
                   </tr>
                   <tr>
-                    <td><code>ROUTE</code></td>
+                    <td><code translate="no">ROUTE</code></td>
                     <td>EntryNav（简配/小屏主机）</td>
                     <td><span class="status-pill status-no"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>不支持</span></td>
                   </tr>
                   <tr>
-                    <td><code>EVO</code> / <code>WAY</code></td>
+                    <td><code translate="no">EVO</code> / <code translate="no">WAY</code></td>
                     <td>NBT EVO（ID4/ID5/ID6）/ EntryNav2</td>
                     <td><span class="status-pill status-no"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>不支持（EVO 原厂可直接激活 CarPlay）</span></td>
                   </tr>
                   <tr>
-                    <td><code>PREMIUM</code> / <code>MOVE</code> / <code>MOTION</code></td>
+                    <td><code translate="no">PREMIUM</code> / <code translate="no">MOVE</code> / <code translate="no">MOTION</code></td>
                     <td>早期 CIC / Champ2 主机</td>
                     <td><span class="status-pill status-no"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>不支持</span></td>
                   </tr>
@@ -305,67 +305,67 @@
                 <tbody>
                   <tr>
                     <td><strong>1 系</strong></td>
-                    <td><code>F20 / F21</code></td>
+                    <td><code translate="no">F20 / F21</code></td>
                     <td>约 2013–2016</td>
                     <td>2013 年前为 CIC；2017 年后多为 NBT Evo</td>
                   </tr>
                   <tr>
                     <td><strong>2 系</strong></td>
-                    <td><code>F22 / F23</code></td>
+                    <td><code translate="no">F22 / F23</code></td>
                     <td>约 2014–2016</td>
                     <td>2017 年后多为 NBT Evo</td>
                   </tr>
                   <tr>
                     <td><strong>3 系</strong></td>
-                    <td><code>F30 / F31 / F34</code></td>
+                    <td><code translate="no">F30 / F31 / F34</code></td>
                     <td>约 2013–2016</td>
                     <td>2013 年前为 CIC；2016 年改款后多为 NBT Evo；F30 为上游实测车型</td>
                   </tr>
                   <tr>
                     <td><strong>4 系</strong></td>
-                    <td><code>F32 / F33 / F36</code></td>
+                    <td><code translate="no">F32 / F33 / F36</code></td>
                     <td>约 2013–2016</td>
                     <td>2017 年后多为 NBT Evo</td>
                   </tr>
                   <tr>
                     <td><strong>5 系</strong></td>
-                    <td><code>F10 / F11 / F07</code></td>
+                    <td><code translate="no">F10 / F11 / F07</code></td>
                     <td>约 2013–2017</td>
                     <td>2013 年前为 CIC；F07（2014 款）为上游实测车型</td>
                   </tr>
                   <tr>
                     <td><strong>6 系</strong></td>
-                    <td><code>F06 / F12 / F13</code></td>
+                    <td><code translate="no">F06 / F12 / F13</code></td>
                     <td>约 2013–2017</td>
                     <td>2013 年前为 CIC</td>
                   </tr>
                   <tr>
                     <td><strong>7 系</strong></td>
-                    <td><code>F01 / F02</code></td>
+                    <td><code translate="no">F01 / F02</code></td>
                     <td>约 2013–2015</td>
                     <td>2013 年前为 CIC</td>
                   </tr>
                   <tr>
                     <td><strong>X3</strong></td>
-                    <td><code>F25</code></td>
+                    <td><code translate="no">F25</code></td>
                     <td>约 2014–2017</td>
                     <td>改款前为 CIC</td>
                   </tr>
                   <tr>
                     <td><strong>X4</strong></td>
-                    <td><code>F26</code></td>
+                    <td><code translate="no">F26</code></td>
                     <td>约 2014–2018</td>
                     <td>全系以 NBT 为主</td>
                   </tr>
                   <tr>
                     <td><strong>X5</strong></td>
-                    <td><code>F15</code></td>
+                    <td><code translate="no">F15</code></td>
                     <td>约 2013–2016</td>
                     <td>2017 年后部分为 NBT Evo</td>
                   </tr>
                   <tr>
                     <td><strong>X6</strong></td>
-                    <td><code>F16</code></td>
+                    <td><code translate="no">F16</code></td>
                     <td>约 2014–2016</td>
                     <td>2017 年后部分为 NBT Evo</td>
                   </tr>
@@ -377,21 +377,21 @@
         </details>
 
         <h3>第二步：分支选型（valinet 主线 vs JayJay3071）</h3>
-        <p>随着 <code>valinet</code> 在 <strong>2026.12.08.15</strong> 正式自带 Windows <code>.exe</code> / Python 一键安装器并上线 A/B 双槽位架构，两大主力分支核心差异如下：</p>
+        <p>随着 <code translate="no">valinet</code> 在 <strong>2026.12.08.15</strong> 正式自带 Windows <code translate="no">.exe</code> / Python 一键安装器并上线 A/B 双槽位架构，两大主力分支核心差异如下：</p>
 
         <div class="branch-grid" id="branch-cards">
           <article class="branch-card recommended is-selected" data-branch-card="valinet" role="button" tabindex="0" aria-pressed="true" title="点击切换目标分支为 valinet 主线">
             <div class="branch-head">
               <div class="branch-name">valinet/nbt-android-auto</div>
               <div class="branch-ver-row">
-                <code id="table-valinet-ver">v2026.12.09.17-4355f6bc</code>
+                <code translate="no" id="table-valinet-ver">v2026.12.09.17-4355f6bc</code>
                 <span class="status-pill status-ok">最新旗舰 · 首推</span>
               </div>
             </div>
             <ul class="branch-kv">
-              <li><strong>菜单位置：</strong><strong>多媒体 → CarPlay / Android Auto</strong>（任意界面长按 <code>BACK</code> 呼出）</li>
-              <li><strong>核心架构：</strong>自带一键安装器与 <code>Reboot head unit</code>；<strong>A/B 双槽位无缝回滚</strong> + <strong>U 盘放 <code>disable_aacp.txt</code> 免电脑救砖</strong></li>
-              <li><strong>音画升级：</strong><code>-24..+24 dB</code> 音频增益与响度最大化、CarPlay 夜间模式、修好通话/铃声失真、根治切歌爆音、修复 PDC 倒车返回、保留原车 Music Collection</li>
+              <li><strong>菜单位置：</strong><strong>多媒体 → CarPlay / Android Auto</strong>（任意界面长按 <code translate="no">BACK</code> 呼出）</li>
+              <li><strong>核心架构：</strong>自带一键安装器与 <code translate="no">Reboot head unit</code>；<strong>A/B 双槽位无缝回滚</strong> + <strong>U 盘放 <code translate="no">disable_aacp.txt</code> 免电脑救砖</strong></li>
+              <li><strong>音画升级：</strong><code translate="no">-24..+24 dB</code> 音频增益与响度最大化、CarPlay 夜间模式、修好通话/铃声失真、根治切歌爆音、修复 PDC 倒车返回、保留原车 Music Collection</li>
               <li><strong>推荐人群：</strong>绝大多数新装与升级车主首选</li>
             </ul>
           </article>
@@ -400,19 +400,19 @@
             <div class="branch-head">
               <div class="branch-name">JayJay3071/nbt-android-auto</div>
               <div class="branch-ver-row">
-                <code id="table-jayjay-ver">v2026.12.08</code>
+                <code translate="no" id="table-jayjay-ver">v2026.12.08</code>
                 <span class="status-pill status-exp">稳定整合 · Pre-release</span>
               </div>
             </div>
             <ul class="branch-kv">
               <li><strong>菜单位置：</strong><strong>ConnectedDrive → CarPlay / Android Auto</strong></li>
-              <li><strong>底层基准：</strong>基于 <code>valinet 2026.12.04.13</code> 合并免蓝牙 USB 音源与原车麦通话</li>
+              <li><strong>底层基准：</strong>基于 <code translate="no">valinet 2026.12.04.13</code> 合并免蓝牙 USB 音源与原车麦通话</li>
               <li><strong>独有亮点：</strong><strong>仪表盘苹果地图环岛/车道引导</strong>、<strong>中控收音机物理切歌键</strong>、通话滚轮调回挂断页、“3 分钟连启 3 次自动禁用”保护</li>
               <li><strong>推荐人群：</strong>已装该分支且重度依赖仪表盘导航引导的车主</li>
             </ul>
           </article>
         </div>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">注：早期针对 <code>12.04.13</code> 修复倒车影像崩溃的衍生分支 <code>Kammelleon/NBT-CarPlay</code> 现已被 <code>valinet 12.08.15+</code> 覆盖；如遇极少数兼容问题，可在 <a href="#links">第 08 节</a> 查看其备用仓库链接。</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">注：早期针对 <code translate="no">12.04.13</code> 修复倒车影像崩溃的衍生分支 <code translate="no">Kammelleon/NBT-CarPlay</code> 现已被 <code translate="no">valinet 12.08.15+</code> 覆盖；如遇极少数兼容问题，可在 <a href="#links">第 08 节</a> 查看其备用仓库链接。</p>
 
         <div class="checklist-head">
           <h3>第三步：动手前准备清单 <span id="checklist-progress" class="status-pill status-exp" aria-live="polite">0 / 5 完成</span></h3>
@@ -425,15 +425,15 @@
           <li><input type="checkbox" id="c1" aria-labelledby="c1-label"><span id="c1-label"><strong>已核对 NEXT 地图</strong>：确认为原厂 NBT 主机，非 ROUTE / EVO / CIC。</span></li>
           <li><input type="checkbox" id="c2" aria-labelledby="c2-label"><span id="c2-label"><strong>电脑与 ENET 线</strong>：Windows/macOS 笔记本 + ENET 线（无网口配 USB 转网口）；也可用安卓手机 + Type-C 转网口跑 Python 版。</span></li>
           <li><input type="checkbox" id="c3" aria-labelledby="c3-label"><span id="c3-label"><strong>iPhone 数据线</strong>：支持数据传输的苹果数据线，接中央扶手箱原车 USB 口。</span></li>
-          <li><input type="checkbox" id="c4" aria-labelledby="c4-label"><span id="c4-label"><strong>FAT32 空白 U 盘</strong>：首次走补丁开 SSH，或后续存放 <code>disable_aacp.txt</code> 应急禁用使用（建议 32GB 及以下）。</span></li>
+          <li><input type="checkbox" id="c4" aria-labelledby="c4-label"><span id="c4-label"><strong>FAT32 空白 U 盘</strong>：首次走补丁开 SSH，或后续存放 <code translate="no">disable_aacp.txt</code> 应急禁用使用（建议 32GB 及以下）。</span></li>
           <li><input type="checkbox" id="c5" aria-labelledby="c5-label"><span id="c5-label"><strong>全程稳定供电</strong>：解锁、安装、卸载与重启期间保持通电（建议怠速着车或外接稳压电源）。</span></li>
         </ul>
 
         <div class="callout callout-danger">
           <span class="callout-title">三条绝对安全红线（防变砖）</span>
           <ol style="margin-bottom:0;">
-            <li><strong>严禁手动运行关机命令</strong>：切勿在 SSH 终端内执行 <code>/sbin/shutdown</code>，已有案例导致主机黑屏无法开机，只能断开电瓶负极恢复。重启主机务必点击安装器的 <strong>Reboot head unit / Restart NBT</strong> 或车机内 <strong>Advanced → Reboot</strong>。</li>
-            <li><strong>严禁混用 EVO / MGU 解锁工具</strong>：绝对不要将针对 NBT EVO 或 iDrive 7/8 (MGU) 的开源 SSH 工具（如 <code>nbt-evo-ssh-unlocker</code>、<code>idrive7-8-ssh-root</code>）用于原厂 NBT，不匹配的引导文件会导致变砖。</li>
+            <li><strong>严禁手动运行关机命令</strong>：切勿在 SSH 终端内执行 <code translate="no">/sbin/shutdown</code>，已有案例导致主机黑屏无法开机，只能断开电瓶负极恢复。重启主机务必点击安装器的 <strong>Reboot head unit / Restart NBT</strong> 或车机内 <strong>Advanced → Reboot</strong>。</li>
+            <li><strong>严禁混用 EVO / MGU 解锁工具</strong>：绝对不要将针对 NBT EVO 或 iDrive 7/8 (MGU) 的开源 SSH 工具（如 <code translate="no">nbt-evo-ssh-unlocker</code>、<code translate="no">idrive7-8-ssh-root</code>）用于原厂 NBT，不匹配的引导文件会导致变砖。</li>
             <li><strong>切勿中途断电或反复强刷不兼容补丁</strong>：刷写 SSH 补丁与推送 CarPlay 期间严禁熄火断电、拔线；如 U 盘开 SSH 补丁明确提示不兼容，不要反复强刷。</li>
           </ol>
         </div>
@@ -455,7 +455,7 @@
           </div>
           <div class="route-card update-major" data-route-card="major" role="button" tabindex="0" aria-pressed="false" title="点击切换路线：跨代 / 跨分支升级">
             <h3><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>场景三：跨代 / 跨分支升级（必须先卸再装）</span></h3>
-            <p class="route-flow">从 <code>JayJay3071</code> 或 <code>valinet ≤12.04.13</code> 升至 <code>valinet 12.08.15+</code>：先 <strong>Uninstall</strong> → <strong>重启 NBT</strong> → 安装新版 → <strong>再次重启</strong></p>
+            <p class="route-flow">从 <code translate="no">JayJay3071</code> 或 <code translate="no">valinet ≤12.04.13</code> 升至 <code translate="no">valinet 12.08.15+</code>：先 <strong>Uninstall</strong> → <strong>重启 NBT</strong> → 安装新版 → <strong>再次重启</strong></p>
           </div>
         </div>
 
@@ -482,7 +482,7 @@
                   <tr>
                     <td><strong>是否需要先卸载旧版</strong></td>
                     <td><span class="cell-status cell-no"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>不需要</span></span></td>
-                    <td><span class="cell-status cell-no"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>不需要（<code>valinet 12.08.15+</code> 自动走 A/B 双槽位交替升级）</span></span></td>
+                    <td><span class="cell-status cell-no"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>不需要（<code translate="no">valinet 12.08.15+</code> 自动走 A/B 双槽位交替升级）</span></span></td>
                     <td><span class="cell-status cell-ok"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span><strong>必须先卸载并重启</strong>（避免 ConnectedDrive 旧插件与 Multimedia 新接管冲突）</span></span></td>
                   </tr>
                   <tr>
@@ -493,9 +493,9 @@
                   </tr>
                   <tr>
                     <td><strong>菜单入口位置</strong></td>
-                    <td><code>valinet 12.08.15+</code> 在 <strong>多媒体</strong>（长按 <code>BACK</code> 也可进）</td>
-                    <td>保持原位置；<code>valinet</code> 可在 <code>Settings → About</code> 切换 A/B 槽位</td>
-                    <td><code>valinet 12.08.15+</code> 回归 <strong>多媒体</strong>；<code>JayJay 12.08</code> 在 <strong>ConnectedDrive</strong></td>
+                    <td><code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体</strong>（长按 <code translate="no">BACK</code> 也可进）</td>
+                    <td>保持原位置；<code translate="no">valinet</code> 可在 <code translate="no">Settings → About</code> 切换 A/B 槽位</td>
+                    <td><code translate="no">valinet 12.08.15+</code> 回归 <strong>多媒体</strong>；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive</strong></td>
                   </tr>
                   <tr>
                     <td><strong>iPhone 重新信任与音频</strong></td>
@@ -523,7 +523,7 @@
         </div>
 
         <div class="section-body" id="ssh-unlock-body">
-          <p>原厂 NBT 默认关闭 SSH。首次安装前选择一种可用方式：FeatureInstaller 通常开启 <code>22</code> 端口；U 盘 BIN 补丁先测试 <code>31</code> 端口。切换下方标签会自动联动第 04 节的验证命令。</p>
+          <p>原厂 NBT 默认关闭 SSH。首次安装前选择一种可用方式：FeatureInstaller 通常开启 <code translate="no">22</code> 端口；U 盘 BIN 补丁先测试 <code translate="no">31</code> 端口。切换下方标签会自动联动第 04 节的验证命令。</p>
 
           <div class="table-wrap">
             <table>
@@ -539,21 +539,21 @@
               <tbody>
                 <tr>
                   <td><strong>方法一：FeatureInstaller</strong></td>
-                  <td><code>22</code></td>
+                  <td><code translate="no">22</code></td>
                   <td>需购激活码</td>
                   <td><span class="compat-rating" aria-label="5/5 兼容性 最高"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>最高</span></span></td>
                   <td>开发者实测方案，最稳妥，需 Windows 联网并绑定车架号 VIN。</td>
                 </tr>
                 <tr>
                   <td><strong>方法二：社区 UPD01234.bin</strong></td>
-                  <td><code>31</code>（临时 SSH）</td>
+                  <td><code translate="no">31</code>（临时 SSH）</td>
                   <td>免费</td>
                   <td><span class="compat-rating" aria-label="3/5 兼容性 中等"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>中等</span></span></td>
                   <td>无需运行电脑端软件，直接 U 盘升级口测试；较新固件可能已封堵。</td>
                 </tr>
                 <tr>
                   <td><strong>方法三：HU Tool 2.6（UPD12345.bin）</strong></td>
-                  <td><code>31</code> 初始；可选转为 <code>22</code></td>
+                  <td><code translate="no">31</code> 初始；可选转为 <code translate="no">22</code></td>
                   <td>网络流传版</td>
                   <td><span class="compat-rating" aria-label="4/5 兼容性 较高"><span class="compat-stars" aria-hidden="true"><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star filled" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="compat-star empty" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>较高</span></span></td>
                   <td>需输入主机内部 VIN 生成补丁；先尝试 31 端口，22 端口为社区报告的可选后续设置。</td>
@@ -566,16 +566,16 @@
             <span class="callout-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>不知道选哪种？推荐尝试顺序</span></span>
             <ul style="margin-bottom:0;">
               <li><strong>想零成本先试水</strong>：优先试 <strong>方法二（UPD01234.bin）</strong>——它是社区做好的通用静态文件，不用在电脑运行任何第三方程序，最安全省事；能直接通 31 端口就足够完成 CarPlay 安装。</li>
-              <li><strong>方法二报“不兼容”或主机为拆车加装件</strong>：再改用 <strong>方法三（HU Tool 2.6）</strong>，按主机内部真实 VIN 现算生成绑定 VIN 的 <code>UPD12345.bin</code>（注意在虚拟机/隔离环境运行生成器）。</li>
-              <li><strong>追求一步到位省心</strong>：直接走 <strong>方法一（FeatureInstaller）</strong>，固件通吃且直接开永久 <code>22</code> 端口。</li>
+              <li><strong>方法二报“不兼容”或主机为拆车加装件</strong>：再改用 <strong>方法三（HU Tool 2.6）</strong>，按主机内部真实 VIN 现算生成绑定 VIN 的 <code translate="no">UPD12345.bin</code>（注意在虚拟机/隔离环境运行生成器）。</li>
+              <li><strong>追求一步到位省心</strong>：直接走 <strong>方法一（FeatureInstaller）</strong>，固件通吃且直接开永久 <code translate="no">22</code> 端口。</li>
             </ul>
           </div>
 
           <div class="tab-group" id="ssh-tabs">
             <div class="tabs" role="tablist">
-              <button class="tab-btn active" data-tab="tab-fi" data-sync-port="22">方法一：FeatureInstaller（22 端口）</button>
-              <button class="tab-btn" data-tab="tab-upd" data-sync-port="31">方法二：UPD01234.bin（31 端口）</button>
-              <button class="tab-btn" data-tab="tab-hutool" data-sync-port="31">方法三：HU Tool 2.6（31 → 22）</button>
+              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-fi" data-sync-port="22">方法一：FeatureInstaller（22 端口）</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-upd" data-sync-port="31">方法二：UPD01234.bin（31 端口）</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-hutool" data-sync-port="31">方法三：HU Tool 2.6（31 → 22）</button>
             </div>
 
             <div id="tab-fi" class="tab-panel active">
@@ -583,7 +583,7 @@
               <ol class="steps">
                 <li>
                   <span class="step-title">购买激活码并连接车辆</span>
-                  向宝马编码服务商提供车架号（VIN），购买绑定本车的 <strong>NBT Open SSH</strong> 激活码（格式 <code>XXXXX-XXXXX</code>）。车辆点火通电，用 ENET 线连接 OBD 口与 Windows 电脑，并确保电脑连上手机热点或 Wi-Fi 保持联网。
+                  向宝马编码服务商提供车架号（VIN），购买绑定本车的 <strong>NBT Open SSH</strong> 激活码（格式 <code translate="no">XXXXX-XXXXX</code>）。车辆点火通电，用 ENET 线连接 OBD 口与 Windows 电脑，并确保电脑连上手机热点或 Wi-Fi 保持联网。
                   <div class="step-verify">验证：有线网卡显示已连接，FeatureInstaller 正常打开无网络报错。</div>
                 </li>
                 <li>
@@ -604,12 +604,12 @@
               <ol class="steps">
                 <li>
                   <span class="step-title">准备 FAT32 格式空白 U 盘</span>
-                  将空白 U 盘（建议 32GB 及以下）格式化为 <code>FAT32</code>，确保根目录无其他官方蓝牙升级包（如 <code>UPD05074.bin</code>）。
+                  将空白 U 盘（建议 32GB 及以下）格式化为 <code translate="no">FAT32</code>，确保根目录无其他官方蓝牙升级包（如 <code translate="no">UPD05074.bin</code>）。
                 </li>
                 <li>
                   <span class="step-title">下载并去掉 .txt 后缀</span>
-                  从 <a class="asset-link" data-relay-download href="/download/community/UPD01234.bin.txt"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 UPD01234.bin.txt</span><span class="relay-label">CF 中转</span></a> 获取补丁文件。在系统文件管理器开启“显示文件扩展名”，<strong>删除末尾的 <code>.txt</code></strong> 使其严格名为 <code>UPD01234.bin</code>，拷贝至 U 盘根目录。
-                  <div class="step-verify">验证：U 盘根目录只有 <code>UPD01234.bin</code>，绝非 <code>UPD01234.bin.txt</code>。</div>
+                  从 <a class="asset-link" data-relay-download href="/download/community/UPD01234.bin.txt"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 UPD01234.bin.txt</span><span class="relay-label">CF 中转</span></a> 获取补丁文件。在系统文件管理器开启“显示文件扩展名”，<strong>删除末尾的 <code translate="no">.txt</code></strong> 使其严格名为 <code translate="no">UPD01234.bin</code>，拷贝至 U 盘根目录。
+                  <div class="step-verify">验证：U 盘根目录只有 <code translate="no">UPD01234.bin</code>，绝非 <code translate="no">UPD01234.bin.txt</code>。</div>
                 </li>
                 <li>
                   <span class="step-title">在车机端触发软件更新</span>
@@ -628,16 +628,16 @@
               <div class="callout callout-warn">
                 <span class="callout-title">HU Tool 2.6 安全与核对提醒</span>
                 <ul style="margin-bottom:0;">
-                  <li>本页提供的是网络收集的 HU Tool 2.6 PRE 压缩包，<a href="https://autoprogs.ru/diagnostika-bmw-remont-elektroniki-231/generator-fsc-kodov-nbt-nbt-evo-cic-44909/" target="_blank" rel="noopener noreferrer">压缩包内 HUTOOL.txt 指向的论坛来源</a>不是宝马官方发布。文件标注为 <code>PRIVATE BETA PRE-RELEASE</code>，程序未签名且未经独立安全审计；下载和使用请自行判断风险。</li>
-                  <li><a class="asset-link" href="assets/downloads/HUTOOL2-PRE-network-archive.7z" download><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 HU Tool 2.6 PRE 网络收集包（7z）</span></a>　解压密码：<code>12345678</code>。SHA-256：<code style="overflow-wrap:anywhere">24C1FBF763CD241AB8A395AE8EC20EC5B52270FC4487382A828BB510D6ADB14A</code>（用于核对镜像完整性，不代表安全）。建议先在隔离虚拟机中检查，只在离线环境生成补丁；不要把包内其它文件刷入车机。</li>
-                  <li><strong>端口说明：</strong>NBT-SSH U 盘补丁的近期社区实车报告显示，完整休眠后先开放临时 <code>31</code> 端口；若需要长期 <code>22</code> 端口，还要执行下方可选设置。固件和主机状态不同，结果可能不同。</li>
+                  <li>本页提供的是网络收集的 HU Tool 2.6 PRE 压缩包，<a href="https://autoprogs.ru/diagnostika-bmw-remont-elektroniki-231/generator-fsc-kodov-nbt-nbt-evo-cic-44909/" target="_blank" rel="noopener noreferrer">压缩包内 HUTOOL.txt 指向的论坛来源</a>不是宝马官方发布。文件标注为 <code translate="no">PRIVATE BETA PRE-RELEASE</code>，程序未签名且未经独立安全审计；下载和使用请自行判断风险。</li>
+                  <li><a class="asset-link" href="assets/downloads/HUTOOL2-PRE-network-archive.7z" download><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 HU Tool 2.6 PRE 网络收集包（7z）</span></a>　解压密码：<code translate="no">12345678</code>。SHA-256：<code translate="no" style="overflow-wrap:anywhere">24C1FBF763CD241AB8A395AE8EC20EC5B52270FC4487382A828BB510D6ADB14A</code>（用于核对镜像完整性，不代表安全）。建议先在隔离虚拟机中检查，只在离线环境生成补丁；不要把包内其它文件刷入车机。</li>
+                  <li><strong>端口说明：</strong>NBT-SSH U 盘补丁的近期社区实车报告显示，完整休眠后先开放临时 <code translate="no">31</code> 端口；若需要长期 <code translate="no">22</code> 端口，还要执行下方可选设置。固件和主机状态不同，结果可能不同。</li>
                   <li><strong>核对主机内部 VIN：</strong>若 NBT 为后期加装拆车件，需填写主机内部真实存储的 VIN（或先用 E-Sys 写入本车 VIN），否则车机拒认。</li>
                 </ul>
               </div>
               <ol class="steps">
                 <li>
                   <span class="step-title">离线生成绑定 VIN 的补丁</span>
-                  在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，在 Patching 中选择 <strong>NBT - SSH</strong> 并生成补丁文件（<code>UPD12345.bin</code>）。
+                  在沙盒/虚拟机打开 HU Tool 2.6，填入 NBT 主机内部 7 位或 17 位 VIN，在 Patching 中选择 <strong>NBT - SSH</strong> 并生成补丁文件（<code translate="no">UPD12345.bin</code>）。
                   <figure class="tool-screenshot">
                     <img src="assets/hutool/patch-generator.png" width="513" height="266" alt="HU Tool 2.6 PRE 的 Patching 页面，补丁类型下拉列表包含 NBT - SSH" loading="lazy" decoding="async">
                     <figcaption>来自本地压缩包的 HU Tool 2.6 PRE 界面示例，展示补丁类型选择；截图不代表该程序或生成的补丁已验证兼容所有主机。</figcaption>
@@ -645,7 +645,7 @@
                 </li>
                 <li>
                   <span class="step-title">原名拷贝至 FAT32 U 盘根目录</span>
-                  保持 <code>UPD12345.bin</code> 原文件名不要改动（车机只认 <code>UPD+5位数字+.bin</code> 格式），直接放入空白 FAT32 U 盘根目录，勿与官网蓝牙升级包混放。
+                  保持 <code translate="no">UPD12345.bin</code> 原文件名不要改动（车机只认 <code translate="no">UPD+5位数字+.bin</code> 格式），直接放入空白 FAT32 U 盘根目录，勿与官网蓝牙升级包混放。
                 </li>
                 <li>
                   <span class="step-title">插扶手箱 USB 口触发自动重启</span>
@@ -658,7 +658,7 @@
                 <div class="disclosure-body">
                   <p style="margin-top:8px;">这一步来自一位 NBT 车主的单车实测记录，不是 HU Tool 的自动步骤，也未在所有固件上验证。若只需安装 CarPlay，可先使用 31 端口完成安装；不熟悉 NBT 命令时请跳过。</p>
                   <ol>
-                    <li>先按第 04 节通过 31 端口 SSH 登录，再依次进入车机诊断 shell 并输入：<code>sysetshell</code> → <code>connect</code> → <code>login Diagnose</code> → <code>setk SYS_DEBUG=0x01</code> → <code>store</code> → <code>exit</code>。</li>
+                    <li>先按第 04 节通过 31 端口 SSH 登录，再依次进入车机诊断 shell 并输入：<code translate="no">sysetshell</code> → <code translate="no">connect</code> → <code translate="no">login Diagnose</code> → <code translate="no">setk SYS_DEBUG=0x01</code> → <code translate="no">store</code> → <code translate="no">exit</code>。</li>
                     <li>退出后拔下 U 盘，让车辆完成一次完整休眠，再唤醒并测试 22 端口。若命令返回与预期不同，立即停止，不要继续尝试写入。</li>
                   </ol>
                   <p>参考：<a href="https://www.bimmerfest.com/threads/enable-ssh.1495527/" target="_blank" rel="noopener noreferrer">Bimmerfest：Enable SSH</a>；<a href="https://github.com/JayJay3071/nbt-android-auto/issues/91" target="_blank" rel="noopener noreferrer">JayJay3071/nbt-android-auto #91（单车端口报告）</a>。</p>
@@ -682,7 +682,7 @@
         </div>
 
         <div class="section-body" id="ssh-verify-body">
-          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code>169.254.x.x</code>（若连不上，手动设静态 IP <code>169.254.199.90</code>，掩码 <code>255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
+          <p>保持 ENET 线连接车辆 OBD 与电脑且车辆通电，确认电脑有线网卡自动获取到 <code translate="no">169.254.x.x</code>（若连不上，手动设静态 IP <code translate="no">169.254.199.90</code>，掩码 <code translate="no">255.255.0.0</code>，网关留空）。<strong>Windows 10/11 请打开“命令提示符（CMD）”或“PowerShell”，macOS / Linux 请打开“终端（Terminal）”</strong>，执行下方对应端口命令：</p>
 
           <div class="ssh-port-card highlighted" data-port-card="22" role="button" tabindex="0" aria-pressed="true">
             <div class="ssh-port-head">
@@ -690,14 +690,14 @@
               <span class="status-pill status-ok" data-port-tag="22">当前选用</span>
             </div>
             <div class="code-box">
-              <code>ssh root@169.254.199.99</code>
+              <code translate="no">ssh root@169.254.199.99</code>
               <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99">复制</button>
             </div>
             <details class="disclosure" style="margin:6px 0 0;">
               <summary>报错密钥/算法过旧不兼容？点此复制 QNX 6.5 兼容参数命令</summary>
               <div class="disclosure-body">
                 <div class="code-box" style="margin-top:8px;margin-bottom:0;">
-                  <code>ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1</code>
+                  <code translate="no">ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1</code>
                   <button class="copy-btn" type="button" data-copy="ssh root@169.254.199.99 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1">复制</button>
                 </div>
               </div>
@@ -710,14 +710,14 @@
               <span class="status-pill status-exp" data-port-tag="31" style="display:none;">当前选用</span>
             </div>
             <div class="code-box">
-              <code>ssh -p 31 root@169.254.199.99</code>
+              <code translate="no">ssh -p 31 root@169.254.199.99</code>
               <button class="copy-btn" type="button" data-copy="ssh -p 31 root@169.254.199.99">复制</button>
             </div>
             <details class="disclosure" style="margin:6px 0 0;">
               <summary>31 端口报错算法不兼容？点此复制 QNX 6.5 兼容参数命令</summary>
               <div class="disclosure-body">
                 <div class="code-box" style="margin-top:8px;margin-bottom:0;">
-                  <code>ssh -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1 root@169.254.199.99</code>
+                  <code translate="no">ssh -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1 root@169.254.199.99</code>
                   <button class="copy-btn" type="button" data-copy="ssh -p 31 -o HostKeyAlgorithms=+ssh-rsa,ssh-dss -m hmac-sha1 root@169.254.199.99">复制</button>
                 </div>
               </div>
@@ -725,14 +725,14 @@
           </div>
 
           <div class="cred-chip-bar">
-            <span><strong>登录密码：</strong>首次连接输入 <code>yes</code> 保存指纹，提示 password 时输入（屏幕不显示星号）：</span>
-            <code>ts&amp;SK412</code>
+            <span><strong>登录密码：</strong>首次连接输入 <code translate="no">yes</code> 保存指纹，提示 password 时输入（屏幕不显示星号）：</span>
+            <code translate="no">ts&amp;SK412</code>
             <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button>
           </div>
 
           <div class="callout callout-success" style="margin-bottom:0;">
             <span class="callout-title">连通标志</span>
-            终端出现 <code>#</code> 提示符且无报错，即说明 SSH 通道完全正常。输入 <code>exit</code> 退出终端后再打开安装器。
+            终端出现 <code translate="no">#</code> 提示符且无报错，即说明 SSH 通道完全正常。输入 <code translate="no">exit</code> 退出终端后再打开安装器。
           </div>
         </div>
       </section>
@@ -740,20 +740,20 @@
       <!-- Section 05: Install / Update CarPlay -->
       <section id="install" class="card">
         <h2><span class="step-badge">05</span> 推送安装或更新 CarPlay 主程序</h2>
-        <p>使用页顶快捷下载区（或 <a href="#changelog">第 10 节版本卡片</a>）获取对应安装包。<code>valinet 12.08.15+</code> 安装器在发送每条命令前都会做白名单安全校验，并支持 <code>--dry-run</code> 只读演练；新增的 <strong>Reboot head unit</strong> 按钮优先通过 SSH 调 <code>nbt_reset</code>，失败时自动降级走 ENET HSFZ 网关复位。</p>
+        <p>使用页顶快捷下载区（或 <a href="#changelog">第 10 节版本卡片</a>）获取对应安装包。<code translate="no">valinet 12.08.15+</code> 安装器在发送每条命令前都会做白名单安全校验，并支持 <code translate="no">--dry-run</code> 只读演练；新增的 <strong>Reboot head unit</strong> 按钮优先通过 SSH 调 <code translate="no">nbt_reset</code>，失败时自动降级走 ENET HSFZ 网关复位。</p>
 
         <details class="disclosure" id="unix-platform-disclosure">
           <summary>macOS / Linux / Win11 拦截 .exe / 安卓手机 Termux 运行 Python 版指南</summary>
           <div class="disclosure-body">
             <ul>
-              <li><strong>macOS / Linux / Win11 拦截 .exe</strong>：请先确认电脑已安装 <strong>Python 3</strong>，下载并解压 <code>NBT-AndroidAuto-Installer-*-python.zip</code>，在终端运行命令安装依赖并启动（<strong>必须锁定 <code>paramiko 3.x</code></strong>，4.0+ 不兼容 NBT 老旧 <code>ssh-rsa</code>）：</li>
+              <li><strong>macOS / Linux / Win11 拦截 .exe</strong>：请先确认电脑已安装 <strong>Python 3</strong>，下载并解压 <code translate="no">NBT-AndroidAuto-Installer-*-python.zip</code>，在终端运行命令安装依赖并启动（<strong>必须锁定 <code translate="no">paramiko 3.x</code></strong>，4.0+ 不兼容 NBT 老旧 <code translate="no">ssh-rsa</code>）：</li>
             </ul>
             <div class="code-box">
-              <code>pip3 install "paramiko&gt;=3.4,&lt;4" &amp;&amp; python3 nbt_aa_installer.py</code>
+              <code translate="no">pip3 install "paramiko&gt;=3.4,&lt;4" &amp;&amp; python3 nbt_aa_installer.py</code>
               <button class="copy-btn" type="button" data-copy='pip3 install "paramiko>=3.4,<4" && python3 nbt_aa_installer.py'>复制</button>
             </div>
             <ul>
-              <li><strong>无笔记本替代方案</strong>：可用<strong>安卓手机 + Type-C 转 RJ45 网口 + ENET 线</strong>，在 Termux 中先执行 <code>pkg install python openssh</code>，再运行上述 Python 版安装器。</li>
+              <li><strong>无笔记本替代方案</strong>：可用<strong>安卓手机 + Type-C 转 RJ45 网口 + ENET 线</strong>，在 Termux 中先执行 <code translate="no">pkg install python openssh</code>，再运行上述 Python 版安装器。</li>
             </ul>
           </div>
         </details>
@@ -762,17 +762,17 @@
           <summary>31 端口用户在安装器里怎么填？（含 .exe 写死 22 端口的解决办法）</summary>
           <div class="disclosure-body">
             <ul>
-              <li>若图形安装器带 Port 输入框，直接改为 <code>31</code>；若无独立端口栏可尝试 IP 填 <code>169.254.199.99:31</code>。</li>
-              <li>若 <code>.exe</code> 写死 22 端口，改用 Python 版安装器，在 <code>nbt_aa_installer.py</code> 中把 <code>port=22</code> 改为 <code>31</code> 后运行。</li>
+              <li>若图形安装器带 Port 输入框，直接改为 <code translate="no">31</code>；若无独立端口栏可尝试 IP 填 <code translate="no">169.254.199.99:31</code>。</li>
+              <li>若 <code translate="no">.exe</code> 写死 22 端口，改用 Python 版安装器，在 <code translate="no">nbt_aa_installer.py</code> 中把 <code translate="no">port=22</code> 改为 <code translate="no">31</code> 后运行。</li>
             </ul>
           </div>
         </details>
 
         <div class="tab-group" id="install-tabs">
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="inst-fresh" data-sync-mode="fresh"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>首次全新安装</span></button>
-            <button class="tab-btn" data-tab="inst-minor" data-sync-mode="minor"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>同架构常规更新（含 A/B 槽位）</span></button>
-            <button class="tab-btn" data-tab="inst-major" data-sync-mode="major"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>跨代 / 跨分支升级（先卸载再装）</span></button>
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="inst-fresh" data-sync-mode="fresh"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>首次全新安装</span></button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="inst-minor" data-sync-mode="minor"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>同架构常规更新（含 A/B 槽位）</span></button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="inst-major" data-sync-mode="major"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>跨代 / 跨分支升级（先卸载再装）</span></button>
           </div>
 
           <div id="inst-fresh" class="tab-panel active">
@@ -780,17 +780,17 @@
             <ol class="steps">
               <li>
                 <span class="step-title">连接 ENET 线并等待局域网握手</span>
-                ENET 线连接 OBD 与电脑，打开车辆点火开关让 NBT 完全进入主界面，等待约 30 秒让电脑获取 <code>169.254.x.x</code> 地址。
+                ENET 线连接 OBD 与电脑，打开车辆点火开关让 NBT 完全进入主界面，等待约 30 秒让电脑获取 <code translate="no">169.254.x.x</code> 地址。
               </li>
               <li>
                 <span class="step-title">填写 SSH 信息并执行安装</span>
-                打开安装器，填入 IP <code>169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）和密码 <code>ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button>，点击 <strong>Install / Update</strong>。
+                打开安装器，填入 IP <code translate="no">169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）和密码 <code translate="no">ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button>，点击 <strong>Install / Update</strong>。
                 <div class="step-verify">验证：日志完成文件推送与校验无报错（若提示车机日期早于 2020 年，需随后在 iDrive 中校准日期）。</div>
               </li>
               <li>
                 <span class="step-title">重启 NBT 主机使菜单生效（必须执行）</span>
                 点击安装器上的 <strong>Reboot head unit</strong>（或 <strong>Restart NBT</strong>）按钮重启主机（不重启不会出现菜单）。待黑屏并重新开机后，拔掉 ENET 线。
-                <div class="step-verify">验证：<code>valinet 12.08.15+</code> 进入 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可任意界面<strong>长按 BACK 键</strong>进入）；<code>JayJay 12.08</code> 进入 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。若找不到，请看第 07 节排查。</div>
+                <div class="step-verify">验证：<code translate="no">valinet 12.08.15+</code> 进入 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可任意界面<strong>长按 BACK 键</strong>进入）；<code translate="no">JayJay 12.08</code> 进入 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。若找不到，请看第 07 节排查。</div>
               </li>
               <li>
                 <span class="step-title">插入 iPhone 完成首次信任授权</span>
@@ -809,12 +809,12 @@
               </li>
               <li>
                 <span class="step-title">直接点击 Install / Update 推送新版</span>
-                填入 IP <code>169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、原有端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code>ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button>，点击 <strong>Install / Update</strong>。在 <code>valinet 12.08.15+</code> 的 A/B 双槽位架构下，新版会写入备用槽位并保留旧版槽位，方便日后一键回滚。
+                填入 IP <code translate="no">169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、原有端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code translate="no">ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button>，点击 <strong>Install / Update</strong>。在 <code translate="no">valinet 12.08.15+</code> 的 A/B 双槽位架构下，新版会写入备用槽位并保留旧版槽位，方便日后一键回滚。
                 <div class="step-verify">验证：日志提示写入完成且无报错。</div>
               </li>
               <li>
                 <span class="step-title">重启 NBT 主机切换至新槽位</span>
-                点击 <strong>Reboot head unit / Restart NBT</strong> 重启主机。开机后拔掉 ENET 线，可在车机 <code>Settings → About</code> 核对当前运行的槽位（Slot A / B）与版本号。
+                点击 <strong>Reboot head unit / Restart NBT</strong> 重启主机。开机后拔掉 ENET 线，可在车机 <code translate="no">Settings → About</code> 核对当前运行的槽位（Slot A / B）与版本号。
               </li>
             </ol>
           </div>
@@ -823,12 +823,12 @@
             <div class="print-panel-title">安装路线三：跨代 / 跨分支升级步骤（旧版 / JayJay ⇄ valinet 12.08.15+）</div>
             <div class="callout callout-warn">
               <span class="callout-title">为什么跨代或跨分支升级必须“先卸载 → 重启 → 再安装”？</span>
-              <code>valinet 12.08.15+</code> 引入了全新的 <strong>A/B 双槽位加载器</strong>并将菜单以“在线娱乐（Online Entertainment）”接管方式迁回 <strong>多媒体</strong>，与早期的 <code>≤2026.11.28</code>、<code>valinet 12.04.13</code> 及 <code>JayJay 12.08</code>（ConnectedDrive 插件架构）目录与插件机制不同。先彻底卸载旧版并重启，才能避免残留冲突。
+              <code translate="no">valinet 12.08.15+</code> 引入了全新的 <strong>A/B 双槽位加载器</strong>并将菜单以“在线娱乐（Online Entertainment）”接管方式迁回 <strong>多媒体</strong>，与早期的 <code translate="no">≤2026.11.28</code>、<code translate="no">valinet 12.04.13</code> 及 <code translate="no">JayJay 12.08</code>（ConnectedDrive 插件架构）目录与插件机制不同。先彻底卸载旧版并重启，才能避免残留冲突。
             </div>
             <ol class="steps">
               <li>
                 <span class="step-title">先执行卸载（Uninstall）</span>
-                无需重开 SSH。车辆通电并连好 ENET 线，用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP <code>169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code>ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button> 后，点击 <strong>Uninstall</strong> 清理旧版文件。
+                无需重开 SSH。车辆通电并连好 ENET 线，用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP <code translate="no">169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code translate="no">ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button> 后，点击 <strong>Uninstall</strong> 清理旧版文件。
                 <div class="step-verify">验证：日志提示旧版程序与插件清理完毕。</div>
               </li>
               <li>
@@ -837,11 +837,11 @@
               </li>
               <li>
                 <span class="step-title">用新版安装器点击 Install / Update</span>
-                确认主机完全开机且 ENET 仍保持连接后，打开目标新版安装器（如 <code>valinet 2026.12.08.16+</code> 或 <code>JayJay 12.08</code>），填入上述 IP、端口与密码后点击 <strong>Install / Update</strong> 写入全新版本。
+                确认主机完全开机且 ENET 仍保持连接后，打开目标新版安装器（如 <code translate="no">valinet 2026.12.08.16+</code> 或 <code translate="no">JayJay 12.08</code>），填入上述 IP、端口与密码后点击 <strong>Install / Update</strong> 写入全新版本。
               </li>
               <li>
                 <span class="step-title">第二次重启 NBT 主机并重新授权</span>
-                点击 <strong>Reboot head unit / Restart NBT</strong> 再次重启主机，拔下 ENET 线。进入对应新菜单（<code>valinet 12.08.15+</code> 在 <strong>多媒体</strong>；<code>JayJay 12.08</code> 在 <strong>ConnectedDrive</strong>），插上 iPhone 重新点击“信任”，并取消旧版（≤11.28）遗留的蓝牙仅音频设置。
+                点击 <strong>Reboot head unit / Restart NBT</strong> 再次重启主机，拔下 ENET 线。进入对应新菜单（<code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体</strong>；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive</strong>），插上 iPhone 重新点击“信任”，并取消旧版（≤11.28）遗留的蓝牙仅音频设置。
               </li>
             </ol>
           </div>
@@ -849,19 +849,34 @@
 
         <h3>装完常见问题速查</h3>
         <ul>
-          <li><strong>重启后找不到菜单：</strong>先确认主机已设码 <code>REMOTE_HMI=aktiv</code>（仍没有再加选装 <code>6NR</code> 重新设码，详见第 07 节）；再确认入口：valinet 在「多媒体」（任意界面长按 <code>BACK</code> 也可进），JayJay 在 ConnectedDrive。</li>
-          <li><strong>SSH 连不上 / 密码错误：</strong>检查 ENET 线插紧、车辆通电、电脑拿到 <code>169.254.x.x</code> 地址；IP 填 <code>169.254.199.99</code>，端口与你开 SSH 的方法对应（22 或 31）；密码 <code>ts&amp;SK412</code>；报密钥算法过旧按第 04 节加 <code>-o</code> 参数。</li>
-          <li><strong>安装器连接超时：</strong>先按第 04 节验证端口确实通了；31 端口用户注意：部分 <code>.exe</code> 写死 22 端口，改用 Python 版安装器（见本节 macOS / Linux 说明）。</li>
+          <li><strong>重启后找不到菜单：</strong>先确认主机已设码 <code translate="no">REMOTE_HMI=aktiv</code>（仍没有再加选装 <code translate="no">6NR</code> 重新设码，详见第 07 节）；再确认入口：valinet 在「多媒体」（任意界面长按 <code translate="no">BACK</code> 也可进），JayJay 在 ConnectedDrive。</li>
+          <li><strong>SSH 连不上 / 密码错误：</strong>检查 ENET 线插紧、车辆通电、电脑拿到 <code translate="no">169.254.x.x</code> 地址；IP 填 <code translate="no">169.254.199.99</code>，端口与你开 SSH 的方法对应（22 或 31）；密码 <code translate="no">ts&amp;SK412</code>；报密钥算法过旧按第 04 节加 <code translate="no">-o</code> 参数。</li>
+          <li><strong>安装器连接超时：</strong>先按第 04 节验证端口确实通了；31 端口用户注意：部分 <code translate="no">.exe</code> 写死 22 端口，改用 Python 版安装器（见本节 macOS / Linux 说明）。</li>
           <li><strong>iPhone 插上没反应：</strong>首次连接要 2–3 分钟，保持手机解锁、别拔线；换根支持数据传输的线，插扶手箱原车 USB 口；用有线 CarPlay 时关闭 iPhone 个人热点，否则约每分钟掉线一次。</li>
-          <li><strong>主机反复重启：</strong>立即拔掉手机；JayJay 12.08 有「3 分钟连启 3 次自动禁用」保护；valinet 用 FAT32 U 盘根目录放 <code>disable_aacp.txt</code> 停用，详见第 07 节。</li>
+          <li><strong>主机反复重启：</strong>立即拔掉手机；JayJay 12.08 有「3 分钟连启 3 次自动禁用」保护；valinet 用 FAT32 U 盘根目录放 <code translate="no">disable_aacp.txt</code> 停用，详见第 07 节。</li>
         </ul>
 
         <h3>刷完效果实拍</h3>
-        <p>同一台车（<code>NBT_O16255A</code>）：导航版本页确认 Next → 多媒体 → Android Auto / CarPlay → 全屏 CarPlay。</p>
+        <p>同一台车（<code translate="no">NBT_O16255A</code>）：导航版本页确认 Next → 多媒体 → Android Auto / CarPlay → 全屏 CarPlay。</p>
         <figure class="tool-screenshot">
-          <video controls preload="none" poster="assets/demo-carplay-home.jpg" src="assets/demo-carplay-demo.mp4" aria-label="刷完效果实拍视频：从导航版本页到全屏 CarPlay"></video>
+          <video controls preload="none" poster="assets/demo-carplay-home.jpg" src="assets/demo-carplay-demo.mp4" aria-label="刷完效果实拍视频：从导航版本页到全屏 CarPlay">
+            <track kind="captions" src="assets/demo-carplay-demo.vtt" srclang="zh" label="中文字幕" default />
+          </video>
           <figcaption>实拍约 22 秒，无配音；车机界面为俄语，关键看 Next 字样与菜单位置。</figcaption>
         </figure>
+        <details class="disclosure">
+          <summary>视频文字记录（约 22 秒，无配音）</summary>
+          <div class="disclosure-body">
+            <ul>
+              <li><strong>0:00–0:05</strong> 导航版本页：地图为 Road Map NORTH AMERICA Next（NBT_O16255A）。</li>
+              <li><strong>0:05–0:06</strong> 主菜单，「多媒体」高亮。</li>
+              <li><strong>0:06–0:08</strong> 多媒体 → 外接设备，选择「Android Auto / CarPlay」。</li>
+              <li><strong>0:08–0:11</strong> 地图界面短暂出现，随后切入 CarPlay。</li>
+              <li><strong>0:11–0:20</strong> 全屏 CarPlay 主屏：电话、音乐、地图等应用。</li>
+              <li><strong>0:20–0:22</strong> CarPlay 内打开地图。</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <!-- Section 06: Usage & Pitfalls -->
@@ -869,22 +884,22 @@
         <h2><span class="step-badge">06</span> 新版高级设置与使用避坑</h2>
         <div class="callout callout-info" id="usage-branch-note" hidden>
           <span class="callout-title">当前已选 JayJay3071 分支 · 设置项差异说明</span>
-          <p style="margin-bottom:0;">下方 <code>-24..+24 dB</code> 音频增益、CarPlay 夜间模式、长按 <code>BACK</code> 呼出、A/B 双槽位及 U 盘 <code>disable_aacp.txt</code> 均属 <strong>valinet 12.08.15+</strong> 专属；<strong>JayJay3071 v2026.12.08</strong>（基于 <code>12.04.13</code>）请从 <strong>ConnectedDrive</strong> 进入，并独享仪表盘苹果地图环岛/车道引导与中控实体切歌键。</p>
+          <p style="margin-bottom:0;">下方 <code translate="no">-24..+24 dB</code> 音频增益、CarPlay 夜间模式、长按 <code translate="no">BACK</code> 呼出、A/B 双槽位及 U 盘 <code translate="no">disable_aacp.txt</code> 均属 <strong>valinet 12.08.15+</strong> 专属；<strong>JayJay3071 v2026.12.08</strong>（基于 <code translate="no">12.04.13</code>）请从 <strong>ConnectedDrive</strong> 进入，并独享仪表盘苹果地图环岛/车道引导与中控实体切歌键。</p>
         </div>
-        <p><code>valinet v2026.12.08.15+</code>（最新 <code>12.09.17</code>）大幅扩充了车机端 <code>Settings → Advanced</code> 菜单（顶部灰字提示：<strong>带 <code>*</code> 号的选项需重启主机后生效</strong>），常用调优与避坑要点如下：</p>
+        <p><code translate="no">valinet v2026.12.08.15+</code>（最新 <code translate="no">12.09.17</code>）大幅扩充了车机端 <code translate="no">Settings → Advanced</code> 菜单（顶部灰字提示：<strong>带 <code translate="no">*</code> 号的选项需重启主机后生效</strong>），常用调优与避坑要点如下：</p>
 
         <div class="tips-grid">
           <div class="tip-item">
             <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span>音量增益、响度与混音设置</span></h3>
-            <p><strong>新版免蓝牙配对</strong>，音乐、导航与通话直走 USB 原车通道（同时保留原车 Music Collection 正常播放）。若觉得音量偏小或偏大，进 <code>Advanced → Audio gain</code> 可在 <strong>-24 dB 至 +24 dB</strong> 之间滑动实时试听（内置 2-band 响度最大化，不易破音）；Android Auto 默认将导航语音与音乐混音，也可在设置里改为导航静音。</p>
+            <p><strong>新版免蓝牙配对</strong>，音乐、导航与通话直走 USB 原车通道（同时保留原车 Music Collection 正常播放）。若觉得音量偏小或偏大，进 <code translate="no">Advanced → Audio gain</code> 可在 <strong>-24 dB 至 +24 dB</strong> 之间滑动实时试听（内置 2-band 响度最大化，不易破音）；Android Auto 默认将导航语音与音乐混音，也可在设置里改为导航静音。</p>
           </div>
           <div class="tip-item">
             <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>日夜主题、画面与 DPI 调节</span></h3>
-            <p><code>Advanced → Color scheme</code> 支持为 <strong>CarPlay 和 Android Auto 双双开启自动/白天/夜间模式</strong>。<code>12.08.16+</code> 升级了硬解流原地重配置，CarPlay 默认回归原厂点对点 <strong>1280×480</strong> 且与 AA 切换免重启；同时仍保留 <code>Use legacy 480p video in CarPlay *</code> 及 Android Auto <code>DPI</code> 滑块调节。<em>（注：改带 <code>*</code> 分辨率或软硬解后务必重启系统才出图。）</em></p>
+            <p><code translate="no">Advanced → Color scheme</code> 支持为 <strong>CarPlay 和 Android Auto 双双开启自动/白天/夜间模式</strong>。<code translate="no">12.08.16+</code> 升级了硬解流原地重配置，CarPlay 默认回归原厂点对点 <strong>1280×480</strong> 且与 AA 切换免重启；同时仍保留 <code translate="no">Use legacy 480p video in CarPlay *</code> 及 Android Auto <code translate="no">DPI</code> 滑块调节。<em>（注：改带 <code translate="no">*</code> 分辨率或软硬解后务必重启系统才出图。）</em></p>
           </div>
           <div class="tip-item">
             <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg></span><span>快捷键、自动启动与续播</span></h3>
-            <p>支持 <code>Open when connected</code>（从不 / 仅开机 / 总是自动切入）、<code>Resume playback</code>（连接或切回时自动续播）、<code>Buttons redirected: MEDIA, TEL</code>（直接把实体 MEDIA/TEL/NAV 键转发给手机，<code>TEL</code> 键直开手机通话页）；<strong>任意界面长按 <code>BACK</code></strong> 可在 CarPlay 与原车上一页间快速切入/退回；长按方向盘滚轮可呼出 <code>Trip / Vehicle</code> 行车浮窗菜单（可设在左侧或右侧）。</p>
+            <p>支持 <code translate="no">Open when connected</code>（从不 / 仅开机 / 总是自动切入）、<code translate="no">Resume playback</code>（连接或切回时自动续播）、<code translate="no">Buttons redirected: MEDIA, TEL</code>（直接把实体 MEDIA/TEL/NAV 键转发给手机，<code translate="no">TEL</code> 键直开手机通话页）；<strong>任意界面长按 <code translate="no">BACK</code></strong> 可在 CarPlay 与原车上一页间快速切入/退回；长按方向盘滚轮可呼出 <code translate="no">Trip / Vehicle</code> 行车浮窗菜单（可设在左侧或右侧）。</p>
           </div>
           <div class="tip-item">
             <h3><span class="icon-chip" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span>无线盒子避坑 &amp; 热点断连</span></h3>
@@ -900,27 +915,27 @@
         <div class="ts-block rescue-usb">
           <h3><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg><span>急救一：免电脑 U 盘一键禁用 &amp; A/B 双槽位回滚（valinet 12.08.15+ 专属神器）</span></h3>
           <ul style="margin-bottom:0;">
-            <li><strong>车机异常/反复重启免电脑救砖</strong>：准备任意一个 FAT32 U 盘，在电脑或手机上于 U 盘根目录新建一个空白文件，命名为 <strong><code>disable_aacp.txt</code></strong>，直接插到扶手箱原车 USB 口并通电重启，系统检测到该文件后会自动彻底停用 CarPlay/AA，<strong>全程不需要 ENET 线和笔记本电脑</strong>！</li>
-            <li><strong>新版体验不佳一键回滚旧版</strong>：进入车机 <strong>Settings → About</strong>，可查看 <code>Slot A</code> 与 <code>Slot B</code> 各自的版本与状态，直接点击 <strong>Reboot and use slot A / B</strong> 即可一键切回升级前的旧版本。</li>
+            <li><strong>车机异常/反复重启免电脑救砖</strong>：准备任意一个 FAT32 U 盘，在电脑或手机上于 U 盘根目录新建一个空白文件，命名为 <strong><code translate="no">disable_aacp.txt</code></strong>，直接插到扶手箱原车 USB 口并通电重启，系统检测到该文件后会自动彻底停用 CarPlay/AA，<strong>全程不需要 ENET 线和笔记本电脑</strong>！</li>
+            <li><strong>新版体验不佳一键回滚旧版</strong>：进入车机 <strong>Settings → About</strong>，可查看 <code translate="no">Slot A</code> 与 <code translate="no">Slot B</code> 各自的版本与状态，直接点击 <strong>Reboot and use slot A / B</strong> 即可一键切回升级前的旧版本。</li>
           </ul>
         </div>
 
         <div class="ts-block rescue">
           <h3><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>急救二：旧版 / JayJay 分支无限重启 SSH 禁用与写入目录</span></h3>
-          <p><code>JayJay 12.08</code> 内置“开机 3 分钟内连续异常重启 3 次自动禁用”保护；若防砖保护未拦截，趁刚开机联网窗口期连 SSH（22 或 31 端口）执行：</p>
+          <p><code translate="no">JayJay 12.08</code> 内置“开机 3 分钟内连续异常重启 3 次自动禁用”保护；若防砖保护未拦截，趁刚开机联网窗口期连 SSH（22 或 31 端口）执行：</p>
           <div class="code-box">
-            <code>touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled</code>
+            <code translate="no">touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled</code>
             <button class="copy-btn" type="button" data-copy="touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled">复制</button>
           </div>
-          <p style="margin-bottom:0;"><strong>透明写入说明</strong>：安装器<strong>绝不修改原厂只读系统分区</strong>，仅操作车机可写分区 <code>/var/opt/hmi/data/rw/</code> 下的项目目录（如 <code>NbtAndroidAutoRT/</code> 与 <code>Plugins/NbtAndroidAuto/</code>），点击安装器 <strong>Uninstall</strong> 或手动删除即可恢复出厂。</p>
+          <p style="margin-bottom:0;"><strong>透明写入说明</strong>：安装器<strong>绝不修改原厂只读系统分区</strong>，仅操作车机可写分区 <code translate="no">/var/opt/hmi/data/rw/</code> 下的项目目录（如 <code translate="no">NbtAndroidAutoRT/</code> 与 <code translate="no">Plugins/NbtAndroidAuto/</code>），点击安装器 <strong>Uninstall</strong> 或手动删除即可恢复出厂。</p>
         </div>
 
         <div class="ts-block">
           <h3><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>故障排查：重启后找不到菜单入口（设码恢复） &amp; 导出日志</span></h3>
           <ol style="margin-bottom:0;">
-            <li><strong>核对分支对应的入口位置</strong>：<code>valinet 12.08.15+</code> 在 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可直接<strong>长按 BACK 键</strong>呼出）；<code>JayJay 12.08</code> 在 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。</li>
-            <li><strong>ConnectedDrive 分支不显示菜单时的设码修复</strong>：用 E-Sys 或 BimmerCode 专家模式进入 <code>HU_NBT</code>，将 <code>REMOTE_HMI</code> 改为 <code>aktiv</code> 并重启；若在部分固件（如 <code>NBT_3D1407 ... Build 103</code>）上仍不显示，需在车辆 <strong>FA / VO 中添加 <code>6NR</code></strong> 后对 <code>HU_NBT</code> 重新 VO 设码。<em>（注：日后对主机做其他设码可能会重置 <code>REMOTE_HMI</code>，需重新检查。）</em></li>
-            <li><strong>开启持久化日志排查疑难</strong>：<code>valinet 12.08.15+</code> 可在 <code>Advanced → Logging</code> 开启持久化会话日志（CarPlay 与 AA 状态变化时自动落盘并带版本头）；或连 ENET 线用安装器 <strong>Save diagnostic logs</strong> 导出日志 ZIP 反馈至 GitHub Issues。</li>
+            <li><strong>核对分支对应的入口位置</strong>：<code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可直接<strong>长按 BACK 键</strong>呼出）；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。</li>
+            <li><strong>ConnectedDrive 分支不显示菜单时的设码修复</strong>：用 E-Sys 或 BimmerCode 专家模式进入 <code translate="no">HU_NBT</code>，将 <code translate="no">REMOTE_HMI</code> 改为 <code translate="no">aktiv</code> 并重启；若在部分固件（如 <code translate="no">NBT_3D1407 ... Build 103</code>）上仍不显示，需在车辆 <strong>FA / VO 中添加 <code translate="no">6NR</code></strong> 后对 <code translate="no">HU_NBT</code> 重新 VO 设码。<em>（注：日后对主机做其他设码可能会重置 <code translate="no">REMOTE_HMI</code>，需重新检查。）</em></li>
+            <li><strong>开启持久化日志排查疑难</strong>：<code translate="no">valinet 12.08.15+</code> 可在 <code translate="no">Advanced → Logging</code> 开启持久化会话日志（CarPlay 与 AA 状态变化时自动落盘并带版本头）；或连 ENET 线用安装器 <strong>Save diagnostic logs</strong> 导出日志 ZIP 反馈至 GitHub Issues。</li>
           </ol>
         </div>
       </section>
@@ -940,7 +955,7 @@
       <!-- Section 09: Feature Matrix & Known Limitations -->
       <section id="feature-status" class="card">
         <h2><span class="step-badge">09</span> 功能正常清单与已知限制（人工核验快照）</h2>
-        <p>此表依据 <code>valinet 12.09.17</code> / <code>JayJay3071 12.08</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
+        <p>此表依据 <code translate="no">valinet 12.09.17</code> / <code translate="no">JayJay3071 12.08</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
 
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
@@ -960,47 +975,47 @@
               <tr>
                 <td><strong>高清画质、硬解与无重启切流</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td><code>12.08.16+</code> 支持硬解 H.264 流原地重配，CarPlay 默认点对点 <strong>1280×480</strong> 全屏（最高 60fps 硬件解码）且与 AA 切换免重启；支持 800×480 分屏、<code>Legacy 480p *</code> 及 AA 自定义 DPI；FPS 浮层同步显示解码分辨率。</td>
+                <td><code translate="no">12.08.16+</code> 支持硬解 H.264 流原地重配，CarPlay 默认点对点 <strong>1280×480</strong> 全屏（最高 60fps 硬件解码）且与 AA 切换免重启；支持 800×480 分屏、<code translate="no">Legacy 480p *</code> 及 AA 自定义 DPI；FPS 浮层同步显示解码分辨率。</td>
               </tr>
               <tr>
                 <td><strong>免蓝牙 USB 音源与音质增强</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>独立 F3 音源直出免蓝牙；内置 <strong>-24..+24 dB 音频增益 + 2-band LR2 响度最大化</strong>；已根治切歌爆音与无线缓冲卡顿；按需开启通道，<strong>原车 Music Collection 正常播放</strong>；AA 导航默认与音乐混音；<code>12.09.17+</code> CarPlay 音频改按 <code>44.1 kHz</code> 直接混音，不再两次采样率转换。</td>
+                <td>独立 F3 音源直出免蓝牙；内置 <strong>-24..+24 dB 音频增益 + 2-band LR2 响度最大化</strong>；已根治切歌爆音与无线缓冲卡顿；按需开启通道，<strong>原车 Music Collection 正常播放</strong>；AA 导航默认与音乐混音；<code translate="no">12.09.17+</code> CarPlay 音频改按 <code translate="no">44.1 kHz</code> 直接混音，不再两次采样率转换。</td>
               </tr>
               <tr>
                 <td><strong>通话、铃声与语音助手</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>CarPlay 免蓝牙走原车麦通话，<code>12.08.15</code> 已修复 <code>cp_tel.c</code> 铃声/通话重采样率倒置 Bug；长按方向盘语音键唤出 Siri / Google Assistant；<code>TEL</code> 键直开手机通话页。</td>
+                <td>CarPlay 免蓝牙走原车麦通话，<code translate="no">12.08.15</code> 已修复 <code translate="no">cp_tel.c</code> 铃声/通话重采样率倒置 Bug；长按方向盘语音键唤出 Siri / Google Assistant；<code translate="no">TEL</code> 键直开手机通话页。</td>
               </tr>
               <tr>
                 <td><strong>双系统日夜模式 &amp; 倒车 PDC</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>CarPlay 与 Android Auto 均支持 <code>自动 / 白天 / 夜间</code> 主题；挂倒挡/PDC 自动避让并在退出后正常返回 CarPlay/AA，同步多媒体勾选状态；<code>12.09.17</code> 修复挂入倒挡时主机重启的问题。</td>
+                <td>CarPlay 与 Android Auto 均支持 <code translate="no">自动 / 白天 / 夜间</code> 主题；挂倒挡/PDC 自动避让并在退出后正常返回 CarPlay/AA，同步多媒体勾选状态；<code translate="no">12.09.17</code> 修复挂入倒挡时主机重启的问题。</td>
               </tr>
               <tr>
                 <td><strong>原车按键、长按 BACK 与浮窗</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>iDrive 旋钮全向操控；支持一键转发 <code>MEDIA / TEL / NAV</code> 键；任意界面<strong>长按 BACK</strong> 快速切入/退回；长按方向盘滚轮唤出可调左/右位置的 <code>Trip / Vehicle</code> 行车浮窗；<code>12.09.17+</code> 旋钮倾斜可在 CarPlay 内移动焦点。</td>
+                <td>iDrive 旋钮全向操控；支持一键转发 <code translate="no">MEDIA / TEL / NAV</code> 键；任意界面<strong>长按 BACK</strong> 快速切入/退回；长按方向盘滚轮唤出可调左/右位置的 <code translate="no">Trip / Vehicle</code> 行车浮窗；<code translate="no">12.09.17+</code> 旋钮倾斜可在 CarPlay 内移动焦点。</td>
               </tr>
               <tr>
                 <td><strong>A/B 双槽位回滚 &amp; U 盘救砖</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td><code>Settings → About</code> 一键切换 Slot A/B 回滚版本；U 盘根目录放 <code>disable_aacp.txt</code> 免电脑一键禁用；<code>Advanced → Logging</code> 支持持久化会话日志。</td>
+                <td><code translate="no">Settings → About</code> 一键切换 Slot A/B 回滚版本；U 盘根目录放 <code translate="no">disable_aacp.txt</code> 免电脑一键禁用；<code translate="no">Advanced → Logging</code> 支持持久化会话日志。</td>
               </tr>
               <tr>
                 <td><strong>无线 CarPlay / AA 扩展</strong></td>
                 <td><span class="status-pill status-exp"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>条件支持</span></td>
-                <td><strong>普通无线 CarPlay 盒子（Carlinkit 等）不可用</strong>（原厂 NBT 不支持 USB 角色切换）；无线 CarPlay 仅支持 USB 接微型 Linux 板（Radxa ZERO 3W，<code>12.08.15</code> 已大幅增强蓝牙自愈与音频平滑）；无线 AA 可用常规盒子（如 E-Boda AA30）。</td>
+                <td><strong>普通无线 CarPlay 盒子（Carlinkit 等）不可用</strong>（原厂 NBT 不支持 USB 角色切换）；无线 CarPlay 仅支持 USB 接微型 Linux 板（Radxa ZERO 3W，<code translate="no">12.08.15</code> 已大幅增强蓝牙自愈与音频平滑）；无线 AA 可用常规盒子（如 E-Boda AA30）。</td>
               </tr>
               <tr>
                 <td><strong>仪表盘环岛/车道 &amp; 面板切歌</strong></td>
                 <td><span class="status-pill status-exp"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>分支差异</span></td>
-                <td><code>valinet 12.09.17+</code> 新增仪表盘 KOMBI / HUD 路线与车道指引（<code>5201 / 5202 / 5204</code>）及 6WA 扩展仪表盘自动支持；<code>JayJay3071 v2026.12.08</code> 的环岛出口画法与中控收音机物理切歌键仍是其独有增强。</td>
+                <td><code translate="no">valinet 12.09.17+</code> 新增仪表盘 KOMBI / HUD 路线与车道指引（<code translate="no">5201 / 5202 / 5204</code>）及 6WA 扩展仪表盘自动支持；<code translate="no">JayJay3071 v2026.12.08</code> 的环岛出口画法与中控收音机物理切歌键仍是其独有增强。</td>
               </tr>
               <tr>
                 <td><strong>热点与双系统混插限制</strong></td>
                 <td><span class="status-pill status-limit"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>已知限制</span></td>
-                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code>*</code> 选项更改后必须重启主机才能生效；④ <code>JayJay3071 12.08</code> 的连续重启防砖保护尚未在实车上触发过，且该分支的无线路径与安装器本身只在 QNX 虚拟机里测过，未在实车验证。</td>
+                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code translate="no">*</code> 选项更改后必须重启主机才能生效；④ <code translate="no">JayJay3071 12.08</code> 的连续重启防砖保护尚未在实车上触发过，且该分支的无线路径与安装器本身只在 QNX 虚拟机里测过，未在实车验证。</td>
               </tr>
             </tbody>
           </table>
@@ -1021,8 +1036,9 @@
             <input
               type="search"
               id="changelog-search"
+              name="changelog-search"
               class="changelog-search-input"
-              placeholder="搜索版本号、仓库或修复关键词（如：12.08.15、倒车、A/B）"
+              placeholder="搜索版本号、仓库或修复关键词…（如：12.08.15、倒车、A/B）"
               aria-label="搜索版本更新日志"
               autocomplete="off"
             />
@@ -1038,7 +1054,7 @@
             <button class="filter-btn" data-filter="valinet" type="button">valinet 主线</button>
             <button class="filter-btn" data-filter="jayjay" type="button">JayJay3071</button>
           </div>
-          <span class="sync-meta-text" id="changelog-sync-meta">最近归档：加载中...</span>
+          <span class="sync-meta-text" id="changelog-sync-meta">最近归档：加载中…</span>
         </div>
 
         <div class="timeline" id="changelog-timeline">
@@ -1082,7 +1098,7 @@
       </section>
 
       <footer>
-        <p><strong>实测环境说明：</strong><code>valinet v2026.12.08.15-100c12bd</code>（及后续增量修复版 <code>v2026.12.08.16-8b619f46</code>）已在 <strong>BMW NBT Emulator</strong> 与实车 <strong><code>NBT_H14163B</code>（Road Map EUROPE Next 2013-1）</strong> 完成测试基线验证；<code>JayJay3071 v2026.12.08</code>（Pre-release）主要在 2014 F07 / F30 实车与 QNX 虚拟机完成验证。刷机存在一定风险，请核对主机型号与车辆供电后谨慎操作。</p>
+        <p><strong>实测环境说明：</strong><code translate="no">valinet v2026.12.08.15-100c12bd</code>（及后续增量修复版 <code translate="no">v2026.12.08.16-8b619f46</code>）已在 <strong>BMW NBT Emulator</strong> 与实车 <strong><code translate="no">NBT_H14163B</code>（Road Map EUROPE Next 2013-1）</strong> 完成测试基线验证；<code translate="no">JayJay3071 v2026.12.08</code>（Pre-release）主要在 2014 F07 / F30 实车与 QNX 虚拟机完成验证。刷机存在一定风险，请核对主机型号与车辆供电后谨慎操作。</p>
         <p><strong>开源协议与非商业声明：</strong>上游项目发行包采用 <strong>PolyForm Noncommercial 1.0.0</strong>（及部分组件 GPLv3）许可，<strong>仅限个人免费学习与非商业使用，严禁商业倒卖、有偿代刷打包或预装盈利</strong>。</p>
         <p><strong>离线查阅提示：</strong>本教程支持完全离线打开，并支持顶部一键切换简体 / 繁体中文（路线配置、准备清单与语言偏好均自动保存在本地）。</p>
       </footer>
@@ -1099,20 +1115,20 @@
       <div class="ts-block rescue-usb" style="margin-bottom:12px;">
         <h3>方案 A：valinet 12.08.15+ 免电脑 U 盘一键禁用</h3>
         <ol style="margin-bottom:0;">
-          <li>找任意 FAT32 U 盘，在根目录新建空白文件命名为 <strong><code>disable_aacp.txt</code></strong>。</li>
+          <li>找任意 FAT32 U 盘，在根目录新建空白文件命名为 <strong><code translate="no">disable_aacp.txt</code></strong>。</li>
           <li>插入扶手箱原车 USB 口并通电重启（或长按音量键 30 秒重启），主机将自动彻底停用 CarPlay/AA。</li>
-          <li>如果只是新版不习惯，开机后可进车机 <strong>Settings → About</strong> 直接切换 <code>Slot A / B</code> 一键回滚。</li>
+          <li>如果只是新版不习惯，开机后可进车机 <strong>Settings → About</strong> 直接切换 <code translate="no">Slot A / B</code> 一键回滚。</li>
         </ol>
       </div>
       <div class="ts-block rescue" style="margin-bottom:12px;">
         <h3>方案 B：JayJay / 旧版 SSH 急救禁用命令</h3>
-        <p>趁刚开机联网窗口期用 ENET 连 SSH（22 或 31 端口，密码 <code>ts&amp;SK412</code>）执行：</p>
+        <p>趁刚开机联网窗口期用 ENET 连 SSH（22 或 31 端口，密码 <code translate="no">ts&amp;SK412</code>）执行：</p>
         <div class="code-box" style="margin-bottom:0;">
-          <code>touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled</code>
+          <code translate="no">touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled</code>
           <button class="copy-btn" type="button" data-copy="touch /var/opt/hmi/data/rw/NbtAndroidAutoRT/disabled">复制</button>
         </div>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0;">提示：严禁在终端运行 <code>/sbin/shutdown</code>！如需更详细的设码与日志导出排查，关闭此弹窗后可前往 <a href="#troubleshoot" id="rescue-goto-sec7">第 07 节</a>。</p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0;">提示：严禁在终端运行 <code translate="no">/sbin/shutdown</code>！如需更详细的设码与日志导出排查，关闭此弹窗后可前往 <a href="#troubleshoot" id="rescue-goto-sec7">第 07 节</a>。</p>
     </div>
   </div>
 
