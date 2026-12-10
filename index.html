@@ -800,7 +800,7 @@
       <!-- Section 09: Feature Matrix & Known Limitations -->
       <section id="feature-status" class="card">
         <h2><span class="step-badge">09</span> 功能正常清单与已知限制（人工核验快照）</h2>
-        <p>此表依据 <code>valinet 12.08.15+ / 12.08.16</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
+        <p>此表依据 <code>valinet 12.09.17</code> / <code>JayJay3071 12.08</code> 架构和已知实测结果人工维护，<strong>不会随 Release 自动实时改写状态</strong>。新版本的自动归档与实时查询见 <a href="#changelog">第 10 节版本日志</a>；新功能或兼容性经核对后再更新到本表。</p>
 
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
@@ -825,7 +825,7 @@
               <tr>
                 <td><strong>免蓝牙 USB 音源与音质增强</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>独立 F3 音源直出免蓝牙；内置 <strong>-24..+24 dB 音频增益 + 2-band LR2 响度最大化</strong>；已根治切歌爆音与无线缓冲卡顿；按需开启通道，<strong>原车 Music Collection 正常播放</strong>；AA 导航默认与音乐混音。</td>
+                <td>独立 F3 音源直出免蓝牙；内置 <strong>-24..+24 dB 音频增益 + 2-band LR2 响度最大化</strong>；已根治切歌爆音与无线缓冲卡顿；按需开启通道，<strong>原车 Music Collection 正常播放</strong>；AA 导航默认与音乐混音；<code>12.09.17+</code> CarPlay 音频改按 <code>44.1 kHz</code> 直接混音，不再两次采样率转换。</td>
               </tr>
               <tr>
                 <td><strong>通话、铃声与语音助手</strong></td>
@@ -835,12 +835,12 @@
               <tr>
                 <td><strong>双系统日夜模式 &amp; 倒车 PDC</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>CarPlay 与 Android Auto 均支持 <code>自动 / 白天 / 夜间</code> 主题；挂倒挡/PDC 自动避让并在退出后正常返回 CarPlay/AA，同步多媒体勾选状态。</td>
+                <td>CarPlay 与 Android Auto 均支持 <code>自动 / 白天 / 夜间</code> 主题；挂倒挡/PDC 自动避让并在退出后正常返回 CarPlay/AA，同步多媒体勾选状态；<code>12.09.17</code> 修复挂入倒挡时主机重启的问题。</td>
               </tr>
               <tr>
                 <td><strong>原车按键、长按 BACK 与浮窗</strong></td>
                 <td><span class="status-pill status-ok"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>正常可用</span></td>
-                <td>iDrive 旋钮全向操控；支持一键转发 <code>MEDIA / TEL / NAV</code> 键；任意界面<strong>长按 BACK</strong> 快速切入/退回；长按方向盘滚轮唤出可调左/右位置的 <code>Trip / Vehicle</code> 行车浮窗。</td>
+                <td>iDrive 旋钮全向操控；支持一键转发 <code>MEDIA / TEL / NAV</code> 键；任意界面<strong>长按 BACK</strong> 快速切入/退回；长按方向盘滚轮唤出可调左/右位置的 <code>Trip / Vehicle</code> 行车浮窗；<code>12.09.17+</code> 旋钮倾斜可在 CarPlay 内移动焦点。</td>
               </tr>
               <tr>
                 <td><strong>A/B 双槽位回滚 &amp; U 盘救砖</strong></td>
@@ -855,12 +855,12 @@
               <tr>
                 <td><strong>仪表盘环岛/车道 &amp; 面板切歌</strong></td>
                 <td><span class="status-pill status-exp"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>分支差异</span></td>
-                <td>仪表盘苹果地图环岛出口/车道引导与中控收音机物理切歌键目前属于 <code>JayJay3071 v2026.12.08</code> 独有增强；<code>valinet</code> 侧重原车无缝多媒体整合与音画/稳定性引擎。</td>
+                <td><code>valinet 12.09.17+</code> 新增仪表盘 KOMBI / HUD 路线与车道指引（<code>5201 / 5202 / 5204</code>）及 6WA 扩展仪表盘自动支持；<code>JayJay3071 v2026.12.08</code> 的环岛出口画法与中控收音机物理切歌键仍是其独有增强。</td>
               </tr>
               <tr>
                 <td><strong>热点与双系统混插限制</strong></td>
                 <td><span class="status-pill status-limit"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>已知限制</span></td>
-                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code>*</code> 选项更改后必须重启主机才能生效。</td>
+                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code>*</code> 选项更改后必须重启主机才能生效；④ <code>JayJay3071 12.08</code> 的连续重启防砖保护尚未在实车上触发过，且该分支的无线路径与安装器本身只在 QNX 虚拟机里测过，未在实车验证。</td>
               </tr>
             </tbody>
           </table>
