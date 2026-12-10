@@ -3084,9 +3084,7 @@ html[data-theme="dark"] .back-to-top:hover {
   .topbar-brand { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
   .mobile-menu-btn { height: 36px; padding: 0 10px; font-size: 12px; }
   .topbar-dock { padding: 2.5px; border-radius: 12px; }
-  .topbar-btn { height: 30px; padding: 0 8px; font-size: 12px; gap: 4px; }
-  .topbar-lang-btn .ui-icon { display: none; }
-  .topbar-lang-btn { font-size: 11.5px; padding: 0 7px; }
+  .topbar-btn { width: 40px; height: 40px; padding: 0; }
   .topbar-icon-btn { width: 30px; padding: 0; }
   .qr-preset-bar { justify-content: center; }
 
@@ -3148,7 +3146,6 @@ html[data-theme="dark"] .back-to-top:hover {
   .card { padding: 18px 15px; }
   .code-box { font-size: 12.5px; padding-left: 12px; }
   .seg-btn, .tab-btn, .unit-pill, .filter-btn, .changes-toggle, .checklist-reset-btn, .config-reset-btn, .config-mode-toggle { min-height: 44px; }
-  .topbar-btn { width: 40px; min-height: 40px; }
   .icon-btn { min-width: 36px; height: 36px; }
   .search-kbd { display: none; }
   .back-to-top {
