@@ -139,6 +139,16 @@ app.use('/download', async (req, res) => {
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 app.use('/data', express.static(path.join(__dirname, 'data')));
 
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain; charset=utf-8').sendFile(path.join(__dirname, 'robots.txt'));
+});
+app.get('/sitemap.xml', (_req, res) => {
+  res.type('application/xml; charset=utf-8').sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+app.get('/favicon.ico', (_req, res) => {
+  res.type('image/png').sendFile(path.join(__dirname, 'assets', 'favicon-48.png'));
+});
+
 app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });

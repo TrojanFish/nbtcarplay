@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /download/
+
+Sitemap: https://nbtcarplay.208188.xyz/sitemap.xml

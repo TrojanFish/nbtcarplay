@@ -46,9 +46,17 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
   }
 
   assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/);
+  assert.match(html, /<meta\s+name="robots"\s+content="index,\s*follow/);
+  assert.match(html, /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="assets\/favicon\.svg"\s*\/?>/);
   assert.match(html, /<meta\s+property="og:type"\s+content="website"\s*\/?>/);
   assert.match(html, /<meta\s+property="og:title"\s+content="[^"]+"/);
   assert.match(html, /<meta\s+property="og:description"\s+content="[^"]+"/);
+  assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/nbtcarplay\.208188\.xyz\/assets\/nbt-night-interior\.webp"\s*\/?>/);
+  assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"\s*\/?>/);
+  assert.match(html, /<script\s+type="application\/ld\+json">/);
+  assert.match(html, /"@type":\s*"TechArticle"/);
+  assert.match(html, /"@type":\s*"HowTo"/);
+  assert.match(html, /"@type":\s*"FAQPage"/);
 
   const requiredIds = [
     'read-progress-bar',
@@ -510,6 +518,18 @@ test('server.js static assets and download relay validation', async (t) => {
   const enetRes = await fetch(`${base}/assets/enet-cable.jpg`);
   assert.equal(enetRes.status, 200);
   assert.match(enetRes.headers.get('content-type') || '', /image\/jpeg/);
+
+  const robotsRes = await fetch(`${base}/robots.txt`);
+  assert.equal(robotsRes.status, 200);
+  assert.match(await robotsRes.text(), /Sitemap:\s*https:\/\/nbtcarplay\.208188\.xyz\/sitemap\.xml/);
+
+  const sitemapRes = await fetch(`${base}/sitemap.xml`);
+  assert.equal(sitemapRes.status, 200);
+  assert.match(await sitemapRes.text(), /<loc>https:\/\/nbtcarplay\.208188\.xyz\/<\/loc>/);
+
+  const favRes = await fetch(`${base}/favicon.ico`);
+  assert.equal(favRes.status, 200);
+  assert.match(favRes.headers.get('content-type') || '', /image\/png/);
 
   const badPath = await fetch(`${base}/download/bad`);
   assert.equal(badPath.status, 400);

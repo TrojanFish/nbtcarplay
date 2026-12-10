@@ -314,6 +314,11 @@ button { font: inherit; color: inherit; }
   color: var(--text);
   white-space: nowrap;
   letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.topbar-brand:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .topbar-meta {
@@ -430,10 +435,17 @@ html[data-theme="dark"] .topbar-lang-btn.active {
 }
 
 .topbar-rescue-btn {
+  width: auto;
+  padding: 0 10px;
+  gap: 5px;
   background: var(--danger-bg);
   border-color: var(--danger-border);
   color: var(--danger-text);
   font-weight: 700;
+}
+.topbar-rescue-label {
+  font-size: 12.2px;
+  line-height: 1;
 }
 .topbar-rescue-btn .ui-icon {
   color: var(--danger-solid);
@@ -3755,11 +3767,12 @@ html[data-theme="dark"] .back-to-top:hover {
     padding: 14px 14px 56px;
   }
   .topbar-inner { padding: 8px 14px; }
-  .topbar-meta, .topbar-sync-btn, .topbar-coffee { display: none; }
+  .topbar-meta, .topbar-coffee { display: none; }
 
   /* M4: 44px touch targets extend to tablets (601–900px), not just phones. */
   .seg-btn, .tab-btn, .unit-pill, .filter-btn, .changes-toggle, .checklist-reset-btn, .config-reset-btn, .config-share-btn, .config-mode-toggle, .share-action-btn { min-height: 44px; }
   .topbar-btn { width: 40px; height: 40px; }
+  .topbar-rescue-btn { width: auto; padding: 0 11px; }
 
   .share-body {
     grid-template-columns: 1fr;
@@ -3809,6 +3822,8 @@ html[data-theme="dark"] .back-to-top:hover {
   .mobile-menu-btn { height: 36px; padding: 0 10px; font-size: 12px; }
   .topbar-dock { gap: 5px; }
   .topbar-btn { width: 40px; height: 40px; padding: 0; }
+  .topbar-rescue-btn { width: 40px; padding: 0; }
+  .topbar-rescue-label { display: none; }
   .topbar-icon-btn { width: 40px; height: 40px; padding: 0; }
   .qr-preset-bar { justify-content: center; }
   .share-scope-bar { grid-template-columns: 1fr; }

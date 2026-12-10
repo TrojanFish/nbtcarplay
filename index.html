@@ -3,15 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程</title>
-  <meta name="description" content="无需外接解码盒，通过 ENET 线与 SSH 为宝马原厂 NBT（NEXT 地图）主机部署 1280×480 点对点 60fps 有线 CarPlay / Android Auto，支持免蓝牙 USB 独立音频、A/B 双槽位无缝回滚与 U 盘免电脑救砖。" />
+  <title>宝马原厂 NBT 主机直刷有线 CarPlay / Android Auto 完整教程 — NBT CarPlay 实操指南</title>
+  <meta name="description" content="适用于宝马 F10/F30/F15/F25 等原厂 NBT（NEXT 地图）主机的纯软件直刷有线 CarPlay / Android Auto 中文实操手册：零拆车保留原车音质，涵盖 ENET 线准备、31/22 端口开 SSH、valinet 与 JayJay3071 一键安装、A/B 双槽位回滚、U 盘免电脑救砖及 15 个高频问答。" />
+  <meta name="keywords" content="宝马 NBT CarPlay, BMW NBT CarPlay, NBT 刷 CarPlay, NBT Android Auto, valinet nbt-android-auto, JayJay3071, F10 F30 F15 F25 NBT, ENET 线开 SSH, NBT 31端口 22端口, 宝马原厂主机 CarPlay" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Keiyee" />
   <link rel="canonical" href="https://nbtcarplay.208188.xyz/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NBT CarPlay 实操指南" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
   <meta property="og:url" content="https://nbtcarplay.208188.xyz/" />
-  <meta property="og:title" content="宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程" />
-  <meta property="og:description" content="涵盖主机鉴别、valinet / JayJay3071 分支选型、SSH 解锁、一键安装、A/B 双槽位回滚与 U 盘免电脑救砖的全流程中文实操指南。" />
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="宝马原厂 NBT 主机直刷有线 CarPlay / Android Auto 完整教程" />
+  <meta property="og:description" content="零拆车保留原车音质！涵盖 F 系 NBT 主机鉴别、ENET 线开 SSH（31/22 端口）、valinet / JayJay3071 一键安装、A/B 双槽位回滚与 U 盘免电脑救砖的全流程中文指南。" />
+  <meta property="og:image" content="https://nbtcarplay.208188.xyz/assets/nbt-night-interior.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="804" />
+  <meta property="og:image:alt" content="宝马 F 系原厂 NBT 主机夜间实装有线 CarPlay 驾驶舱效果图" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="宝马原厂 NBT 主机直刷有线 CarPlay / Android Auto 完整教程" />
+  <meta name="twitter:description" content="零拆车保留原车音质：ENET 线开 SSH（31/22 端口）、valinet / JayJay3071 一键部署、A/B 双槽位无缝回滚与 U 盘救砖中文实操手册。" />
+  <meta name="twitter:image" content="https://nbtcarplay.208188.xyz/assets/nbt-night-interior.webp" />
+  <meta name="twitter:image:alt" content="宝马 F 系原厂 NBT 主机夜间实装有线 CarPlay 驾驶舱效果图" />
+  <meta name="theme-color" content="#EEF2F6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B111B" media="(prefers-color-scheme: dark)" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nbtcarplay.208188.xyz/#website",
+        "name": "NBT CarPlay 实操指南",
+        "alternateName": "BMW HU_NBT CarPlay / Android Auto 中文教程",
+        "url": "https://nbtcarplay.208188.xyz/",
+        "inLanguage": ["zh-CN", "zh-TW"]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://nbtcarplay.208188.xyz/#article",
+        "mainEntityOfPage": "https://nbtcarplay.208188.xyz/",
+        "headline": "宝马原厂 NBT 主机安装与更新有线 CarPlay / Android Auto 完整教程",
+        "description": "适用于宝马 F10/F30/F15/F25 等原厂 NBT（NEXT 地图）主机的纯软件直刷有线 CarPlay / Android Auto 中文实操指南，涵盖 ENET 线准备、31/22 端口开 SSH、valinet 与 JayJay3071 一键安装、A/B 双槽位无缝回滚与 U 盘免电脑救砖。",
+        "image": "https://nbtcarplay.208188.xyz/assets/nbt-night-interior.webp",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-10",
+        "proficiencyLevel": "Beginner",
+        "keywords": "宝马 NBT CarPlay, BMW HU_NBT, valinet nbt-android-auto, JayJay3071, ENET 线, SSH 31端口, SSH 22端口, F10, F30, F15, F25",
+        "author": {
+          "@type": "Person",
+          "name": "Keiyee"
+        },
+        "publisher": {
+          "@id": "https://nbtcarplay.208188.xyz/#website"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://nbtcarplay.208188.xyz/#howto",
+        "name": "宝马原厂 NBT 主机纯软件直刷有线 CarPlay 步骤",
+        "description": "使用 ENET 诊断线和笔记本电脑，为宝马原厂 NBT（NEXT 地图）主机开启 SSH 并部署有线 CarPlay / Android Auto。",
+        "image": "https://nbtcarplay.208188.xyz/assets/nbt-night-interior.webp",
+        "totalTime": "PT60M",
+        "tool": [
+          { "@type": "HowToTool", "name": "宝马 F 系 OBD 转 RJ45 ENET 诊断数据线" },
+          { "@type": "HowToTool", "name": "Windows / macOS / Linux 笔记本电脑（或安卓手机 + Type-C 有线网卡）" },
+          { "@type": "HowToTool", "name": "FAT32 格式 U 盘（32GB 及以下）" },
+          { "@type": "HowToTool", "name": "支持完整数据传输的 iPhone / Android 数据线" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "确认原厂 NBT 主机与选型",
+            "url": "https://nbtcarplay.208188.xyz/#prep",
+            "text": "进入车机导航版本页确认显示 Road Map ... NEXT，准备好 ENET 线并确认目标分支（首推 valinet 主线）。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "选择全新安装或升级路线",
+            "url": "https://nbtcarplay.208188.xyz/#install-modes",
+            "text": "区分首次安装、同架构直接覆盖更新以及跨代/跨分支必须先卸载再重装的路线。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "开启车机 SSH（临时 31 端口或永久 22 端口）",
+            "url": "https://nbtcarplay.208188.xyz/#ssh-unlock",
+            "text": "通过 FeatureInstaller、社区 U 盘 BIN 补丁或 HU Tool 开启 SSH，可选通过 sysetshell 永久固化 22 端口。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "验证 ENET 网络与 SSH 连通",
+            "url": "https://nbtcarplay.208188.xyz/#ssh-verify",
+            "text": "通过 ENET 线连接车机 169.254.199.99，使用默认密码 ts&SK412 验证 22 或 31 端口 SSH 正常握手。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "运行一键安装器推送部署并重启验证",
+            "url": "https://nbtcarplay.208188.xyz/#install",
+            "text": "运行 Windows .exe 或 Python 版安装器推送程序，点击 Reboot head unit 重启主机，再插入扶手箱原车 USB 并在手机上点击信任。"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nbtcarplay.208188.xyz/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "相比换装 EVO 主机或加装副厂 CarPlay 模块，纯软件直刷有什么优缺点？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "纯软件直刷零拆车、零破线、仅需几十元 ENET 线，直接复用 NBT 原厂硬件解码（1280×480 点对点 60fps）与纯数字 USB 音源，完整保留 NBT 原车音质与稳定性。换装 EVO 主机价格高昂且会降低 NBT 原有音质；加装副厂模块易出现卡机黑屏且拆改线路存在安全隐患。纯软件唯一短板是原生仅支持有线 CarPlay。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "刷完会影响原车功能、倒车影像、蓝牙，或去 4S 店保养/年检吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "原车导航、收音机、倒车影像/PDC、原车蓝牙与 Music Collection 全部保留，常规保养与年检不受影响。若需 4S 店全车 ISTA 编程升级，建议提前用安装器点一次 Uninstall 清理。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "6.5 寸小屏，或者之前改过安卓大屏 / 副厂解码盒的车能刷吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "能否安装只取决于主机是否为原厂 NBT（地图版本含 NEXT 字样），6.5 寸小屏大都为 EntryNav（ROUTE）不支持；若加装过副厂解码盒建议先恢复原车直连。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "买 ENET 线有什么讲究？没有 Windows 笔记本能自己刷吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "认准宝马 F 系 OBD 转 RJ45 网口 ENET 线几十元即可。没有 Windows 笔记本也可以用 macOS、Linux 或安卓手机接 Type-C 有线网卡在 Termux 中运行 Python 版安装器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "临时 31 端口和永久 22 端口区别在哪？必须折腾永久 22 端口吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要强求，只刷一次 CarPlay 用 U 盘开临时 31 端口即可；若追求以后直连升级免插 U 盘且兼容默认 .exe，可在通 31 端口后额外固化永久 22 端口。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "插 U 盘点软件更新提示“目前无法进行操作，请稍后再试”，是失败了吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不是失败，这正是 U 盘补丁成功触发临时 31 端口的正常提示，直接连 ENET 线测试 31 端口即可。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ENET 线 ping 不通 169.254.199.99，或 SSH 报错算法过旧怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "先关闭 Wi-Fi/VPN/防火墙并等 30 秒获取 169.254.x.x 网段，或手动设置静态 IP 169.254.199.90；SSH 报算法过旧时附加 HostKeyAlgorithms 与 MACs 兼容参数，默认密码为 ts&SK412。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "安装完成并重启后，车机里找不到 CarPlay / Android Auto 菜单怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "valinet 主线入口在「多媒体」且任意界面可长按 BACK 呼出，JayJay 在 ConnectedDrive；若仍无入口需用 E-Sys 或 BimmerCode 设码开启 HU_NBT 的 REMOTE_HMI=aktiv。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "以后出新版本怎么升级？需要重新花钱买激活码或重开 SSH 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "已开永久 22 端口的车辆以后升级无需再开 SSH 也无需再花钱；valinet 12.08.15+ 同架构小版本直接覆盖写入 A/B 备用槽位，跨分支必须先 Uninstall 重启再装。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Windows Defender 拦截 .exe 报毒，或者 .exe 连不上 31 端口怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "直接改用同页面的 Python 版（-python.zip），纯源码透明且可改 port=31，或先固化永久 22 端口。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 CarPlay 隔一两分钟就断连？或首次插上 iPhone 完全没反应？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "定时断连 90% 是开启了 iPhone 个人热点，关闭即可；首次连接需插中央扶手箱原车 USB 并使用支持数据传输的数据线，保持解锁等待 2–3 分钟点击信任。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "买个几十/百元的普通无线 CarPlay 盒子（Carlinkit 等）能插上变无线吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能，市面上常规有线转无线 CarPlay 盒子在原厂 NBT 上全部不可用；无线 CarPlay 仅支持基于 Radxa ZERO 3W 的专用 Linux 桥接方案，无线 Android Auto 可用常规盒子。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "声音太小/破音、晚上画面太刺眼，或分辨率设置改完不生效怎么调？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在车机 CarPlay 设置里按 OPTION 调音频增益与夜间模式；带星号（*）的分辨率、DPI 等核心参数修改后需重启主机才能生效。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "真遇到无限重启、黑屏或卡死，没有电脑也能自救吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "valinet 12.08.15+ 只需在 FAT32 U 盘根目录新建空文件 disable_aacp.txt 插入扶手箱 USB 并等重启即可免电脑恢复原车；严禁在 SSH 执行 /sbin/shutdown。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "以后不想用了，能彻底卸载还原成完全原厂状态吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以，插上 ENET 线打开安装器点击 Uninstall 并重启主机即可完整清除 /var/opt/hmi/data/rw/ 下的程序文件，恢复纯原厂状态。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script>
     (function () {
       try {
@@ -23,7 +255,7 @@
   </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">跳到教程正文</a>
   <div class="top-stripe"></div>
 
@@ -34,7 +266,7 @@
         <button class="mobile-menu-btn" id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-sidebar">
           <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg> 目录
         </button>
-        <span class="topbar-brand">NBT CarPlay 实操指南</span>
+        <a class="topbar-brand" href="#top" title="回到页面顶部">NBT CarPlay 实操指南</a>
         <span class="topbar-meta">
           <span id="topbar-checklist-stat">准备 0/5</span>
           <span class="topbar-meta-sep" aria-hidden="true">·</span>
@@ -43,12 +275,11 @@
       </div>
       <div class="topbar-right">
         <div class="topbar-dock" role="toolbar" aria-label="快捷工具">
-          <button class="topbar-btn topbar-sync-btn" id="btn-live-topbar" type="button" title="检查 GitHub 上游实时版本" aria-label="查更新"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button>
-          <button class="topbar-btn topbar-lang-btn icon-only" id="btn-lang-toggle" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文" aria-label="切换为繁体中文"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
-          <button class="topbar-btn topbar-rescue-btn" type="button" data-open-rescue title="车机异常或无限重启急救通道" aria-label="急救"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></button>
-          <button class="topbar-btn topbar-share-btn" id="btn-share-topbar" type="button" data-share-guide="page" title="分享教程链接" aria-label="分享教程链接"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          <button class="topbar-btn topbar-rescue-btn" type="button" data-open-rescue title="车机异常或无限重启急救通道" aria-label="车机异常急救"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span class="topbar-rescue-label">急救</span></button>
+          <button class="topbar-btn topbar-share-btn" id="btn-share-topbar" type="button" data-share-guide="page" title="分享教程与二维码海报" aria-label="分享教程链接"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           <a class="topbar-btn topbar-coffee" href="#support" title="请作者 Keiyee 喝杯咖啡" aria-label="请作者 Keiyee 喝杯咖啡"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></a>
           <span class="topbar-divider" aria-hidden="true"></span>
+          <button class="topbar-btn topbar-lang-btn icon-only" id="btn-lang-toggle" type="button" data-lang-toggle data-no-zh="true" aria-pressed="false" title="切换为繁体中文" aria-label="切换为繁体中文"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
           <button class="topbar-btn topbar-icon-btn theme-toggle-btn" type="button" data-theme-toggle aria-label="切换日间/车内暗黑模式" title="切换日间/车内暗黑模式"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
         </div>
       </div>

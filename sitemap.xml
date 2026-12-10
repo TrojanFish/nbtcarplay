@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nbtcarplay.208188.xyz/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://nbtcarplay.208188.xyz/assets/nbt-night-interior.webp</image:loc>
+      <image:title>宝马原厂 NBT 主机夜间实装有线 CarPlay 效果图</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nbtcarplay.208188.xyz/assets/demo-nbt-version-next.jpg</image:loc>
+      <image:title>宝马 NBT 导航系统版本页 NEXT 字样鉴别实拍</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nbtcarplay.208188.xyz/assets/enet-cable.jpg</image:loc>
+      <image:title>宝马 F 系 OBD 转 RJ45 ENET 诊断数据线实物图</image:title>
+    </image:image>
+  </url>
+</urlset>
