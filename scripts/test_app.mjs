@@ -102,7 +102,7 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
 
 test('assets/styles.css paths, print styles, and reduced-motion support', () => {
   const css = readText('assets/styles.css');
-  assert.ok(css.includes('url("nbt-night-interior.webp")'), 'Expected relative hero image path inside assets/styles.css');
+  assert.ok(!css.includes('url("nbt-night-interior.webp")'), 'Direction A: hero photo background removed from CSS');
   assert.ok(!css.includes('url("assets/'), 'assets/styles.css must not use double assets/ prefix');
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'nbt-night-interior.webp')));
   assert.ok(css.includes('body.overlay-open'), 'Expected overlay scroll lock rule');
