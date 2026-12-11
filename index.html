@@ -1065,14 +1065,28 @@ exit</code>
           </div>
 
           <h3>实拍对照：连不上 vs 连上了（31 端口）</h3>
-          <figure class="tool-screenshot">
-            <img src="assets/ssh-fail-31.jpg" width="979" height="512" alt="CMD 终端实拍：三次 SSH 连接 31 端口均提示 Connection timed out，Test-NetConnection 显示 TcpTestSucceeded 为 false" loading="lazy" decoding="async">
-            <figcaption>连不上长这样：三次 <code translate="no">Connection timed out</code>，<code translate="no">Test-NetConnection</code> 显示 <code translate="no">TcpTestSucceeded: false</code>。注意 Ping 是通的（<code translate="no">PingSucceeded: True</code>），说明线缆和 IP 没问题，问题在 SSH 端口根本没开——回第 03 节检查补丁是否触发成功；即使加了兼容参数也一样超时，就不是算法问题。</figcaption>
-          </figure>
-          <figure class="tool-screenshot">
-            <img src="assets/ssh-success-31.jpg" width="1179" height="628" alt="CMD 终端实拍：SSH 连接 31 端口出现主机指纹提示，输入 yes 保存后出现密码提示" loading="lazy" decoding="async">
-            <figcaption>连上长这样：出现主机指纹提示时输入 <code translate="no">yes</code> 保存，再输入密码（输入时不显示星号）。第一次超时也别慌，重试一次就通了；出现 <code translate="no">#</code> 提示符即成功。</figcaption>
-          </figure>
+          <div class="shot-strip" data-shot-strip data-shot-title="实拍对照：连不上 vs 连上了（31 端口）">
+            <div class="shot-track" tabindex="0" role="region" aria-label="SSH 实拍对照图，左右滑动查看">
+              <figure class="tool-screenshot">
+                <button class="shot-zoom-btn" type="button" aria-label="点击放大查看：SSH 连接超时截图">
+                  <img src="assets/ssh-fail-31.jpg" width="979" height="512" alt="CMD 终端实拍：三次 SSH 连接 31 端口均提示 Connection timed out，Test-NetConnection 显示 TcpTestSucceeded 为 false" loading="lazy" decoding="async">
+                </button>
+                <figcaption>连不上长这样：三次 <code translate="no">Connection timed out</code>，<code translate="no">Test-NetConnection</code> 显示 <code translate="no">TcpTestSucceeded: false</code>。注意 Ping 是通的（<code translate="no">PingSucceeded: True</code>），说明线缆和 IP 没问题，问题在 SSH 端口根本没开——回第 03 节检查补丁是否触发成功；即使加了兼容参数也一样超时，就不是算法问题。</figcaption>
+              </figure>
+              <figure class="tool-screenshot">
+                <button class="shot-zoom-btn" type="button" aria-label="点击放大查看：SSH 连接成功截图">
+                  <img src="assets/ssh-success-31.jpg" width="1179" height="628" alt="CMD 终端实拍：SSH 连接 31 端口出现主机指纹提示，输入 yes 保存后出现密码提示" loading="lazy" decoding="async">
+                </button>
+                <figcaption>连上长这样：出现主机指纹提示时输入 <code translate="no">yes</code> 保存，再输入密码（输入时不显示星号）。第一次超时也别慌，重试一次就通了；出现 <code translate="no">#</code> 提示符即成功。</figcaption>
+              </figure>
+            </div>
+            <div class="shot-nav">
+              <button class="icon-btn" type="button" data-shot-prev aria-label="上一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="shot-count" aria-live="polite">1 / 2</span>
+              <button class="icon-btn" type="button" data-shot-next aria-label="下一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+              <span class="shot-hint">左右滑动查看 · 点击图片放大</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1140,18 +1154,34 @@ exit</code>
             </ol>
 
           <h3>安装器日志实拍（31 端口全新安装，版本 12.09.17）</h3>
-          <figure class="tool-screenshot">
-            <img src="assets/install-log-1.jpg" width="1179" height="628" alt="安装器日志实拍：首次提示连接超时，重试连上后开始向 Slot A 写入文件" loading="lazy" decoding="async">
-            <figcaption>（1/3）首次提示 <code translate="no">No connection … (timed out)</code> 别慌，检查线缆、IP 与点火后重试即可；重试连上后开始向 Slot A 写入文件。</figcaption>
-          </figure>
-          <figure class="tool-screenshot">
-            <img src="assets/install-log-2.jpg" width="1179" height="628" alt="安装器日志实拍：Slot A 写入完成，下次启动生效" loading="lazy" decoding="async">
-            <figcaption>（2/3）<code translate="no">Slot A is complete and is used from the next start on.</code>——槽位 A 写入完成，下次启动生效。</figcaption>
-          </figure>
-          <figure class="tool-screenshot">
-            <img src="assets/install-log-3.jpg" width="1179" height="628" alt="安装器日志实拍：显示 Done，提示重启 iDrive 后长按 BACK 打开 CarPlay" loading="lazy" decoding="async">
-            <figcaption>（3/3）<code translate="no">Done. Now restart iDrive … Then: hold BACK to open CarPlay / Android Auto.</code>——点 Reboot head unit 重启，再长按 BACK 进 CarPlay。</figcaption>
-          </figure>
+          <div class="shot-strip" data-shot-strip data-shot-title="安装器日志实拍（31 端口全新安装，版本 12.09.17）">
+            <div class="shot-track" tabindex="0" role="region" aria-label="安装器日志实拍图，左右滑动查看">
+              <figure class="tool-screenshot">
+                <button class="shot-zoom-btn" type="button" aria-label="点击放大查看：安装日志第 1 张">
+                  <img src="assets/install-log-1.jpg" width="1179" height="628" alt="安装器日志实拍：首次提示连接超时，重试连上后开始向 Slot A 写入文件" loading="lazy" decoding="async">
+                </button>
+                <figcaption>（1/3）首次提示 <code translate="no">No connection … (timed out)</code> 别慌，检查线缆、IP 与点火后重试即可；重试连上后开始向 Slot A 写入文件。</figcaption>
+              </figure>
+              <figure class="tool-screenshot">
+                <button class="shot-zoom-btn" type="button" aria-label="点击放大查看：安装日志第 2 张">
+                  <img src="assets/install-log-2.jpg" width="1179" height="628" alt="安装器日志实拍：Slot A 写入完成，下次启动生效" loading="lazy" decoding="async">
+                </button>
+                <figcaption>（2/3）<code translate="no">Slot A is complete and is used from the next start on.</code>——槽位 A 写入完成，下次启动生效。</figcaption>
+              </figure>
+              <figure class="tool-screenshot">
+                <button class="shot-zoom-btn" type="button" aria-label="点击放大查看：安装日志第 3 张">
+                  <img src="assets/install-log-3.jpg" width="1179" height="628" alt="安装器日志实拍：显示 Done，提示重启 iDrive 后长按 BACK 打开 CarPlay" loading="lazy" decoding="async">
+                </button>
+                <figcaption>（3/3）<code translate="no">Done. Now restart iDrive … Then: hold BACK to open CarPlay / Android Auto.</code>——点 Reboot head unit 重启，再长按 BACK 进 CarPlay。</figcaption>
+              </figure>
+            </div>
+            <div class="shot-nav">
+              <button class="icon-btn" type="button" data-shot-prev aria-label="上一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <span class="shot-count" aria-live="polite">1 / 3</span>
+              <button class="icon-btn" type="button" data-shot-next aria-label="下一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+              <span class="shot-hint">左右滑动查看 · 点击图片放大</span>
+            </div>
+          </div>
           </div>
 
           <div id="inst-minor" class="tab-panel">
@@ -1924,6 +1954,29 @@ exit</code>
             <strong>各平台最佳分享方式：</strong>微信群 / QQ 群建议点上方「复制推荐文案 + 链接」或直接粘贴海报图；微信朋友圈、小红书不支持正文外链跳转，保存左侧高清带码海报发图最方便，车友微信扫一扫或长按即可直达。
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot lightbox (shot strips) -->
+  <div class="shot-lightbox" id="shot-lightbox" role="dialog" aria-modal="true" aria-labelledby="shot-lightbox-title" hidden>
+    <div class="shot-lightbox-panel">
+      <div class="shot-lightbox-head">
+        <div class="shot-lightbox-title-wrap">
+          <h2 id="shot-lightbox-title">截图放大</h2>
+          <span class="shot-lightbox-sub">点图片或按按钮切换原图 / 适应屏幕</span>
+        </div>
+        <button class="icon-btn" id="shot-lightbox-close" type="button" aria-label="关闭截图放大窗口"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="shot-lightbox-stage" id="shot-lightbox-stage">
+        <img id="shot-lightbox-img" src="" alt="" decoding="async">
+      </div>
+      <p class="shot-lightbox-caption" id="shot-lightbox-caption"></p>
+      <div class="shot-lightbox-toolbar" role="group" aria-label="截图查看控制">
+        <button class="icon-btn" id="shot-lightbox-prev" type="button" aria-label="上一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="shot-lightbox-zoom" id="shot-lightbox-zoom" type="button" aria-pressed="false">查看原图</button>
+        <span class="shot-count" id="shot-lightbox-count" aria-live="polite">1 / 2</span>
+        <button class="icon-btn" id="shot-lightbox-next" type="button" aria-label="下一张截图"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </div>

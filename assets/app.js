@@ -565,13 +565,15 @@
   const rescueModal = document.getElementById('rescue-modal');
   const qrModal = document.getElementById('qr-modal');
   const shareModal = document.getElementById('share-modal');
+  const shotLightbox = document.getElementById('shot-lightbox');
 
   function syncOverlayLock() {
     const drawerOpen = Boolean(drawerMQ.matches && tocSidebar.classList.contains('open'));
     const modalOpen = Boolean(
       (rescueModal && rescueModal.classList.contains('open')) ||
       (qrModal && qrModal.classList.contains('open')) ||
-      (shareModal && shareModal.classList.contains('open'))
+      (shareModal && shareModal.classList.contains('open')) ||
+      (shotLightbox && shotLightbox.classList.contains('open'))
     );
     document.body.classList.toggle('overlay-open', drawerOpen || modalOpen);
   }
@@ -828,12 +830,141 @@
     }, { passive: true });
   }
 
+  // =====================================================
+  // 7b. Screenshot strips (swipe) + lightbox (tap to zoom)
+  // =====================================================
+  const shotLightboxImg = document.getElementById('shot-lightbox-img');
+  const shotLightboxCaption = document.getElementById('shot-lightbox-caption');
+  const shotLightboxCount = document.getElementById('shot-lightbox-count');
+  const shotLightboxStage = document.getElementById('shot-lightbox-stage');
+  const shotLightboxZoomBtn = document.getElementById('shot-lightbox-zoom');
+  const shotLightboxPrevBtn = document.getElementById('shot-lightbox-prev');
+  const shotLightboxNextBtn = document.getElementById('shot-lightbox-next');
+  const shotLightboxCloseBtn = document.getElementById('shot-lightbox-close');
+  const reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let shotList = [];
+  let shotIndex = 0;
+  let shotFull = false;
+  let lastShotFocus = null;
+  const shotStripUpdaters = [];
+
+  function setShotFull(full) {
+    shotFull = Boolean(full);
+    if (shotLightboxStage) shotLightboxStage.classList.toggle('is-full', shotFull);
+    if (shotLightboxZoomBtn) {
+      shotLightboxZoomBtn.setAttribute('aria-pressed', String(shotFull));
+      shotLightboxZoomBtn.textContent = shotFull ? '适应屏幕' : '查看原图';
+    }
+  }
+
+  function renderShot() {
+    const item = shotList[shotIndex];
+    if (!item) return;
+    if (shotLightboxImg) {
+      shotLightboxImg.src = item.src;
+      shotLightboxImg.alt = item.alt;
+    }
+    if (shotLightboxCaption) shotLightboxCaption.innerHTML = item.caption;
+    if (shotLightboxCount) shotLightboxCount.textContent = `${shotIndex + 1} / ${shotList.length}`;
+    if (shotLightboxPrevBtn) shotLightboxPrevBtn.disabled = shotIndex === 0;
+    if (shotLightboxNextBtn) shotLightboxNextBtn.disabled = shotIndex === shotList.length - 1;
+  }
+
+  function showShot(nextIndex) {
+    if (!shotList.length) return;
+    shotIndex = Math.min(shotList.length - 1, Math.max(0, nextIndex));
+    setShotFull(false);
+    renderShot();
+  }
+
+  function openShotLightbox(strip, index) {
+    if (!shotLightbox) return;
+    const title = strip ? strip.dataset.shotTitle : '';
+    const figures = strip ? Array.from(strip.querySelectorAll('figure.tool-screenshot')) : [];
+    shotList = figures.map(fig => {
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption');
+      return {
+        src: img ? img.getAttribute('src') : '',
+        alt: img ? img.getAttribute('alt') || '' : '',
+        caption: cap ? cap.innerHTML : '',
+      };
+    }).filter(item => item.src);
+    if (!shotList.length) return;
+    shotIndex = Math.min(shotList.length - 1, Math.max(0, index || 0));
+    const titleEl = document.getElementById('shot-lightbox-title');
+    if (titleEl && title) titleEl.textContent = title;
+    lastShotFocus = document.activeElement;
+    setShotFull(false);
+    renderShot();
+    shotLightbox.hidden = false;
+    shotLightbox.classList.add('open');
+    syncOverlayLock();
+    if (shotLightboxCloseBtn) shotLightboxCloseBtn.focus();
+  }
+
+  function closeShotLightbox() {
+    if (!shotLightbox) return;
+    shotLightbox.classList.remove('open');
+    shotLightbox.hidden = true;
+    syncOverlayLock();
+    if (lastShotFocus && typeof lastShotFocus.focus === 'function') lastShotFocus.focus();
+  }
+
+  document.querySelectorAll('[data-shot-strip]').forEach(strip => {
+    const track = strip.querySelector('.shot-track');
+    const figures = Array.from(strip.querySelectorAll('figure.tool-screenshot'));
+    const prevBtn = strip.querySelector('[data-shot-prev]');
+    const nextBtn = strip.querySelector('[data-shot-next]');
+    const countEl = strip.querySelector('.shot-count');
+    if (!track || !figures.length) return;
+    function itemWidth() {
+      const first = figures[0];
+      if (!first) return 0;
+      const rect = first.getBoundingClientRect();
+      return rect.width ? rect.width + 12 : 0;
+    }
+    function currentIndex() {
+      const w = itemWidth();
+      if (!w) return 0;
+      return Math.min(figures.length - 1, Math.max(0, Math.round(track.scrollLeft / w)));
+    }
+    function updateStripNav() {
+      const i = currentIndex();
+      if (countEl) countEl.textContent = `${i + 1} / ${figures.length}`;
+      if (prevBtn) prevBtn.disabled = i === 0;
+      if (nextBtn) nextBtn.disabled = i === figures.length - 1;
+    }
+    const scrollBehavior = reduceMotionMQ.matches ? 'auto' : 'smooth';
+    if (prevBtn) prevBtn.addEventListener('click', () => track.scrollBy({ left: -itemWidth(), behavior: scrollBehavior }));
+    if (nextBtn) nextBtn.addEventListener('click', () => track.scrollBy({ left: itemWidth(), behavior: scrollBehavior }));
+    track.addEventListener('scroll', updateStripNav, { passive: true });
+    figures.forEach((fig, i) => {
+      const btn = fig.querySelector('.shot-zoom-btn');
+      if (btn) btn.addEventListener('click', () => openShotLightbox(strip, i));
+    });
+    shotStripUpdaters.push(updateStripNav);
+    updateStripNav();
+  });
+  window.addEventListener('resize', () => shotStripUpdaters.forEach(fn => fn()));
+
+  if (shotLightboxCloseBtn) shotLightboxCloseBtn.addEventListener('click', closeShotLightbox);
+  if (shotLightbox) shotLightbox.addEventListener('click', e => {
+    if (e.target === shotLightbox) closeShotLightbox();
+  });
+  if (shotLightboxPrevBtn) shotLightboxPrevBtn.addEventListener('click', () => showShot(shotIndex - 1));
+  if (shotLightboxNextBtn) shotLightboxNextBtn.addEventListener('click', () => showShot(shotIndex + 1));
+  if (shotLightboxZoomBtn) shotLightboxZoomBtn.addEventListener('click', () => setShotFull(!shotFull));
+  if (shotLightboxImg) shotLightboxImg.addEventListener('click', () => setShotFull(!shotFull));
+
   document.addEventListener('keydown', event => {
-    const activeModal = rescueModal.classList.contains('open')
-      ? rescueModal
-      : (qrModal && qrModal.classList.contains('open')
-        ? qrModal
-        : (shareModal && shareModal.classList.contains('open') ? shareModal : null));
+    const activeModal = (shotLightbox && shotLightbox.classList.contains('open'))
+      ? shotLightbox
+      : (rescueModal.classList.contains('open')
+        ? rescueModal
+        : (qrModal && qrModal.classList.contains('open')
+          ? qrModal
+          : (shareModal && shareModal.classList.contains('open') ? shareModal : null)));
     if (qrModal && qrModal.classList.contains('open')) {
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
@@ -868,10 +999,15 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (shareModal && shareModal.classList.contains('open')) closeShareModal();
+      if (shotLightbox && shotLightbox.classList.contains('open')) closeShotLightbox();
+      else if (shareModal && shareModal.classList.contains('open')) closeShareModal();
       else if (qrModal && qrModal.classList.contains('open')) closeQrModal();
       else if (rescueModal.classList.contains('open')) closeRescueModal();
       else if (tocSidebar.classList.contains('open')) setTocOpen(false);
+    }
+    if (shotLightbox && shotLightbox.classList.contains('open')) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showShot(shotIndex - 1); return; }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showShot(shotIndex + 1); return; }
     }
   });
 
