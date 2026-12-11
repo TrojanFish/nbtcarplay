@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-11T19:13:23+08:00",
+  "lastSyncedAt": "2026-12-11T20:02:33+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -33,9 +33,9 @@ window.NBT_RELEASES_DATA = {
       "curated": false,
       "autoAdded": true,
       "extraTags": [
-        "自动增量同步"
+        "自动增量同步 · 手工译"
       ],
-      "summary": "2026.12.11.24-6b4d4a6d",
+      "summary": "槽位只需验证一次，反馈改走讨论区",
       "url": "https://github.com/valinet/nbt-aacp/releases/tag/v2026.12.11.24-6b4d4a6d",
       "assets": [
         {
@@ -57,43 +57,43 @@ window.NBT_RELEASES_DATA = {
       "changes": [
         {
           "type": "new",
-          "html": "Stability notice while a new version proves itself"
+          "html": "<strong>新增新版本验证期稳定性提示</strong>：新版本在完成验证前显示稳定性提示。"
         },
         {
           "type": "chg",
-          "html": "Slots: prove a version once, not at every start"
+          "html": "<strong>槽位验证改为只需一次</strong>：版本只需验证一次，不再每次启动都验证。"
         },
         {
-          "type": "fix",
-          "html": "Move bug reports and feature ideas to Discussions"
+          "type": "chg",
+          "html": "<strong>问题反馈与功能建议改走 Discussions</strong>：Bug 报告与功能建议改到 Discussions 提交。"
         },
         {
-          "type": "fix",
-          "html": "Turn the bug report template into a form"
+          "type": "chg",
+          "html": "<strong>Bug 报告模板改为表单</strong>：Bug 报告模板改成表单填写。"
         },
         {
-          "type": "fix",
-          "html": "Skip the build for pushes that only change docs or templates"
+          "type": "chg",
+          "html": "<strong>仅改文档或模板的推送跳过构建</strong>：只改文档或模板的推送不再触发构建。"
         },
         {
           "type": "new",
-          "html": "Add navigation app, installer, coding and privacy check to the form"
+          "html": "<strong>表单新增导航应用、安装器、编程与隐私检查项</strong>：表单新增导航应用、安装器、编程与隐私检查项。"
         },
         {
           "type": "chg",
-          "html": "Ask for car model and build year separately"
+          "html": "<strong>车型与生产年份分开填写</strong>：表单把车型与生产年份分开询问。"
         },
         {
           "type": "chg",
-          "html": "Tidy the wording of the Compatibility Reports form"
+          "html": "<strong>优化兼容性报告表单措辞</strong>：整理兼容性报告表单的措辞。"
         },
         {
           "type": "chg",
-          "html": "Rework the Compatibility Reports discussion form"
+          "html": "<strong>重做兼容性报告讨论表单</strong>：重做兼容性报告讨论表单。"
         },
         {
           "type": "new",
-          "html": "Add a form for the Compatibility Reports discussion category"
+          "html": "<strong>新增兼容性报告讨论区表单</strong>：为兼容性报告讨论区新增表单。"
         }
       ]
     },
