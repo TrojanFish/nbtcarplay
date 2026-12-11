@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>宝马原厂 NBT 主机直刷有线 CarPlay / Android Auto 完整教程 — NBT CarPlay 实操指南</title>
-  <meta name="description" content="适用于宝马 F10/F30/F15/F25 等原厂 NBT（NEXT 地图）主机的纯软件直刷有线 CarPlay / Android Auto 中文实操手册：零拆车保留原车音质，涵盖 ENET 线准备、31/22 端口开 SSH、valinet 与 JayJay3071 一键安装、A/B 双槽位回滚、U 盘免电脑救砖及 15 个高频问答。" />
+  <meta name="description" content="适用于宝马 F10/F30/F15/F25 等原厂 NBT（NEXT 地图）主机的纯软件直刷有线 CarPlay / Android Auto 中文实操手册：零拆车保留原车音质，涵盖 ENET 线准备、31/22 端口开 SSH、valinet 与 JayJay3071 一键安装、A/B 双槽位回滚、U 盘免电脑救砖及 16 个高频问答。" />
   <meta name="keywords" content="宝马 NBT CarPlay, BMW NBT CarPlay, NBT 刷 CarPlay, NBT Android Auto, valinet nbt-android-auto, JayJay3071, F10 F30 F15 F25 NBT, ENET 线开 SSH, NBT 31端口 22端口, 宝马原厂主机 CarPlay" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Keiyee" />
@@ -160,6 +160,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "不需要强求，只刷一次 CarPlay 用 U 盘开临时 31 端口即可；若追求以后直连升级免插 U 盘且兼容默认 .exe，可在通 31 端口后额外固化永久 22 端口。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "永久开启 22 端口有什么风险？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "22 端口一旦永久开启，任何能插 ENET 线连上车机的人，用公开的默认密码就能拿到 root 权限；只刷一次用临时 31 端口即可，重启就关。22 只监听有线网卡，不连互联网，远程攻击进不来，风险主要在物理接触。"
             }
           },
           {
@@ -1326,7 +1334,7 @@ exit</code>
           <span class="step-badge">08</span> 高频问答（Q&amp;A）
           <span class="tag-pill">先看一句结论 · 按需展开</span>
         </h2>
-        <p>汇总车友实操中最常问的 15 个问题，按场景分类筛选或输入关键词即可速查（支持手机单手点按展开与一键全部折叠）。</p>
+        <p>汇总车友实操中最常问的 16 个问题，按场景分类筛选或输入关键词即可速查（支持手机单手点按展开与一键全部折叠）。</p>
 
         <div class="qa-toolbar">
           <div class="qa-search-row">
@@ -1347,15 +1355,15 @@ exit</code>
               <button type="button" class="changelog-search-clear" id="qa-search-clear" aria-label="清空问答搜索" title="清空搜索" hidden><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
             <div class="qa-toolbar-meta">
-              <span class="qa-match-count" id="qa-match-count" aria-live="polite">共 15 条问答</span>
+              <span class="qa-match-count" id="qa-match-count" aria-live="polite">共 16 条问答</span>
               <button type="button" class="qa-toggle-all-btn" id="qa-toggle-all" aria-expanded="false">全部展开</button>
             </div>
           </div>
 
           <div class="filter-pills" id="qa-filters" role="group" aria-label="按场景筛选问答">
-            <button class="filter-btn active" type="button" data-qa-filter="all" aria-pressed="true">全部（15）</button>
+            <button class="filter-btn active" type="button" data-qa-filter="all" aria-pressed="true">全部（16）</button>
             <button class="filter-btn" type="button" data-qa-filter="prep" aria-pressed="false">动手前（4）</button>
-            <button class="filter-btn" type="button" data-qa-filter="ssh" aria-pressed="false">开 SSH 与连网（3）</button>
+            <button class="filter-btn" type="button" data-qa-filter="ssh" aria-pressed="false">开 SSH 与连网（4）</button>
             <button class="filter-btn" type="button" data-qa-filter="install" aria-pressed="false">安装与升级（3）</button>
             <button class="filter-btn" type="button" data-qa-filter="usage" aria-pressed="false">日常音画（3）</button>
             <button class="filter-btn" type="button" data-qa-filter="rescue" aria-pressed="false">卸载与救砖（2）</button>
@@ -1438,7 +1446,7 @@ exit</code>
             </div>
           </article>
 
-          <!-- SSH & Network (3) -->
+          <!-- SSH & Network (4) -->
           <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="31 端口 22 端口 永久 临时 区别 必须 HU Tool">
             <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-5" id="qa-btn-5">
               <span class="qa-trigger-main">
@@ -1457,16 +1465,33 @@ exit</code>
             </div>
           </article>
 
-          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="目前无法进行操作 请稍后再试 U盘 UPD12345 UPD01234 失败 报错">
+          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="22 端口 永久 风险 安全 root 密码 默认密码 物理接触">
             <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-6" id="qa-btn-6">
               <span class="qa-trigger-main">
                 <span class="qa-code">Q06</span>
+                <span class="qa-cat-tag">开 SSH</span>
+                <span class="qa-q-text">永久开启 22 端口有什么风险？</span>
+              </span>
+              <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="qa-panel" id="qa-panel-6" role="region" aria-labelledby="qa-btn-6" inert>
+              <div class="qa-panel-inner">
+                <p class="qa-verdict"><strong>结论：</strong>22 端口一旦永久开启，任何能插 ENET 线连上车机的人，用公开的默认密码就能拿到 root 权限；只刷一次的话，31 端口临时开、重启就关，风险面小得多。22 只监听有线网卡，不连互联网，远程攻击进不来。</p>
+                <p>风险主要在物理接触：修车、借车、卖车时，别让不信任的人插 ENET 线连车机。默认密码 <code translate="no">ts&amp;SK412</code> 是公开的，本教程里就写着；只刷一次 CarPlay 就别固化 22，用 31 端口就够了。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="目前无法进行操作 请稍后再试 U盘 UPD12345 UPD01234 失败 报错">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-7" id="qa-btn-7">
+              <span class="qa-trigger-main">
+                <span class="qa-code">Q07</span>
                 <span class="qa-cat-tag">开 SSH</span>
                 <span class="qa-q-text">插 U 盘点软件更新提示“目前无法进行操作，请稍后再试”，是失败了吗？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-6" role="region" aria-labelledby="qa-btn-6" inert>
+            <div class="qa-panel" id="qa-panel-7" role="region" aria-labelledby="qa-btn-7" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>不是失败，这正是 U 盘补丁成功触发临时 31 端口的正常提示！</p>
                 <p>看到该提示后不要反复重刷，直接连 ENET 线按第 04 节探测 31 端口即可；若此时端口尚未响应，保持 U 盘插着让车辆锁车完整休眠一次后再唤醒测试。只有明确提示“不兼容”或根本识别不到文件时，才说明补丁未命中（需检查是否 FAT32 / 去掉了 <code translate="no">.txt</code> / 核对主机内部 VIN）。</p>
@@ -1476,15 +1501,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="ssh" data-qa-keywords="ping 不通 169.254.199.99 连不上 超时 密码 算法 不兼容 HostKeyAlgorithms MACs">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-7" id="qa-btn-7">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-8" id="qa-btn-8">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q07</span>
+                <span class="qa-code">Q08</span>
                 <span class="qa-cat-tag">开 SSH</span>
                 <span class="qa-q-text">ENET 线 ping 不通 169.254.199.99，或 SSH 报错算法过旧怎么办？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-7" role="region" aria-labelledby="qa-btn-7" inert>
+            <div class="qa-panel" id="qa-panel-8" role="region" aria-labelledby="qa-btn-8" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>ping 不通先关 Wi-Fi / VPN / 防火墙并等 30 秒拿 <code translate="no">169.254.x.x</code>；报算法不兼容直接复制第 04 节旧算法参数。</p>
                 <p>如果自动获取不到网段，给有线网卡手动设静态 IP <code translate="no">169.254.199.90</code>、掩码 <code translate="no">255.255.0.0</code>、网关留空。NBT 内置老旧 QNX SSH，新版 Windows / macOS 终端需附带 <code translate="no">-o HostKeyAlgorithms=+ssh-rsa,ssh-dss -o MACs=+hmac-sha1...</code> 参数才能握手，默认密码为 <code translate="no">ts&amp;SK412</code>。</p>
@@ -1495,15 +1520,15 @@ exit</code>
 
           <!-- Install & Upgrade (3) -->
           <article class="qa-item" data-qa-cat="install" data-qa-keywords="找不到 菜单 多媒体 ConnectedDrive BACK REMOTE_HMI 6NR 设码">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-8" id="qa-btn-8">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-9" id="qa-btn-9">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q08</span>
+                <span class="qa-code">Q09</span>
                 <span class="qa-cat-tag">安装与升级</span>
                 <span class="qa-q-text">安装完成并重启后，车机里找不到 CarPlay / Android Auto 菜单怎么办？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-8" role="region" aria-labelledby="qa-btn-8" inert>
+            <div class="qa-panel" id="qa-panel-9" role="region" aria-labelledby="qa-btn-9" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>先确认有没有找对入口（valinet 在「多媒体」且可长按 <code translate="no">BACK</code>；JayJay 在 ConnectedDrive），仍无入口需设码 <code translate="no">REMOTE_HMI=aktiv</code>。</p>
                 <p>首先确认安装后已经执行了 <strong>Reboot head unit</strong> 重启主机；其次部分车辆未开通互联驾驶相关功能，需用 E-Sys 或 BimmerCode 把 <code translate="no">HU_NBT → REMOTE_HMI</code> 设为 <code translate="no">aktiv</code>（少数固件还需在 VO 加 <code translate="no">6NR</code> 后重新 VO 设码）。</p>
@@ -1513,15 +1538,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="install" data-qa-keywords="更新 升级 新版本 重新开 SSH 激活码 A/B 槽位 跨分支 卸载">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-9" id="qa-btn-9">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-10" id="qa-btn-10">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q09</span>
+                <span class="qa-code">Q10</span>
                 <span class="qa-cat-tag">安装与升级</span>
                 <span class="qa-q-text">以后出新版本怎么升级？需要重新花钱买激活码或重开 SSH 吗？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-9" role="region" aria-labelledby="qa-btn-9" inert>
+            <div class="qa-panel" id="qa-panel-10" role="region" aria-labelledby="qa-btn-10" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>已开永久 22 端口的车辆以后升级无需再开 SSH，也无需再花钱；同架构直接覆盖，跨分支必须先卸载再装。</p>
                 <p>在 <code translate="no">valinet 12.08.15+</code> 内部小版本更新时，直接插 ENET 线点 <strong>Install / Update</strong> 会自动写入 A/B 备用槽位，不满意还能一键切回旧版；如果是从早期旧版或 <code translate="no">JayJay3071</code> 切换过来，务必先 <strong>Uninstall → 重启 → 再安装新版</strong>。</p>
@@ -1531,15 +1556,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="install" data-qa-keywords="报毒 拦截 杀毒软件 Defender exe Python paramiko 端口 31">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-10" id="qa-btn-10">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-11" id="qa-btn-11">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q10</span>
+                <span class="qa-code">Q11</span>
                 <span class="qa-cat-tag">安装与升级</span>
                 <span class="qa-q-text">Windows Defender 拦截 .exe 报毒，或者 .exe 连不上 31 端口怎么办？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-10" role="region" aria-labelledby="qa-btn-10" inert>
+            <div class="qa-panel" id="qa-panel-11" role="region" aria-labelledby="qa-btn-11" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>直接改用同页面的 <strong>Python 版（<code translate="no">-python.zip</code>）</strong>，纯源码明文透明、不怕杀软误报，且可直接改端口为 31。</p>
                 <p>Windows <code translate="no">.exe</code> 安装器由 PyInstaller 打包且无商业签名，容易被 Defender 误报；31 端口用户若遇 <code translate="no">.exe</code> 写死 22 端口，既可以用 Python 版改 <code translate="no">port=31</code>，也可以先完成第 03 节的永久 22 端口固化步骤。</p>
@@ -1550,15 +1575,15 @@ exit</code>
 
           <!-- Daily Usage & AV (3) -->
           <article class="qa-item" data-qa-cat="usage" data-qa-keywords="断连 掉线 热点 个人热点 没反应 信任 数据线 充电线 USB MFi 认证">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-11" id="qa-btn-11">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-12" id="qa-btn-12">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q11</span>
+                <span class="qa-code">Q12</span>
                 <span class="qa-cat-tag">日常音画</span>
                 <span class="qa-q-text">为什么 CarPlay 隔一两分钟就断连？或首次插上 iPhone 完全没反应？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-11" role="region" aria-labelledby="qa-btn-11" inert>
+            <div class="qa-panel" id="qa-panel-12" role="region" aria-labelledby="qa-btn-12" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>定时断连 90% 是开了 <strong>iPhone 个人热点</strong>；首次插线无反应通常是握手未满 2–3 分钟、用了仅充电线，或数据线没有苹果 MFi 认证。</p>
                 <p>请关闭 iPhone 个人热点（开启时约每分钟触发一次 USB 重置）；数据线必须是<strong>苹果 MFi 认证线</strong>，未认证的一律连不上 CarPlay（仅充电线也不行），并插在<strong>中央扶手箱原车 USB 口</strong>（不要插点烟器充电口）；首次配对保持手机解锁耐心等 2–3 分钟，看到“信任此电脑”立即点信任。</p>
@@ -1568,15 +1593,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="usage" data-qa-keywords="无线 盒子 Carlinkit 君用 转无线 Radxa ZERO 3W Android Auto">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-12" id="qa-btn-12">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-13" id="qa-btn-13">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q12</span>
+                <span class="qa-code">Q13</span>
                 <span class="qa-cat-tag">日常音画</span>
                 <span class="qa-q-text">买个几十/百元的普通无线 CarPlay 盒子（Carlinkit 等）能插上变无线吗？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-12" role="region" aria-labelledby="qa-btn-12" inert>
+            <div class="qa-panel" id="qa-panel-13" role="region" aria-labelledby="qa-btn-13" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong><strong>不能，别白花钱！</strong>市面上常规有线转无线 CarPlay 盒子在原厂 NBT 上全部不可用。</p>
                 <p>原厂 NBT 硬件不支持标准 CarPlay 盒子所需的 USB 主从角色切换（Role Switch）。目前无线 CarPlay 只能使用基于微型 Linux 板（如 Radxa ZERO 3W）的专用桥接方案；不过<strong>无线 Android Auto</strong> 可以使用常规盒子（如 E-Boda AA30）。</p>
@@ -1586,15 +1611,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="usage" data-qa-keywords="声音 音量 增益 破音 夜间模式 白天 黑夜 分辨率 设置 不生效 星号">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-13" id="qa-btn-13">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-14" id="qa-btn-14">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q13</span>
+                <span class="qa-code">Q14</span>
                 <span class="qa-cat-tag">日常音画</span>
                 <span class="qa-q-text">声音偏小、想开夜间模式，或者改完高级设置后没有生效怎么办？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-13" role="region" aria-labelledby="qa-btn-13" inert>
+            <div class="qa-panel" id="qa-panel-14" role="region" aria-labelledby="qa-btn-14" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>音量与日夜主题都在车机 <code translate="no">Settings → Advanced</code> 里调；凡是名称带 <code translate="no">*</code> 号的选项，改完必须重启主机才生效。</p>
                 <p><code translate="no">valinet 12.08.15+</code> 内置 <strong>-24..+24 dB 实时音频增益</strong>（滑动即时试听）与 CarPlay / AA 双系统日夜主题（<code translate="no">Color scheme</code>）；调整带 <code translate="no">*</code> 号的解码或分辨率项后，直接点车机菜单里的 <strong>Advanced → Reboot</strong> 即可生效。</p>
@@ -1605,15 +1630,15 @@ exit</code>
 
           <!-- Uninstall & Rescue (2) -->
           <article class="qa-item" data-qa-cat="rescue" data-qa-keywords="反复重启 无限重启 黑屏 死机 变砖 救砖 disable_aacp U盘 回滚">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-14" id="qa-btn-14">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-15" id="qa-btn-15">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q14</span>
+                <span class="qa-code">Q15</span>
                 <span class="qa-cat-tag">卸载与救砖</span>
                 <span class="qa-q-text">车机突然反复重启、黑屏或新版不好用，怎么免电脑快速自救？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-14" role="region" aria-labelledby="qa-btn-14" inert>
+            <div class="qa-panel" id="qa-panel-15" role="region" aria-labelledby="qa-btn-15" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>先拔掉手机；<code translate="no">valinet 12.08.15+</code> 往 FAT32 U 盘根目录放空白 <code translate="no">disable_aacp.txt</code> 插入扶手箱重启即可免电脑停用。</p>
                 <p>如果只是新版体验不如上一版，直接进车机 <strong>Settings → About</strong> 一键切换 <strong>Slot A / B</strong> 回滚旧版；切记绝对不要在 SSH 里手敲 <code translate="no">/sbin/shutdown</code>，车机黑屏也不会影响发动机、刹车和转向，车照常能开。</p>
@@ -1623,15 +1648,15 @@ exit</code>
           </article>
 
           <article class="qa-item" data-qa-cat="rescue" data-qa-keywords="卸载 还原 恢复出厂 彻底删除 留痕迹 卖车">
-            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-15" id="qa-btn-15">
+            <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-16" id="qa-btn-16">
               <span class="qa-trigger-main">
-                <span class="qa-code">Q15</span>
+                <span class="qa-code">Q16</span>
                 <span class="qa-cat-tag">卸载与救砖</span>
                 <span class="qa-q-text">卖车或不想用了，能彻底卸载恢复到原厂状态吗？</span>
               </span>
               <span class="qa-chevron" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
             </button>
-            <div class="qa-panel" id="qa-panel-15" role="region" aria-labelledby="qa-btn-15" inert>
+            <div class="qa-panel" id="qa-panel-16" role="region" aria-labelledby="qa-btn-16" inert>
               <div class="qa-panel-inner">
                 <p class="qa-verdict"><strong>结论：</strong>完全可以一键彻底还原。连上 ENET 线打开安装器点击 <strong>Uninstall</strong> 并重启主机即可清空全部程序文件。</p>
                 <p>由于所有组件都隔离在 <code translate="no">/var/opt/hmi/data/rw/</code> 可写目录内，卸载重启后多媒体菜单和原车系统即刻恢复出厂状态，不残留任何插件进程。</p>
@@ -1643,7 +1668,7 @@ exit</code>
 
         <div class="qa-empty" id="qa-empty" hidden>
           <p>没有找到包含当前关键词的问答。</p>
-          <button type="button" class="qa-toggle-all-btn" id="qa-reset-btn">清空筛选查看全部 15 条</button>
+          <button type="button" class="qa-toggle-all-btn" id="qa-reset-btn">清空筛选查看全部 16 条</button>
         </div>
       </section>
 
