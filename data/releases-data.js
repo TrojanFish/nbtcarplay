@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-11T05:28:39+08:00",
+  "lastSyncedAt": "2026-12-11T19:13:23+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -23,6 +23,80 @@ window.NBT_RELEASES_DATA = {
     }
   ],
   "releases": [
+    {
+      "id": "valinet:v2026.12.11.24-6b4d4a6d",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.11.24-6b4d4a6d",
+      "publishedAt": "2026-12-11T06:30:45Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步"
+      ],
+      "summary": "2026.12.11.24-6b4d4a6d",
+      "url": "https://github.com/valinet/nbt-aacp/releases/tag/v2026.12.11.24-6b4d4a6d",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.11.24-6b4d4a6d-python.zip",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.11.24-6b4d4a6d/NBT-AndroidAuto-Installer-2026.12.11.24-6b4d4a6d-python.zip",
+          "sizeMB": 2.33
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.11.24-6b4d4a6d.exe",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.11.24-6b4d4a6d/NBT-AndroidAuto-Installer-2026.12.11.24-6b4d4a6d.exe",
+          "sizeMB": 17.8
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.11.24-6b4d4a6d/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "new",
+          "html": "Stability notice while a new version proves itself"
+        },
+        {
+          "type": "chg",
+          "html": "Slots: prove a version once, not at every start"
+        },
+        {
+          "type": "fix",
+          "html": "Move bug reports and feature ideas to Discussions"
+        },
+        {
+          "type": "fix",
+          "html": "Turn the bug report template into a form"
+        },
+        {
+          "type": "fix",
+          "html": "Skip the build for pushes that only change docs or templates"
+        },
+        {
+          "type": "new",
+          "html": "Add navigation app, installer, coding and privacy check to the form"
+        },
+        {
+          "type": "chg",
+          "html": "Ask for car model and build year separately"
+        },
+        {
+          "type": "chg",
+          "html": "Tidy the wording of the Compatibility Reports form"
+        },
+        {
+          "type": "chg",
+          "html": "Rework the Compatibility Reports discussion form"
+        },
+        {
+          "type": "new",
+          "html": "Add a form for the Compatibility Reports discussion category"
+        }
+      ]
+    },
     {
       "id": "valinet:v2026.12.09.17-4355f6bc",
       "repoId": "valinet",
