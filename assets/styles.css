@@ -2980,6 +2980,18 @@ html[data-theme="dark"] .coffee-icon-chip {
 .coffee-contact-item:active {
   transform: translateY(1px);
 }
+.coffee-xhs-icon {
+  color: var(--danger);
+}
+.coffee-contact-ext {
+  opacity: 0.55;
+  margin-left: -1px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.coffee-contact-item:hover .coffee-contact-ext {
+  opacity: 0.95;
+  transform: translate(1px, -1px);
+}
 .coffee-contact-group {
   display: inline-flex;
   align-items: center;

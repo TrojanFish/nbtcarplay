@@ -108,6 +108,7 @@ test('index.html structure, SEO metadata, local assets, and internal anchors', (
   }
   assert.match(html, /src="assets\/enet-cable\.jpg"/, 'Expected ENET cable reference image in index.html');
   assert.match(html, /href="https:\/\/u\.jd\.com\/m170EX3"/, 'Expected JD purchase link for ENET cable');
+  assert.match(html, /href="https:\/\/www\.xiaohongshu\.com\/user\/profile\/6791d0f1000000000d0093a8"/, 'Expected author Xiaohongshu profile link');
   assert.match(html, /setk SYS_DEBUG=0x01/, 'Expected permanent 22-port sysetshell guide in index.html');
   assert.match(html, /data-open-qr/, 'Expected direct click-to-zoom trigger on support QR');
   assert.match(html, /data-qr-preset="70"/, 'Expected 70% full-poster QR preset');
