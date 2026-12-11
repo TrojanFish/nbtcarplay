@@ -448,6 +448,10 @@ test('data/releases-data.js schema, tracked repos, and release URLs', () => {
   assert.ok(data.releases && typeof data.releases.length === 'number');
   const releases = Array.from(data.releases);
   assert.ok(releases.length >= 6);
+  assert.ok(
+    !releases.some((r) => r.id === 'valinet:v2026.12.10.18-17899863'),
+    'Retracted upstream release v2026.12.10.18-17899863 should be removed'
+  );
   for (const rel of releases) {
     assert.ok(rel.id && rel.repoId && rel.tag && rel.summary);
     assert.match(rel.url, /^https:\/\//);
@@ -455,6 +459,91 @@ test('data/releases-data.js schema, tracked repos, and release URLs', () => {
       assert.ok(asset.name);
       assert.match(asset.url, /^https:\/\//);
     }
+  }
+});
+
+test('src/index.js Worker download relay upstream & GitHub Releases mirror fallback', async () => {
+  const { default: worker } = await import('../src/index.js');
+  const origFetch = globalThis.fetch;
+  const dummyEnv = {
+    ASSETS: {
+      fetch: async () => new Response('static-ok', { status: 200 }),
+    },
+  };
+
+  try {
+    // 1) Upstream 200 serves upstream directly without hitting mirror
+    let calledUrls = [];
+    globalThis.fetch = async (url) => {
+      calledUrls.push(String(url));
+      return new Response('upstream-bin', {
+        status: 200,
+        headers: { 'content-type': 'application/octet-stream', 'content-length': '12' },
+      });
+    };
+    const okRes = await worker.fetch(
+      new Request('https://nbtcarplay.208188.xyz/download/valinet/nbt-android-auto/releases/download/v2026.12.09.17-4355f6bc/NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc.exe'),
+      dummyEnv
+    );
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get('x-download-source'), 'upstream');
+    assert.equal(await okRes.text(), 'upstream-bin');
+    assert.equal(calledUrls.length, 1);
+
+    // 2) Upstream 404 falls back to deterministic mirror-valinet-{tag} for both repo aliases
+    for (const repoName of ['nbt-android-auto', 'nbt-aacp']) {
+      calledUrls = [];
+      globalThis.fetch = async (url) => {
+        const s = String(url);
+        calledUrls.push(s);
+        if (s.includes('TrojanFish/nbtcarplay')) {
+          return new Response('mirror-bin', { status: 200 });
+        }
+        return new Response('not found', { status: 404 });
+      };
+      const fbRes = await worker.fetch(
+        new Request(`https://nbtcarplay.208188.xyz/download/valinet/${repoName}/releases/download/v2026.12.09.17-4355f6bc/NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc.exe`),
+        dummyEnv
+      );
+      assert.equal(fbRes.status, 200);
+      assert.equal(fbRes.headers.get('x-download-source'), 'mirror');
+      assert.equal(await fbRes.text(), 'mirror-bin');
+      assert.equal(
+        calledUrls[1],
+        'https://github.com/TrojanFish/nbtcarplay/releases/download/mirror-valinet-v2026.12.09.17-4355f6bc/NBT-AndroidAuto-Installer-2026.12.09.17-4355f6bc.exe'
+      );
+    }
+
+    // 3) Upstream network error falls back to mirror for community patch
+    calledUrls = [];
+    globalThis.fetch = async (url) => {
+      const s = String(url);
+      calledUrls.push(s);
+      if (s.includes('TrojanFish/nbtcarplay')) {
+        return new Response('patch-mirror', { status: 200 });
+      }
+      throw new Error('upstream down');
+    };
+    const patchRes = await worker.fetch(
+      new Request('https://nbtcarplay.208188.xyz/download/community/UPD01234.bin.txt'),
+      dummyEnv
+    );
+    assert.equal(patchRes.status, 200);
+    assert.equal(patchRes.headers.get('x-download-source'), 'mirror');
+    assert.equal(
+      calledUrls[1],
+      'https://github.com/TrojanFish/nbtcarplay/releases/download/mirror-community/UPD01234.bin.txt'
+    );
+
+    // 4) Both upstream 404 and mirror 404 return 404
+    globalThis.fetch = async () => new Response('missing', { status: 404 });
+    const missingRes = await worker.fetch(
+      new Request('https://nbtcarplay.208188.xyz/download/valinet/nbt-aacp/releases/download/v2026.12.10.18-17899863/SHA256SUMS.txt'),
+      dummyEnv
+    );
+    assert.equal(missingRes.status, 404);
+  } finally {
+    globalThis.fetch = origFetch;
   }
 });
 

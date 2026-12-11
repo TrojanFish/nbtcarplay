@@ -48,11 +48,18 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/releases-data.js
-            git commit -m "chore: 增量同步上游新版本 ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git commit -m "chore: 同步上游版本变更 ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           else
             echo "No incremental changes to commit."
           fi
+
+      - name: Mirror active release binaries to repository Releases
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MIRROR_REPO: ${{ github.repository }}
+        run: python scripts/mirror_releases.py
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -63,17 +70,20 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev --no-package-lock --no-audit --no-fund; fi
           python scripts/sync_releases.py --validate
+          python scripts/mirror_releases.py --validate
           npm run lint
           npm test
 
       - name: Stage clean static site files
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html robots.txt sitemap.xml _site/
           cp -r data _site/
           cp -r assets _site/
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/robots.txt
+          test -s _site/sitemap.xml
           test -s _site/assets/styles.css
           test -s _site/assets/app.js
           test -s _site/data/releases-data.js

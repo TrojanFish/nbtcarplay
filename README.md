@@ -3,10 +3,10 @@
 在线访问地址：**https://nbtcarplay.208188.xyz/**
 
 本项目采用 **实时增量更新 + GitHub Pages / Cloudflare Workers 双平台静态托管架构**：
-1. **GitHub Actions 定时增量归档**：每 2 小时自动检查 `valinet/nbt-android-auto` 与 `JayJay3071/nbt-android-auto` 的最新 Release，仅增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志，并自动部署到 GitHub Pages。
-2. **前端实时检测与自动刷新**：页面先恢复上次查询结果；15 分钟缓存过期后会自动重新查询 GitHub。按钮可随时强制拉取，发现未归档的新版本时即时置顶展示并提供安装包下载。
-3. **Cloudflare 下载中转**：Worker 对指定 GitHub Release 路径进行流式转发；网站也镜像提供用户提交的 HU Tool 压缩包，保留来源和安全提示。
-4. **静态网站资源**：包含夜间车内背景、教程截图、`data/` 版本数据。GitHub Pages 工作流将网页及 `assets/` 一并发布；Cloudflare Workers 用 Wrangler 静态资源规则排除后台脚本和配置。
+1. **GitHub Actions 定时增量归档与自动剔除**：每 2 小时自动检查 `valinet/nbt-android-auto` 与 `JayJay3071/nbt-android-auto` 的最新 Release，增量追加新增版本至 `data/releases-data.js`，不覆盖已精校的中文历史日志；若上游作者撤回/删除了刚发布的非精校版本（经单标签 API 二次确认 404），会自动从列表剔除，并自动部署到 GitHub Pages。
+2. **自有 GitHub Releases 自动镜像与中转兜底**：同步任务会自动将当前有效版本的安装包（`.exe`/`.zip`/`SHA256SUMS.txt`）及社区补丁 `UPD01234.bin.txt` 备份到本仓库 Releases（`mirror-<repo>-<tag>` / `mirror-community`）；Cloudflare Workers 与本地 Express 下载中转优先从上游拉取，若上游返回 404 或异常则自动无缝切换至本仓库镜像兜底。
+3. **前端实时检测与自动刷新**：页面先恢复上次查询结果；15 分钟缓存过期后会自动重新查询 GitHub。按钮可随时强制拉取，发现未归档的新版本时即时置顶展示并提供安装包下载。
+4. **静态网站资源**：包含夜间车内背景、教程截图、`data/` 版本数据、`robots.txt` 与 `sitemap.xml`。GitHub Pages 工作流与 Cloudflare Workers 均保持同步发布。
 5. **离线查阅与简繁切换**：数据文件采用 `<script src="data/releases-data.js">` 加载；下载完整站点文件后，可离线打开页面，并支持一键切换简体 / 繁体中文显示。
 
 ---
@@ -16,25 +16,28 @@
 ```text
 nbtcarplay/
 ├── index.html                        # 教程主页面（支持离线浏览与独立资源引用）
-├── server.js                         # 本地 Express 静态服务与下载中转入口
+├── server.js                         # 本地 Express 静态服务与下载中转（含镜像兜底）
 ├── package.json                      # 本地开发、校验与测试脚本配置
+├── robots.txt / sitemap.xml          # 搜索引擎抓取配置与站点地图
 ├── src/
-│   └── index.js                      # Cloudflare Worker（静态资源路由与下载中转）
+│   └── index.js                      # Cloudflare Worker（静态资源路由与下载中转 + 镜像兜底）
 ├── assets/
 │   ├── styles.css                    # 模块化样式表（主题变量与响应式布局）
 │   ├── zh-convert.js                 # 零依赖离线简体 / 繁体中文切换引擎
-│   ├── app.js                        # 模块化前端交互（版本筛选、向导、搜索快捷键）
-│   ├── nbt-night-interior.webp        # 网站背景
-│   ├── hutool/                        # 教程截图
-│   └── downloads/                     # HU Tool 网络收集压缩包
+│   ├── qr-gen.js                     # 零依赖离线二维码生成引擎（分享海报）
+│   ├── app.js                        # 模块化前端交互（版本筛选、向导、Q&A、分享海报）
+│   ├── nbt-night-interior.webp       # 社交分享封面图
+│   ├── hutool/                       # 教程截图
+│   └── downloads/                    # HU Tool 网络收集压缩包
 ├── data/
 │   └── releases-data.js              # 增量版本数据库（自动维护，保留精校历史）
 ├── scripts/
-│   ├── sync_releases.py              # 零依赖 Python 增量同步脚本（支持可选 AI 翻译）
-│   └── test_app.mjs                  # 自动化回归测试（页面引用、数据校验与路由检查）
+│   ├── sync_releases.py              # 零依赖 Python 增量同步与撤回版本自动剔除脚本
+│   ├── mirror_releases.py            # 零依赖 Python 安装包镜像备份至自有 Releases 脚本
+│   └── test_app.mjs                  # 自动化回归测试（页面引用、数据校验、中转与兜底测试）
 ├── .github/
 │   └── workflows/
-│       └── auto-update.yml           # 定时增量同步 + 自动测试 + GitHub Pages 部署
+│       └── auto-update.yml           # 定时增量同步 + 镜像备份 + 自动测试 + GitHub Pages 部署
 ├── wrangler.jsonc                    # Cloudflare Workers 静态资源配置
 ├── .assetsignore                     # Cloudflare Workers 发布过滤规则
 ├── .nojekyll                         # 禁用 Jekyll，确保静态资源原样发布

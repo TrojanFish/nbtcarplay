@@ -44,7 +44,7 @@ def save_data(path: str, data: dict) -> None:
         f.write(content)
 
 
-def github_get_json(url: str) -> list:
+def github_headers() -> dict:
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "TrojanFish-nbtcarplay-guide-sync/1.0",
@@ -53,10 +53,37 @@ def github_get_json(url: str) -> list:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    return headers
 
-    req = urllib.request.Request(url, headers=headers)
+
+def github_get_json(url: str) -> list:
+    req = urllib.request.Request(url, headers=github_headers())
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def github_check_release_exists(owner: str, repo: str, tag: str) -> str:
+    """
+    Directly verifies whether a release tag still exists upstream.
+    Returns: 'exists' (HTTP 200), 'missing' (HTTP 404), or 'unknown' (any other error/rate-limit).
+    """
+    quoted_tag = urllib.parse.quote(tag, safe="")
+    url = f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{quoted_tag}"
+    req = urllib.request.Request(url, headers=github_headers())
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status == 200:
+                payload = json.loads(resp.read().decode("utf-8"))
+                return "missing" if payload.get("draft") else "exists"
+            return "unknown"
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return "missing"
+        print(f"[WARN] Tag check HTTP {e.code} for {owner}/{repo}@{tag}: {e.reason}", file=sys.stderr)
+        return "unknown"
+    except Exception as e:
+        print(f"[WARN] Tag check failed for {owner}/{repo}@{tag}: {e}", file=sys.stderr)
+        return "unknown"
 
 
 def parse_iso(ts: str) -> datetime.datetime:
@@ -283,26 +310,90 @@ def extract_assets(raw_assets: list) -> list:
     return result
 
 
-def sync(dry_run: bool = False, validate_only: bool = False) -> int:
+def find_prunable_releases(
+    releases: list,
+    repo_id: str,
+    owner: str,
+    repo: str,
+    gh_releases: list,
+    cutoff_dt: datetime.datetime,
+    per_page: int,
+    check_exists_fn=github_check_release_exists,
+) -> set:
+    """
+    Identifies auto-added, non-curated releases that were retracted upstream.
+    Safeguards:
+    - Never prunes if upstream returned an empty list (protects against repo takedown/private switch).
+    - Never prunes hand-curated entries (curated: true) or entries older than cutoff_dt.
+    - When paginated (len == per_page), never prunes entries older than the fetched page window.
+    - Double-checks every candidate against the direct tag API and only prunes on explicit HTTP 404.
+    """
+    if not isinstance(gh_releases, list) or len(gh_releases) == 0:
+        return set()
+
+    published_live = [r for r in gh_releases if not r.get("draft") and (r.get("tag_name") or "").strip()]
+    if not published_live:
+        return set()
+
+    live_tags = {(r.get("tag_name") or "").strip() for r in published_live}
+    if len(gh_releases) >= per_page:
+        window_oldest_dt = min(parse_iso(r.get("published_at") or r.get("created_at") or "") for r in published_live)
+        effective_min_dt = max(cutoff_dt, window_oldest_dt)
+    else:
+        effective_min_dt = cutoff_dt
+
+    pruned_ids = set()
+    for entry in releases:
+        if entry.get("repoId") != repo_id:
+            continue
+        if entry.get("curated") is True or entry.get("autoAdded") is not True:
+            continue
+        entry_dt = parse_iso(entry.get("publishedAt", ""))
+        if entry_dt < effective_min_dt:
+            continue
+        tag = (entry.get("tag") or "").strip()
+        if not tag or tag in live_tags:
+            continue
+
+        status = check_exists_fn(owner, repo, tag)
+        if status == "missing":
+            pruned_ids.add(entry["id"])
+            print(f"[PRUNE] Confirmed upstream 404 for retracted release: {entry['id']}")
+        else:
+            print(f"[INFO] Kept {entry['id']} (direct tag check status: {status})")
+
+    return pruned_ids
+
+
+def sync(dry_run: bool = False, validate_only: bool = False, prune_retracted: bool = True) -> int:
     data = load_data(DATA_FILE)
     if validate_only:
+        seen_ids = set()
+        for rel in data.get("releases", []):
+            rid = rel.get("id")
+            if not rid or rid in seen_ids:
+                raise ValueError(f"Invalid or duplicate release id: {rid!r}")
+            seen_ids.add(rid)
         print(f"[OK] Validated {DATA_FILE}: {len(data.get('releases', []))} releases, {len(data.get('trackedRepos', []))} repos.")
         return 0
 
     cutoff_dt = parse_iso(data.get("baselineCutoffDate", "2026-12-08T00:00:00Z"))
-    existing_by_id = {r["id"]: r for r in data.get("releases", [])}
+    existing_releases = list(data.get("releases", []))
+    existing_by_id = {r["id"]: r for r in existing_releases}
     existing_tags_by_repo = {}
-    for r in data.get("releases", []):
+    for r in existing_releases:
         existing_tags_by_repo.setdefault(r["repoId"], set()).add(r["tag"])
 
     newly_added = []
+    pruned_ids = set()
     assets_updated = 0
+    per_page = 30
 
     for repo_cfg in data.get("trackedRepos", []):
         repo_id = repo_cfg["id"]
         owner = repo_cfg["owner"]
         repo = repo_cfg["repo"]
-        api_url = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=8"
+        api_url = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={per_page}"
         print(f"[INFO] Checking {owner}/{repo} ...")
 
         try:
@@ -313,6 +404,23 @@ def sync(dry_run: bool = False, validate_only: bool = False) -> int:
         except Exception as e:
             print(f"[WARN] Failed fetching {owner}/{repo}: {e}", file=sys.stderr)
             continue
+
+        if not isinstance(gh_releases, list):
+            print(f"[WARN] Unexpected API payload for {owner}/{repo}; skipping.", file=sys.stderr)
+            continue
+
+        if prune_retracted:
+            pruned_ids.update(
+                find_prunable_releases(
+                    existing_releases,
+                    repo_id=repo_id,
+                    owner=owner,
+                    repo=repo,
+                    gh_releases=gh_releases,
+                    cutoff_dt=cutoff_dt,
+                    per_page=per_page,
+                )
+            )
 
         for rel in gh_releases:
             if rel.get("draft"):
@@ -376,22 +484,29 @@ def sync(dry_run: bool = False, validate_only: bool = False) -> int:
             existing_by_id[rel_id] = entry
             print(f"[NEW] Found new release: {rel_id} ({published_at})")
 
-    if not newly_added and assets_updated == 0:
-        print("[INFO] No new upstream releases found. Data file unchanged.")
+    if not newly_added and not pruned_ids and assets_updated == 0:
+        print("[INFO] No upstream release changes found. Data file unchanged.")
         return 0
 
-    # Sort newly added newest-first and prepend before existing entries
+    # Keep non-pruned entries and prepend newly added newest-first
+    kept_existing = [r for r in existing_releases if r["id"] not in pruned_ids]
     newly_added.sort(key=lambda x: parse_iso(x.get("publishedAt", "")), reverse=True)
-    data["releases"] = newly_added + data.get("releases", [])
+    data["releases"] = newly_added + kept_existing
     tz_cn = datetime.timezone(datetime.timedelta(hours=8))
     data["lastSyncedAt"] = datetime.datetime.now(tz_cn).isoformat(timespec="seconds")
 
     if dry_run:
-        print(f"[DRY-RUN] Would add {len(newly_added)} new release(s) and update {assets_updated} asset list(s).")
+        print(
+            f"[DRY-RUN] Would add {len(newly_added)} new release(s), "
+            f"prune {len(pruned_ids)} retracted release(s), and update {assets_updated} asset list(s)."
+        )
         return 0
 
     save_data(DATA_FILE, data)
-    print(f"[OK] Saved {DATA_FILE}: +{len(newly_added)} new release(s), {assets_updated} asset update(s).")
+    print(
+        f"[OK] Saved {DATA_FILE}: +{len(newly_added)} new, -{len(pruned_ids)} pruned, "
+        f"{assets_updated} asset update(s)."
+    )
     return 0
 
 
@@ -399,8 +514,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Incrementally sync upstream NBT CarPlay releases.")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and report changes without writing files.")
     parser.add_argument("--validate", action="store_true", help="Validate local data/releases-data.js offline.")
+    parser.add_argument("--no-prune", action="store_true", help="Disable pruning of upstream-retracted releases.")
     args = parser.parse_args()
-    return sync(dry_run=args.dry_run, validate_only=args.validate)
+    return sync(dry_run=args.dry_run, validate_only=args.validate, prune_retracted=not args.no_prune)
 
 
 if __name__ == "__main__":

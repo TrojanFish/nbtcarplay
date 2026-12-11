@@ -564,12 +564,14 @@
   const drawerMQ = window.matchMedia('(max-width: 1239px)');
   const rescueModal = document.getElementById('rescue-modal');
   const qrModal = document.getElementById('qr-modal');
+  const shareModal = document.getElementById('share-modal');
 
   function syncOverlayLock() {
     const drawerOpen = Boolean(drawerMQ.matches && tocSidebar.classList.contains('open'));
     const modalOpen = Boolean(
       (rescueModal && rescueModal.classList.contains('open')) ||
-      (qrModal && qrModal.classList.contains('open'))
+      (qrModal && qrModal.classList.contains('open')) ||
+      (shareModal && shareModal.classList.contains('open'))
     );
     document.body.classList.toggle('overlay-open', drawerOpen || modalOpen);
   }
@@ -829,7 +831,9 @@
   document.addEventListener('keydown', event => {
     const activeModal = rescueModal.classList.contains('open')
       ? rescueModal
-      : (qrModal && qrModal.classList.contains('open') ? qrModal : null);
+      : (qrModal && qrModal.classList.contains('open')
+        ? qrModal
+        : (shareModal && shareModal.classList.contains('open') ? shareModal : null));
     if (qrModal && qrModal.classList.contains('open')) {
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
@@ -848,7 +852,7 @@
       }
     }
     if (event.key === 'Tab' && activeModal) {
-      const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
         .filter(el => !el.hidden && el.offsetParent !== null);
       if (focusables.length) {
         const first = focusables[0];
@@ -864,7 +868,8 @@
       return;
     }
     if (event.key === 'Escape') {
-      if (qrModal && qrModal.classList.contains('open')) closeQrModal();
+      if (shareModal && shareModal.classList.contains('open')) closeShareModal();
+      else if (qrModal && qrModal.classList.contains('open')) closeQrModal();
       else if (rescueModal.classList.contains('open')) closeRescueModal();
       else if (tocSidebar.classList.contains('open')) setTocOpen(false);
     }
@@ -1706,4 +1711,474 @@
     updateAll();
   }
   initTableScrollHints();
+
+  // =====================================================
+  // 10. Share Workbench Modal (Poster Card + QR + Copy)
+  // =====================================================
+  const SHARE_HOST = 'nbtcarplay.208188.xyz';
+  const SHARE_BASE_URL = `https://${SHARE_HOST}/`;
+  const shareCloseBtn = document.getElementById('share-modal-close');
+  const shareScopeBtns = [...document.querySelectorAll('[data-share-scope]')];
+  const shareRouteDesc = document.getElementById('share-scope-route-desc');
+  const shareCanvas = document.getElementById('share-poster-canvas');
+  const sharePreview = document.getElementById('share-poster-preview');
+  const shareSaveBtn = document.getElementById('share-save-poster');
+  const shareCopyPosterBtn = document.getElementById('share-copy-poster');
+  const shareCardTextEl = document.getElementById('share-card-text');
+  const shareCopyCardBtn = document.getElementById('share-copy-card');
+  const shareUrlInput = document.getElementById('share-url-input');
+  const shareUrlTag = document.getElementById('share-url-tag');
+  const shareCopyUrlBtn = document.getElementById('share-copy-url');
+  const shareNativeBtn = document.getElementById('share-native-btn');
+  let activeShareScope = 'page';
+  let lastShareFocus = null;
+
+  async function copyPlainText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+  }
+
+  function getRouteMetaLabels() {
+    const modeNames = { fresh: '首次全新安装', minor: '同架构常规更新', major: '跨代 / 跨分支升级' };
+    const branchNames = { valinet: 'valinet 主线', jayjay: 'JayJay3071' };
+    const osNames = { win: 'Windows', unix: 'macOS / Linux' };
+    return {
+      mode: modeNames[userConfig.mode] || '首次全新安装',
+      branch: branchNames[userConfig.branch] || 'valinet 主线',
+      os: osNames[userConfig.os] || 'Windows',
+      port: `${userConfig.port} 端口`,
+    };
+  }
+
+  function buildShareUrl(scope) {
+    if (scope !== 'route') return SHARE_BASE_URL;
+    const params = new URLSearchParams({
+      mode: userConfig.mode,
+      branch: userConfig.branch,
+      os: userConfig.os,
+      port: userConfig.port,
+      full: userConfig.fullView ? '1' : '0',
+    });
+    return `${SHARE_BASE_URL}#cfg=${params.toString()}`;
+  }
+
+  function buildShareCopyText(scope) {
+    const merged = getMergedReleases();
+    const latestValinet = merged.find(r => r.repoId === 'valinet');
+    const latestTag = latestValinet ? latestValinet.tag : 'v2026.12.09.17-4355f6bc';
+    const url = buildShareUrl(scope);
+    const meta = getRouteMetaLabels();
+    const raw = scope === 'route'
+      ? [
+          `【宝马原厂 NBT 主机直刷 CarPlay / Android Auto 定制路线】`,
+          `当前方案：${meta.mode} · ${meta.branch} · ${meta.os} + ${meta.port}`,
+          `核心亮点：零拆车零破线、保留原车音质、1280×480 点对点 60fps 硬解、免蓝牙 USB 独立音频、A/B 双槽位回滚与 U 盘救砖`,
+          `最新主线：valinet ${latestTag}（支持一键中转下载）`,
+          `直达链接：${url}`,
+        ].join('\n')
+      : [
+          `【宝马原厂 NBT 主机直刷有线 CarPlay / Android Auto 完整中文实操教程】`,
+          `适用车型：2013–2016 款宝马 F 系原厂 NBT（NEXT 地图）`,
+          `核心亮点：无需加装解码盒、零拆车零破线、保留原车音质、1280×480 点对点 60fps 硬解、A/B 双槽位回滚与 U 盘免电脑救砖`,
+          `最新主线：valinet ${latestTag}（支持国内加速中转下载与简繁切换）`,
+          `教程地址：${url}`,
+        ].join('\n');
+    return window.NBT_ZH ? window.NBT_ZH.toCurrent(raw) : raw;
+  }
+
+  function drawWrappedLines(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+    const chars = [...String(text || '')];
+    let line = '';
+    let lineCount = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, y + lineCount * lineHeight);
+        lineCount += 1;
+        if (lineCount >= maxLines) return lineCount;
+        line = chars[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line && lineCount < maxLines) {
+      ctx.fillText(line, x, y + lineCount * lineHeight);
+      lineCount += 1;
+    }
+    return lineCount;
+  }
+
+  function renderSharePoster(scope) {
+    if (!shareCanvas || typeof shareCanvas.getContext !== 'function') return;
+    const ctx = shareCanvas.getContext('2d');
+    if (!ctx) return;
+
+    const W = shareCanvas.width || 840;
+    const H = shareCanvas.height || 1120;
+    const url = buildShareUrl(scope);
+    const meta = getRouteMetaLabels();
+    const merged = getMergedReleases();
+    const latestValinet = merged.find(r => r.repoId === 'valinet');
+    const latestTag = latestValinet ? latestValinet.tag : 'v2026.12.09.17-4355f6bc';
+    const zh = (s) => (window.NBT_ZH ? window.NBT_ZH.toCurrent(s) : s);
+
+    // Canvas backdrop
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(0, 0, W, H);
+
+    // Top BMW M-inspired 3-stripe engineering bar
+    ctx.fillStyle = '#2563EB';
+    ctx.fillRect(0, 0, W * 0.45, 10);
+    ctx.fillStyle = '#EA580C';
+    ctx.fillRect(W * 0.45, 0, W * 0.35, 10);
+    ctx.fillStyle = '#DC2626';
+    ctx.fillRect(W * 0.8, 0, W * 0.2, 10);
+
+    // Outer technical frame
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 40, W - 72, H - 80);
+
+    // Header badge
+    ctx.fillStyle = '#EA580C';
+    ctx.fillRect(68, 76, 176, 36);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 18px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(zh(scope === 'route' ? '定制实操路线' : '原厂直刷手册'), 90, 101);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 18px "JetBrains Mono", monospace';
+    ctx.fillText(SHARE_HOST, 266, 101);
+
+    // Main title
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '800 40px "Noto Sans SC", "PingFang SC", sans-serif';
+    drawWrappedLines(ctx, zh('宝马原厂 NBT 主机'), 68, 176, W - 136, 52, 2);
+    ctx.fillStyle = '#F97316';
+    drawWrappedLines(ctx, zh('直刷 CarPlay / Android Auto'), 68, 232, W - 136, 52, 2);
+
+    // Subtitle
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '400 22px "Noto Sans SC", "PingFang SC", sans-serif';
+    const subText = scope === 'route'
+      ? zh(`已定制：${meta.mode} · ${meta.branch} · ${meta.os} + ${meta.port}`)
+      : zh('2013–2016 F 系原厂 NBT（NEXT 地图）· 零拆车零破线完整中文教程');
+    drawWrappedLines(ctx, subText, 68, 286, W - 136, 34, 2);
+
+    // Spec box
+    ctx.fillStyle = '#162030';
+    ctx.fillRect(68, 360, W - 136, 268);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(68, 360, W - 136, 268);
+
+    const specs = [
+      ['原厂硬解', '1280×480 点对点 60fps 全屏画质'],
+      ['无损音质', '扶手箱原车 USB 纯数字音频，告别模拟底噪'],
+      ['安全兜底', 'A/B 双槽位一键回滚 + U 盘免电脑救砖'],
+      ['最新主线', `valinet ${latestTag}（国内加速中转下载）`],
+    ];
+    specs.forEach(([label, val], idx) => {
+      const rowY = 414 + idx * 58;
+      ctx.fillStyle = '#F97316';
+      ctx.font = '700 20px "Noto Sans SC", "PingFang SC", sans-serif';
+      ctx.fillText(zh(label), 96, rowY);
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '500 20px "Noto Sans SC", "PingFang SC", sans-serif';
+      ctx.fillText(zh(val), 212, rowY);
+    });
+
+    // Bottom QR dock
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(68, 676, W - 136, 348);
+
+    if (window.NBT_QR && typeof window.NBT_QR.drawToCanvas === 'function') {
+      const qrCanvas = document.createElement('canvas');
+      qrCanvas.width = 276;
+      qrCanvas.height = 276;
+      window.NBT_QR.drawToCanvas(qrCanvas, url, {
+        size: 276,
+        margin: 12,
+        darkColor: '#0F172A',
+        lightColor: '#FFFFFF',
+      });
+      ctx.drawImage(qrCanvas, 98, 712, 276, 276);
+    }
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '800 28px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(zh('微信扫一扫直达教程'), 406, 774);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '500 20px "Noto Sans SC", "PingFang SC", sans-serif';
+    drawWrappedLines(
+      ctx,
+      zh(scope === 'route'
+        ? '扫码自动加载本套定制参数，无需重复筛选分支与端口。'
+        : '包含 ENET 线准备、开 SSH、一键安装、救砖与高频 Q&A。'),
+      406,
+      824,
+      336,
+      32,
+      3
+    );
+
+    ctx.fillStyle = '#EA580C';
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText(`https://${SHARE_HOST}/`, 406, 956);
+
+    if (sharePreview) {
+      try {
+        sharePreview.src = shareCanvas.toDataURL('image/png');
+      } catch (_) {}
+    }
+  }
+
+  function syncShareWorkbench(scope = activeShareScope) {
+    activeShareScope = scope === 'route' ? 'route' : 'page';
+    const meta = getRouteMetaLabels();
+    const url = buildShareUrl(activeShareScope);
+    const copyText = buildShareCopyText(activeShareScope);
+
+    shareScopeBtns.forEach(btn => {
+      const active = btn.dataset.shareScope === activeShareScope;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (shareRouteDesc) {
+      shareRouteDesc.textContent = `${meta.mode} · ${meta.branch} · ${meta.os} + ${meta.port}`;
+    }
+    if (shareCardTextEl) shareCardTextEl.value = copyText;
+    if (shareUrlInput) shareUrlInput.value = url;
+    if (shareUrlTag) shareUrlTag.textContent = activeShareScope === 'route' ? '含当前定制参数' : '全站主页';
+    if (shareNativeBtn) shareNativeBtn.hidden = typeof navigator.share !== 'function';
+    renderSharePoster(activeShareScope);
+  }
+
+  function openShareModal(scope = 'page', trigger = null) {
+    if (!shareModal) return;
+    lastShareFocus = trigger || document.activeElement;
+    syncShareWorkbench(scope);
+    shareModal.hidden = false;
+    shareModal.classList.add('open');
+    syncOverlayLock();
+    if (shareCloseBtn) shareCloseBtn.focus();
+  }
+
+  function closeShareModal() {
+    if (!shareModal) return;
+    shareModal.classList.remove('open');
+    shareModal.hidden = true;
+    syncOverlayLock();
+    if (lastShareFocus && typeof lastShareFocus.focus === 'function' && !lastShareFocus.closest('[inert]')) {
+      lastShareFocus.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-share-guide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openShareModal(btn.dataset.shareGuide || 'page', btn);
+    });
+  });
+  if (shareCloseBtn) shareCloseBtn.addEventListener('click', closeShareModal);
+  if (shareModal) {
+    shareModal.addEventListener('click', e => {
+      if (e.target === shareModal) closeShareModal();
+    });
+  }
+  shareScopeBtns.forEach(btn => {
+    btn.addEventListener('click', () => syncShareWorkbench(btn.dataset.shareScope));
+  });
+  if (shareCopyCardBtn) {
+    shareCopyCardBtn.addEventListener('click', async () => {
+      await copyPlainText(shareCardTextEl ? shareCardTextEl.value : buildShareCopyText(activeShareScope));
+      showToast('已复制推荐文案与直达链接');
+    });
+  }
+  if (shareCopyUrlBtn) {
+    shareCopyUrlBtn.addEventListener('click', async () => {
+      await copyPlainText(shareUrlInput ? shareUrlInput.value : buildShareUrl(activeShareScope));
+      showToast('已复制直达链接');
+    });
+  }
+  if (shareSaveBtn) {
+    shareSaveBtn.addEventListener('click', () => {
+      if (!shareCanvas || typeof shareCanvas.toDataURL !== 'function') return;
+      const a = document.createElement('a');
+      a.href = shareCanvas.toDataURL('image/png');
+      a.download = activeShareScope === 'route' ? 'nbt-carplay-route-poster.png' : 'nbt-carplay-guide-poster.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('分享海报已开始下载');
+    });
+  }
+  if (shareCopyPosterBtn) {
+    shareCopyPosterBtn.addEventListener('click', async () => {
+      if (!shareCanvas || typeof shareCanvas.toBlob !== 'function' || typeof ClipboardItem === 'undefined') {
+        showToast('当前浏览器不支持直接复制图片，请点击「保存海报 PNG」');
+        return;
+      }
+      shareCanvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('已复制高清海报图，可直接粘贴发送');
+        } catch (_) {
+          showToast('复制图片被浏览器拦截，请点击「保存海报 PNG」');
+        }
+      }, 'image/png');
+    });
+  }
+  if (shareNativeBtn) {
+    shareNativeBtn.addEventListener('click', async () => {
+      if (typeof navigator.share !== 'function') return;
+      try {
+        await navigator.share({
+          title: '宝马原厂 NBT 主机直刷 CarPlay / Android Auto 教程',
+          text: buildShareCopyText(activeShareScope),
+          url: buildShareUrl(activeShareScope),
+        });
+      } catch (_) {}
+    });
+  }
+
+  // =====================================================
+  // 11. Section 08 High-Frequency Q&A Accordion & Search
+  // =====================================================
+  const qaList = document.getElementById('qa-list');
+  const qaSearchInput = document.getElementById('qa-search');
+  const qaSearchClear = document.getElementById('qa-search-clear');
+  const qaFilterBtns = [...document.querySelectorAll('#qa-filters [data-qa-filter]')];
+  const qaMatchCount = document.getElementById('qa-match-count');
+  const qaToggleAllBtn = document.getElementById('qa-toggle-all');
+  const qaEmptyEl = document.getElementById('qa-empty');
+  const qaResetBtn = document.getElementById('qa-reset-btn');
+  const qaItems = qaList ? [...qaList.querySelectorAll('.qa-item')] : [];
+  let activeQaCat = 'all';
+  let activeQaQuery = '';
+
+  function setQaItemOpen(item, open) {
+    if (!item) return;
+    item.classList.toggle('is-open', open);
+    const trigger = item.querySelector('.qa-trigger');
+    const panel = item.querySelector('.qa-panel');
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    if (panel) panel.inert = !open;
+  }
+
+  function syncQaToggleAllButton() {
+    if (!qaToggleAllBtn) return;
+    const visible = qaItems.filter(item => !item.hidden);
+    const allOpen = visible.length > 0 && visible.every(item => item.classList.contains('is-open'));
+    qaToggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+    qaToggleAllBtn.textContent = allOpen ? '全部折叠' : '全部展开';
+    qaToggleAllBtn.disabled = visible.length === 0;
+  }
+
+  function applyQaFilters() {
+    if (!qaItems.length) return;
+    const terms = parseSearchTerms(activeQaQuery);
+    let shown = 0;
+
+    qaItems.forEach(item => {
+      const cat = item.dataset.qaCat || '';
+      const catOk = activeQaCat === 'all' || cat === activeQaCat;
+      const haystack = `${item.dataset.qaKeywords || ''} ${item.textContent || ''}`.toLowerCase();
+      const haystackTrad = window.NBT_ZH ? window.NBT_ZH.toTraditional(haystack).toLowerCase() : haystack;
+      const queryOk = !terms.length || terms.every(t => haystack.includes(t) || haystackTrad.includes(t));
+      const visible = catOk && queryOk;
+      item.hidden = !visible;
+      if (visible) {
+        shown += 1;
+        if (terms.length) setQaItemOpen(item, true);
+      }
+    });
+
+    if (qaMatchCount) {
+      qaMatchCount.textContent = (activeQaCat !== 'all' || terms.length)
+        ? `显示 ${shown} / ${qaItems.length} 条问答`
+        : `共 ${qaItems.length} 条问答`;
+    }
+    if (qaEmptyEl) qaEmptyEl.hidden = shown > 0;
+    syncQaToggleAllButton();
+  }
+
+  qaItems.forEach(item => {
+    const trigger = item.querySelector('.qa-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const next = !item.classList.contains('is-open');
+      setQaItemOpen(item, next);
+      syncQaToggleAllButton();
+    });
+  });
+
+  qaFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQaCat = btn.dataset.qaFilter || 'all';
+      qaFilterBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      applyQaFilters();
+    });
+  });
+
+  if (qaSearchInput) {
+    const onQaSearch = (val) => {
+      activeQaQuery = val;
+      if (qaSearchClear) qaSearchClear.hidden = !String(val || '').trim();
+      applyQaFilters();
+    };
+    qaSearchInput.addEventListener('input', e => onQaSearch(e.target.value));
+    qaSearchInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && qaSearchInput.value) {
+        e.preventDefault();
+        qaSearchInput.value = '';
+        onQaSearch('');
+      }
+    });
+    if (qaSearchClear) {
+      qaSearchClear.addEventListener('click', () => {
+        qaSearchInput.value = '';
+        onQaSearch('');
+        qaSearchInput.focus();
+      });
+    }
+  }
+
+  if (qaToggleAllBtn) {
+    qaToggleAllBtn.addEventListener('click', () => {
+      const visible = qaItems.filter(item => !item.hidden);
+      const shouldOpen = !visible.every(item => item.classList.contains('is-open'));
+      visible.forEach(item => setQaItemOpen(item, shouldOpen));
+      syncQaToggleAllButton();
+    });
+  }
+
+  if (qaResetBtn) {
+    qaResetBtn.addEventListener('click', () => {
+      activeQaCat = 'all';
+      activeQaQuery = '';
+      if (qaSearchInput) qaSearchInput.value = '';
+      if (qaSearchClear) qaSearchClear.hidden = true;
+      qaFilterBtns.forEach(b => {
+        const isAll = b.dataset.qaFilter === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      qaItems.forEach(item => setQaItemOpen(item, false));
+      applyQaFilters();
+    });
+  }
 })();
