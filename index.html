@@ -207,7 +207,7 @@
             "name": "为什么 CarPlay 隔一两分钟就断连？或首次插上 iPhone 完全没反应？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "定时断连 90% 是开启了 iPhone 个人热点，关闭即可；首次连接需插中央扶手箱原车 USB 并使用支持数据传输的数据线，保持解锁等待 2–3 分钟点击信任。"
+              "text": "定时断连 90% 是开启了 iPhone 个人热点，关闭即可；首次连接需插中央扶手箱原车 USB 并使用苹果 MFi 认证数据线（未认证的一律连不上），保持解锁等待 2–3 分钟点击信任。"
             }
           },
           {
@@ -664,7 +664,7 @@
         <ul class="checklist" id="prep-checklist">
           <li><input type="checkbox" id="c1" aria-labelledby="c1-label"><span id="c1-label"><strong>已核对 NEXT 地图</strong>：确认为原厂 NBT 主机，非 ROUTE / EVO / CIC。</span></li>
           <li><input type="checkbox" id="c2" aria-labelledby="c2-label"><span id="c2-label"><strong>电脑与 ENET 线</strong>：Windows/macOS 笔记本 + ENET 线（无网口配 USB 转网口，<a href="#enet-cable-ref">看实物图 / 购买参考</a>）；也可用安卓手机 + Type-C 转网口跑 Python 版。</span></li>
-          <li><input type="checkbox" id="c3" aria-labelledby="c3-label"><span id="c3-label"><strong>iPhone 数据线</strong>：支持数据传输的苹果数据线，接中央扶手箱原车 USB 口。</span></li>
+          <li><input type="checkbox" id="c3" aria-labelledby="c3-label"><span id="c3-label"><strong>iPhone 数据线（必须是苹果 MFi 认证线）</strong>：支持数据传输的苹果 MFi 认证数据线，接中央扶手箱原车 USB 口；<strong>未认证的线一律连不上 CarPlay</strong>。</span></li>
           <li><input type="checkbox" id="c4" aria-labelledby="c4-label"><span id="c4-label"><strong>FAT32 空白 U 盘</strong>：首次走补丁开 SSH，或后续存放 <code translate="no">disable_aacp.txt</code> 应急禁用使用（建议 32GB 及以下）。</span></li>
           <li><input type="checkbox" id="c5" aria-labelledby="c5-label"><span id="c5-label"><strong>全程稳定供电</strong>：解锁、安装、卸载与重启期间保持通电（建议怠速着车或外接稳压电源）。</span></li>
         </ul>
@@ -1063,6 +1063,16 @@ exit</code>
             <span class="callout-title">连通标志</span>
             终端出现 <code translate="no">hu-intel:/dev/shmem&gt;</code> 或 <code translate="no">#</code> 提示符且无报错，即说明 SSH 通道完全正常。输入 <code translate="no">exit</code> 退出终端后再打开安装器。
           </div>
+
+          <h3>实拍对照：连不上 vs 连上了（31 端口）</h3>
+          <figure class="tool-screenshot">
+            <img src="assets/ssh-fail-31.jpg" width="979" height="512" alt="CMD 终端实拍：三次 SSH 连接 31 端口均提示 Connection timed out，Test-NetConnection 显示 TcpTestSucceeded 为 false" loading="lazy" decoding="async">
+            <figcaption>连不上长这样：三次 <code translate="no">Connection timed out</code>，<code translate="no">Test-NetConnection</code> 显示 <code translate="no">TcpTestSucceeded: false</code>。注意 Ping 是通的（<code translate="no">PingSucceeded: True</code>），说明线缆和 IP 没问题，问题在 SSH 端口根本没开——回第 03 节检查补丁是否触发成功；即使加了兼容参数也一样超时，就不是算法问题。</figcaption>
+          </figure>
+          <figure class="tool-screenshot">
+            <img src="assets/ssh-success-31.jpg" width="1179" height="628" alt="CMD 终端实拍：SSH 连接 31 端口出现主机指纹提示，输入 yes 保存后出现密码提示" loading="lazy" decoding="async">
+            <figcaption>连上长这样：出现主机指纹提示时输入 <code translate="no">yes</code> 保存，再输入密码（输入时不显示星号）。第一次超时也别慌，重试一次就通了；出现 <code translate="no">#</code> 提示符即成功。</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -1124,10 +1134,24 @@ exit</code>
               </li>
               <li>
                 <span class="step-title">插入 iPhone 完成首次信任授权</span>
-                数据线连接 iPhone 与扶手箱原车 USB 口并打开菜单。主页面会实时显示会话建立进度；<strong>首次配对需保持手机解锁耐心等待约 2–3 分钟</strong>，弹出“要信任此电脑吗？”时点击“信任”并输入锁屏密码（后续重连仅需 10–20 秒）。
+                数据线连接 iPhone 与扶手箱原车 USB 口并打开菜单。<strong>数据线必须是苹果 MFi 认证线，未认证的一律连不上 CarPlay。</strong>主页面会实时显示会话建立进度；<strong>首次配对需保持手机解锁耐心等待约 2–3 分钟</strong>，弹出“要信任此电脑吗？”时点击“信任”并输入锁屏密码（后续重连仅需 10–20 秒）。
                 <div class="step-verify">验证：屏幕出现画面并显示“Device connected”，切为 1280×480 全屏 CarPlay，iDrive 旋钮可操控，长按方向盘语音键可唤出 Siri。</div>
               </li>
             </ol>
+
+          <h3>安装器日志实拍（31 端口全新安装，版本 12.09.17）</h3>
+          <figure class="tool-screenshot">
+            <img src="assets/install-log-1.jpg" width="1179" height="628" alt="安装器日志实拍：首次提示连接超时，重试连上后开始向 Slot A 写入文件" loading="lazy" decoding="async">
+            <figcaption>（1/3）首次提示 <code translate="no">No connection … (timed out)</code> 别慌，检查线缆、IP 与点火后重试即可；重试连上后开始向 Slot A 写入文件。</figcaption>
+          </figure>
+          <figure class="tool-screenshot">
+            <img src="assets/install-log-2.jpg" width="1179" height="628" alt="安装器日志实拍：Slot A 写入完成，下次启动生效" loading="lazy" decoding="async">
+            <figcaption>（2/3）<code translate="no">Slot A is complete and is used from the next start on.</code>——槽位 A 写入完成，下次启动生效。</figcaption>
+          </figure>
+          <figure class="tool-screenshot">
+            <img src="assets/install-log-3.jpg" width="1179" height="628" alt="安装器日志实拍：显示 Done，提示重启 iDrive 后长按 BACK 打开 CarPlay" loading="lazy" decoding="async">
+            <figcaption>（3/3）<code translate="no">Done. Now restart iDrive … Then: hold BACK to open CarPlay / Android Auto.</code>——点 Reboot head unit 重启，再长按 BACK 进 CarPlay。</figcaption>
+          </figure>
           </div>
 
           <div id="inst-minor" class="tab-panel">
@@ -1495,7 +1519,7 @@ exit</code>
           </article>
 
           <!-- Daily Usage & AV (3) -->
-          <article class="qa-item" data-qa-cat="usage" data-qa-keywords="断连 掉线 热点 个人热点 没反应 信任 数据线 充电线 USB">
+          <article class="qa-item" data-qa-cat="usage" data-qa-keywords="断连 掉线 热点 个人热点 没反应 信任 数据线 充电线 USB MFi 认证">
             <button class="qa-trigger" type="button" aria-expanded="false" aria-controls="qa-panel-11" id="qa-btn-11">
               <span class="qa-trigger-main">
                 <span class="qa-code">Q11</span>
@@ -1506,8 +1530,8 @@ exit</code>
             </button>
             <div class="qa-panel" id="qa-panel-11" role="region" aria-labelledby="qa-btn-11" inert>
               <div class="qa-panel-inner">
-                <p class="qa-verdict"><strong>结论：</strong>定时断连 90% 是开了 <strong>iPhone 个人热点</strong>；首次插线无反应通常是握手未满 2–3 分钟或用了仅充电线。</p>
-                <p>请关闭 iPhone 个人热点（开启时约每分钟触发一次 USB 重置）；确保数据线支持完整数据传输并插在<strong>中央扶手箱原车 USB 口</strong>（不要插点烟器充电口）；首次配对保持手机解锁耐心等 2–3 分钟，看到“信任此电脑”立即点信任。</p>
+                <p class="qa-verdict"><strong>结论：</strong>定时断连 90% 是开了 <strong>iPhone 个人热点</strong>；首次插线无反应通常是握手未满 2–3 分钟、用了仅充电线，或数据线没有苹果 MFi 认证。</p>
+                <p>请关闭 iPhone 个人热点（开启时约每分钟触发一次 USB 重置）；数据线必须是<strong>苹果 MFi 认证线</strong>，未认证的一律连不上 CarPlay（仅充电线也不行），并插在<strong>中央扶手箱原车 USB 口</strong>（不要插点烟器充电口）；首次配对保持手机解锁耐心等 2–3 分钟，看到“信任此电脑”立即点信任。</p>
                 <div class="qa-jump"><a href="#usage">查看第 06 节使用避坑要点 -></a></div>
               </div>
             </div>
