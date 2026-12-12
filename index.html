@@ -191,7 +191,7 @@
             "name": "安装完成并重启后，车机里找不到 CarPlay / Android Auto 菜单怎么办？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "valinet 主线入口在「多媒体」且任意界面可长按 BACK 呼出，JayJay 在 ConnectedDrive；若仍无入口需用 E-Sys 或 BimmerCode 设码开启 HU_NBT 的 REMOTE_HMI=aktiv。"
+              "text": "valinet 主线入口在「多媒体」且任意界面可长按 BACK 呼出，JayJay 在 ConnectedDrive；若仍无入口需用 E-Sys 或 BimmerCode 设码开启 HU_NBT 的 REMOTE_HMI 与 TERMINAL_UI（均改为 aktiv）。"
             }
           },
           {
@@ -412,7 +412,7 @@
           </div>
           <div class="tip-item">
             <h3>要花多少钱</h3>
-            <p>程序本身免费开源。唯一可能花钱的是开 SSH：方法一 FeatureInstaller 激活码约 15–25 欧元（以商家标价为准）；方法二（社区 BIN 补丁）和方法三（HU Tool）免费，但有被封堵或安全风险。ENET 线等硬件几十元。</p>
+            <p>程序本身免费开源。唯一可能花钱的是开 SSH：方法一 FeatureInstaller 激活码（feature code，不是 FSC 码）约 15–25 欧元（以商家标价为准）；方法二（社区 BIN 补丁）和方法三（HU Tool）免费，但有被封堵或安全风险。ENET 线等硬件几十元。</p>
           </div>
           <div class="tip-item">
             <h3>要花多长时间</h3>
@@ -621,6 +621,119 @@
               </table>
             </div>
             <p style="margin-bottom:0;">X1 不在此表：E84 是 CIC，F48 是 NBT Evo，均不支持本项目。</p>
+          </div>
+        </details>
+
+        <details class="disclosure">
+          <summary>按 NBT 软件版本查兼容性（上游车主实测，截至 2026-12-12）</summary>
+          <div class="disclosure-body">
+            <p style="margin-top:0;">NBT 软件版本见导航版本页（如 <code translate="no">NBT_O16255A</code>）。以下为上游车主反馈汇总，非官方保证；完整报告列表见上游 <a href="https://github.com/valinet/nbt-aacp#compatibility" target="_blank" rel="noopener">Compatibility 一节</a>。</p>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>NBT 软件版本</th>
+                    <th>车型</th>
+                    <th>CarPlay</th>
+                    <th>Android Auto</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code translate="no">NBT_L15184A</code></td>
+                    <td>F10、F20、F30、F31、F36</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>一辆 F20 116i 未完成 CarPlay 配对；澳洲版仅 P 挡有画面</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_G14024I</code></td>
+                    <td>F10、F32、F35</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>6WA 仪表盘仅 Apple Maps 有指引</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_O16255A</code></td>
+                    <td>F10、F11</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_K15072A</code></td>
+                    <td>F10、F11</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>无 HUD 指引；无线盒子不可用</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_N16094A</code></td>
+                    <td>F11</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>–</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_I14472A</code></td>
+                    <td>F32</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>–</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_L14472A</code></td>
+                    <td>F30</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>–</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_M15392A</code></td>
+                    <td>F15</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>–</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_L14275A</code></td>
+                    <td>F15</td>
+                    <td><span class="status-pill status-ok">可用</span></td>
+                    <td>–</td>
+                    <td>仅一次简短提及，未确认</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_M16044A</code></td>
+                    <td>F15</td>
+                    <td><span class="status-pill status-exp">混合</span></td>
+                    <td>–</td>
+                    <td>连上一次后就再也连不上</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_L15325B</code></td>
+                    <td>F10</td>
+                    <td><span class="status-pill status-no">不连</span></td>
+                    <td>–</td>
+                    <td>试过三条线仍不连</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_D12505I</code></td>
+                    <td>改装</td>
+                    <td>–</td>
+                    <td>–</td>
+                    <td>菜单能显示，投影未启动</td>
+                  </tr>
+                  <tr>
+                    <td><code translate="no">NBT_I14375A</code></td>
+                    <td>F80</td>
+                    <td>–</td>
+                    <td>–</td>
+                    <td>尚未安装</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
 
@@ -849,7 +962,7 @@
               <ol class="steps">
                 <li>
                   <span class="step-title">购买激活码并连接车辆</span>
-                  向宝马编码服务商提供车架号（VIN），购买绑定本车的 <strong>NBT Open SSH</strong> 激活码（格式 <code translate="no">XXXXX-XXXXX</code>）。车辆点火通电，用 ENET 线连接 OBD 口与 Windows 电脑，并确保电脑连上手机热点或 Wi-Fi 保持联网。
+                  向宝马编码服务商提供车架号（VIN），购买绑定本车的 <strong>NBT Open SSH</strong> 激活码（格式 <code translate="no">XXXXX-XXXXX</code>）。注意：要的是 <strong>feature code</strong>，不是 FSC 码，别买错。车辆点火通电，用 ENET 线连接 OBD 口与 Windows 电脑，并确保电脑连上手机热点或 Wi-Fi 保持联网。
                   <div class="step-verify">验证：有线网卡显示已连接，FeatureInstaller 正常打开无网络报错。</div>
                 </li>
                 <li>
@@ -1142,7 +1255,7 @@ exit</code>
             <ol class="steps">
               <li>
                 <span class="step-title">连接 ENET 线并等待局域网握手</span>
-                ENET 线连接 OBD 与电脑，打开车辆点火开关让 NBT 完全进入主界面，等待约 30 秒让电脑获取 <code translate="no">169.254.x.x</code> 地址。
+                ENET 线连接 OBD 与电脑，打开车辆点火开关让 NBT 完全进入主界面，等待约 30 秒让电脑获取 <code translate="no">169.254.x.x</code> 地址。先确认车辆电量充足，电量低不要开始；安装通常只需几分钟，充电器非必需，有就接上。
               </li>
               <li>
                 <span class="step-title">填写 SSH 信息并执行安装</span>
@@ -1151,7 +1264,7 @@ exit</code>
               </li>
               <li>
                 <span class="step-title">重启 NBT 主机使菜单生效（必须执行）</span>
-                点击安装器上的 <strong>Reboot head unit</strong>（或 <strong>Restart NBT</strong>）按钮重启主机（不重启不会出现菜单）。待黑屏并重新开机后，拔掉 ENET 线。
+                点击安装器上的 <strong>Reboot head unit</strong>（或 <strong>Restart NBT</strong>）按钮重启主机（不重启不会出现菜单）。新版本首次启动会自检约 2 分钟，屏幕下方红框倒计时，变绿之前不要断电、锁车、重启或拔线；中途打断会导致该版本下次不再启动，需重新安装一次。变绿后拔掉 ENET 线。
                 <div class="step-verify">验证：<code translate="no">valinet 12.08.15+</code> 进入 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可任意界面<strong>长按 BACK 键</strong>进入）；<code translate="no">JayJay 12.08</code> 进入 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。若找不到，请看第 07 节排查。</div>
               </li>
               <li>
@@ -1197,7 +1310,7 @@ exit</code>
             <ol class="steps">
               <li>
                 <span class="step-title">无需重新解锁 SSH，直接连线通电</span>
-                下载新版安装器，用 ENET 线连接 OBD 与电脑，打开车辆点火开关等待约 30 秒。
+                下载新版安装器，用 ENET 线连接 OBD 与电脑，打开车辆点火开关等待约 30 秒。先确认车辆电量充足，电量低不要开始。
               </li>
               <li>
                 <span class="step-title">直接点击 Install / Update 推送新版</span>
@@ -1206,7 +1319,7 @@ exit</code>
               </li>
               <li>
                 <span class="step-title">重启 NBT 主机切换至新槽位</span>
-                点击 <strong>Reboot head unit / Restart NBT</strong> 重启主机。开机后拔掉 ENET 线，可在车机 <code translate="no">Settings → About</code> 核对当前运行的槽位（Slot A / B）与版本号。
+                点击 <strong>Reboot head unit / Restart NBT</strong> 重启主机。新版本首次启动会自检约 2 分钟，屏幕下方红框倒计时，变绿之前不要断电、锁车、重启或拔线；中途打断会导致该版本下次不再启动，需重新安装一次。变绿后拔掉 ENET 线，可在车机 <code translate="no">Settings → About</code> 核对当前运行的槽位（Slot A / B）与版本号。
               </li>
             </ol>
           </div>
@@ -1220,7 +1333,7 @@ exit</code>
             <ol class="steps">
               <li>
                 <span class="step-title">先执行卸载（Uninstall）</span>
-                无需重开 SSH。车辆通电并连好 ENET 线，用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP <code translate="no">169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code translate="no">ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button> 后，点击 <strong>Uninstall</strong> 清理旧版文件。
+                无需重开 SSH。车辆通电并连好 ENET 线（先确认车辆电量充足），用<strong>原来安装时对应分支的安装器</strong>（或新版安装器的 Uninstall 功能）填入 IP <code translate="no">169.254.199.99</code> <button class="cred-copy-btn" type="button" data-copy="169.254.199.99">复制 IP</button>、对应端口（<span class="dynamic-port-text">22 或 31</span>）与密码 <code translate="no">ts&amp;SK412</code> <button class="cred-copy-btn" type="button" data-copy="ts&SK412">复制密码</button> 后，点击 <strong>Uninstall</strong> 清理旧版文件。
                 <div class="step-verify">验证：日志提示旧版程序与插件清理完毕。</div>
               </li>
               <li>
@@ -1233,7 +1346,7 @@ exit</code>
               </li>
               <li>
                 <span class="step-title">第二次重启 NBT 主机并重新授权</span>
-                点击 <strong>Reboot head unit / Restart NBT</strong> 再次重启主机，拔下 ENET 线。进入对应新菜单（<code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体</strong>；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive</strong>），插上 iPhone 重新点击“信任”，并取消旧版（≤11.28）遗留的蓝牙仅音频设置。
+                点击 <strong>Reboot head unit / Restart NBT</strong> 再次重启主机。新版本首次启动会自检约 2 分钟，屏幕下方红框倒计时，变绿之前不要断电、锁车、重启或拔线；中途打断会导致该版本下次不再启动，需重新安装一次。变绿后拔下 ENET 线，进入对应新菜单（<code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体</strong>；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive</strong>），插上 iPhone 重新点击“信任”，并取消旧版（≤11.28）遗留的蓝牙仅音频设置。
               </li>
             </ol>
           </div>
@@ -1322,9 +1435,107 @@ exit</code>
           <h3><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>故障排查：重启后找不到菜单入口（设码恢复） &amp; 导出日志</span></h3>
           <ol style="margin-bottom:0;">
             <li><strong>核对分支对应的入口位置</strong>：<code translate="no">valinet 12.08.15+</code> 在 <strong>多媒体（Multimedia）→ CarPlay / Android Auto</strong>（也可直接<strong>长按 BACK 键</strong>呼出）；<code translate="no">JayJay 12.08</code> 在 <strong>ConnectedDrive → CarPlay / Android Auto</strong>。</li>
-            <li><strong>ConnectedDrive 分支不显示菜单时的设码修复</strong>：用 E-Sys 或 BimmerCode 专家模式进入 <code translate="no">HU_NBT</code>，将 <code translate="no">REMOTE_HMI</code> 改为 <code translate="no">aktiv</code> 并重启；若在部分固件（如 <code translate="no">NBT_3D1407 ... Build 103</code>）上仍不显示，需在车辆 <strong>FA / VO 中添加 <code translate="no">6NR</code></strong> 后对 <code translate="no">HU_NBT</code> 重新 VO 设码。<em>（注：日后对主机做其他设码可能会重置 <code translate="no">REMOTE_HMI</code>，需重新检查。）</em></li>
+            <li><strong>ConnectedDrive 分支不显示菜单时的设码修复</strong>：用 E-Sys 或 BimmerCode 专家模式进入 <code translate="no">HU_NBT</code>，将 <code translate="no">REMOTE_HMI</code> 与 <code translate="no">TERMINAL_UI</code> 均改为 <code translate="no">aktiv</code> 并重启；若在部分固件（如 <code translate="no">NBT_3D1407 ... Build 103</code>）上仍不显示，需在车辆 <strong>FA / VO 中添加 <code translate="no">6NR</code></strong> 后对 <code translate="no">HU_NBT</code> 重新 VO 设码。<em>（注：日后对主机做其他设码可能会重置 <code translate="no">REMOTE_HMI</code> 与 <code translate="no">TERMINAL_UI</code>，需重新检查。）</em></li>
             <li><strong>开启持久化日志排查疑难</strong>：<code translate="no">valinet 12.08.15+</code> 可在 <code translate="no">Advanced → Logging</code> 开启持久化会话日志（CarPlay 与 AA 状态变化时自动落盘并带版本头）；或连 ENET 线用安装器 <strong>Save diagnostic logs</strong> 导出日志 ZIP 反馈至 GitHub Issues。</li>
           </ol>
+        </div>
+
+        <div class="ts-block">
+          <h3><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>安装器报错对照（出现 Error: 时已装版本不受影响，半拷贝的版本不会启动）</span></h3>
+          <p>按表处理后重新点 <strong>Install / Update</strong>；同一报错反复出现时点 <strong>Save diagnostic logs</strong> 导出日志 ZIP 反馈至 GitHub Issues。</p>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>报错</th>
+                  <th>含义</th>
+                  <th>处理</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code translate="no">No connection to …</code></td>
+                  <td>电脑连不上该地址的主机</td>
+                  <td>检查 ENET 线与点火；重启后主机有时会换一个 <code translate="no">169.254.x.x</code> 地址，稍后再试</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Login failed</code></td>
+                  <td>主机应答但不接受用户名或密码</td>
+                  <td>核对 root 密码；没开过 SSH 的先按第 03 节解锁</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">This is not a QNX head unit</code></td>
+                  <td>该地址应答的不是车机</td>
+                  <td>核对 IP 地址</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Unsupported head unit: … not found</code></td>
+                  <td>原厂 NBT 软件缺失部件</td>
+                  <td>不是原厂 NBT（如 NBT Evo），无法安装</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">The HMI data directory is read-only</code></td>
+                  <td>写入目录当前只读</td>
+                  <td>重启主机再试；仍不行则反馈 bug</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">warning DSI library</code> / <code translate="no">warning DisplayManager</code></td>
+                  <td>操控或画面相关部件未找到，安装继续</td>
+                  <td>暂不处理；装完操控或画面异常再反馈 bug</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">warning another Android Auto solution (NbtAad) is installed</code></td>
+                  <td>已装另一个 AA 插件</td>
+                  <td>不要同时用两个</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Payload missing</code></td>
+                  <td>安装器找不到自带文件</td>
+                  <td>重新解压整个下载包；Python 版保持 <code translate="no">payload</code> 文件夹与脚本同目录</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Payload damaged</code></td>
+                  <td>下载文件校验不符</td>
+                  <td>重新下载安装器</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">The package is from before the slots</code></td>
+                  <td>旧版安装包</td>
+                  <td>下载当前版本</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Read-back mismatch</code></td>
+                  <td>拷贝后回读不一致</td>
+                  <td>再点一次 Install / Update，会从断点续传并跳过已好的文件</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Command failed</code></td>
+                  <td>主机端命令报错</td>
+                  <td>再点一次 Install / Update</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Timeout</code></td>
+                  <td>命令 2 分钟内未完成</td>
+                  <td>再点一次 Install / Update</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">Refused, nothing of it sent to the head unit</code></td>
+                  <td>安装器安全校验拦截了越界命令，未发送任何内容</td>
+                  <td>反馈 bug；重试无用</td>
+                </tr>
+                <tr>
+                  <td><code translate="no">paramiko is missing</code></td>
+                  <td>Python 版缺依赖库</td>
+                  <td>执行 <code translate="no">pip3 install "paramiko&gt;=3.4,&lt;4"</code></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">only offers ssh-rsa host keys</code></td>
+                  <td>paramiko 4 不兼容 NBT 老 SSH 密钥</td>
+                  <td>执行 <code translate="no">pip3 install "paramiko&gt;=3.4,&lt;4"</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -1530,7 +1741,7 @@ exit</code>
             </button>
             <div class="qa-panel" id="qa-panel-9" role="region" aria-labelledby="qa-btn-9" inert>
               <div class="qa-panel-inner">
-                <p class="qa-verdict"><strong>结论：</strong>先确认有没有找对入口（valinet 在「多媒体」且可长按 <code translate="no">BACK</code>；JayJay 在 ConnectedDrive），仍无入口需设码 <code translate="no">REMOTE_HMI=aktiv</code>。</p>
+                <p class="qa-verdict"><strong>结论：</strong>先确认有没有找对入口（valinet 在「多媒体」且可长按 <code translate="no">BACK</code>；JayJay 在 ConnectedDrive），仍无入口需设码 <code translate="no">REMOTE_HMI</code> 与 <code translate="no">TERMINAL_UI</code>（均改为 <code translate="no">aktiv</code>）。</p>
                 <p>首先确认安装后已经执行了 <strong>Reboot head unit</strong> 重启主机；其次部分车辆未开通互联驾驶相关功能，需用 E-Sys 或 BimmerCode 把 <code translate="no">HU_NBT → REMOTE_HMI</code> 设为 <code translate="no">aktiv</code>（少数固件还需在 VO 加 <code translate="no">6NR</code> 后重新 VO 设码）。</p>
                 <div class="qa-jump"><a href="#troubleshoot">查看第 07 节设码修复详细步骤 -></a></div>
               </div>
@@ -1742,12 +1953,12 @@ exit</code>
               <tr>
                 <td><strong>仪表盘环岛/车道 &amp; 面板切歌</strong></td>
                 <td><span class="status-pill status-exp"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>分支差异</span></td>
-                <td><code translate="no">valinet 12.09.17+</code> 新增仪表盘 KOMBI / HUD 路线与车道指引（<code translate="no">5201 / 5202 / 5204</code>）及 6WA 扩展仪表盘自动支持；<code translate="no">JayJay3071 v2026.12.08</code> 的环岛出口画法与中控收音机物理切歌键仍是其独有增强。</td>
+                <td><code translate="no">valinet 12.09.17+</code> 新增仪表盘 KOMBI / HUD 路线与车道指引（<code translate="no">5201 / 5202 / 5204</code>）及 6WA 扩展仪表盘自动支持（注：上游 12.12.29 版 README 称 HUD 转向箭头暂未实现，K15072A 等版本无 HUD 指引，以实车为准）；<code translate="no">JayJay3071 v2026.12.08</code> 的环岛出口画法与中控收音机物理切歌键仍是其独有增强。</td>
               </tr>
               <tr>
                 <td><strong>热点与双系统混插限制</strong></td>
                 <td><span class="status-pill status-limit"><svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>已知限制</span></td>
-                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code translate="no">*</code> 选项更改后必须重启主机才能生效；④ <code translate="no">JayJay3071 12.08</code> 的连续重启防砖保护尚未在实车上触发过，且该分支的无线路径与安装器本身只在 QNX 虚拟机里测过，未在实车验证。</td>
+                <td>① 开启 iPhone 个人热点会导致约每分钟 USB 掉线一次，请关闭热点；② 少数老旧固件或线材仍可能偶发 USB 断连；③ 菜单带 <code translate="no">*</code> 选项更改后必须重启主机才能生效；④ <code translate="no">JayJay3071 12.08</code> 的连续重启防砖保护尚未在实车上触发过，且该分支的无线路径与安装器本身只在 QNX 虚拟机里测过，未在实车验证；⑤ 倒车后 CarPlay/AA 偶尔不自动返回，长按 BACK 重新打开（上游已知问题，仍在处理）。</td>
               </tr>
             </tbody>
           </table>
@@ -1839,6 +2050,7 @@ exit</code>
         <p><strong>开源协议与非商业声明：</strong>上游项目发行包采用 <strong>PolyForm Noncommercial 1.0.0</strong>（及部分组件 GPLv3）许可，<strong>仅限个人免费学习与非商业使用，严禁商业倒卖、有偿代刷打包或预装盈利</strong>。</p>
         <p><strong>离线查阅提示：</strong>本教程支持完全离线打开，并支持顶部一键切换简体 / 繁体中文（路线配置、准备清单与语言偏好均自动保存在本地）。</p>
         <p><strong>下载说明：</strong>本站安装包与补丁均经 Cloudflare 中转加速下载。</p>
+        <p><strong>免责声明：</strong>本教程为非官方爱好者项目，与宝马、苹果、谷歌无关；刷机有风险，操作前请阅读上游完整<a href="https://github.com/valinet/nbt-aacp#disclaimer-and-limitation-of-liability" target="_blank" rel="noopener">免责声明与责任限制</a>。</p>
       </footer>
     </main>
   </div>
