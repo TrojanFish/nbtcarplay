@@ -2,7 +2,7 @@
 // Hand-curated entries (curated: true) are preserved; new upstream releases are prepended automatically.
 window.NBT_RELEASES_DATA = {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-11T20:02:33+08:00",
+  "lastSyncedAt": "2026-12-12T20:01:51+08:00",
   "baselineCutoffDate": "2026-12-08T00:00:00Z",
   "trackedRepos": [
     {
@@ -23,6 +23,88 @@ window.NBT_RELEASES_DATA = {
     }
   ],
   "releases": [
+    {
+      "id": "valinet:v2026.12.12.29-08b18c8b",
+      "repoId": "valinet",
+      "repoLabel": "valinet 主线",
+      "tag": "v2026.12.12.29-08b18c8b",
+      "publishedAt": "2026-12-12T09:44:20Z",
+      "prerelease": false,
+      "curated": false,
+      "autoAdded": true,
+      "extraTags": [
+        "自动增量同步 · 手工译"
+      ],
+      "summary": "README 大改版，插件两处小优化",
+      "url": "https://github.com/valinet/nbt-aacp/releases/tag/v2026.12.12.29-08b18c8b",
+      "assets": [
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.12.29-08b18c8b-python.zip",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.12.29-08b18c8b/NBT-AndroidAuto-Installer-2026.12.12.29-08b18c8b-python.zip",
+          "sizeMB": 2.33
+        },
+        {
+          "name": "NBT-AndroidAuto-Installer-2026.12.12.29-08b18c8b.exe",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.12.29-08b18c8b/NBT-AndroidAuto-Installer-2026.12.12.29-08b18c8b.exe",
+          "sizeMB": 17.8
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/valinet/nbt-aacp/releases/download/v2026.12.12.29-08b18c8b/SHA256SUMS.txt",
+          "sizeMB": 0.0
+        }
+      ],
+      "changes": [
+        {
+          "type": "chg",
+          "html": "<strong>设置模型只在菜单页有焦点时刷新</strong>：插件的设置模型只在菜单页面获得焦点时刷新。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>OE 扫描改用一份 procfs 列表</strong>：OE 扫描改用一份 procfs 列表，不再用三份静态列表。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>README 新增树莓派 3 A+ 作第二块 CarPlay 桥接板</strong>：README 新增说明，树莓派 3 A+ 可作第二块 CarPlay 桥接板。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 安装步骤删去槽位段落</strong>：安装步骤删去关于槽位的段落。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 兼容性说明移到系统要求之前</strong>：兼容性说明移到系统要求之前。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>README 新增按 NBT 软件版本与车型划分的兼容性</strong>：README 新增按 NBT 软件版本与车型划分的兼容性说明。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 明确 FeatureInstaller 要的是 feature code</strong>：FeatureInstaller 需要的是 feature code，不是 FSC。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>README 安装步骤顶部新增警告框</strong>：安装步骤顶部新增警告框。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 安装步骤更清晰并说明失败处理</strong>：安装步骤写得更清晰，并说明某一步失败时怎么办。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 已知限制移到安装说明之后</strong>：已知限制移到安装说明之后。"
+        },
+        {
+          "type": "chg",
+          "html": "<strong>README 系统要求更清晰</strong>：系统要求写得更清晰。"
+        },
+        {
+          "type": "new",
+          "html": "<strong>README 新增完整免责声明与责任限制</strong>：README 新增完整免责声明与责任限制。"
+        }
+      ]
+    },
     {
       "id": "valinet:v2026.12.11.24-6b4d4a6d",
       "repoId": "valinet",
