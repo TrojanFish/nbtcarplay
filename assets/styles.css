@@ -3032,6 +3032,11 @@ html[data-theme="dark"] .coffee-icon-chip {
   color: var(--success-text);
 }
 
+.coffee-qr-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 .coffee-qr-box {
   background: var(--surface);
   border: 2px solid var(--border-strong);
@@ -3109,6 +3114,11 @@ html[data-theme="dark"] .coffee-qr-box {
   font-size: 12.5px;
   font-weight: 700;
   color: #1e293b;
+}
+.coffee-qr-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 .coffee-qr-zoom-btn {
   display: inline-flex;
@@ -3818,6 +3828,7 @@ html[data-theme="dark"] .back-to-top:hover {
   }
   .coffee-copy p { margin-inline: auto; }
   .coffee-links { justify-content: center; }
+  .coffee-qr-stack { justify-self: center; width: min(296px, 100%); }
   .coffee-qr-box { justify-self: center; width: min(296px, 100%); }
   .coffee-qr-frame {
     width: min(264px, 74vw);

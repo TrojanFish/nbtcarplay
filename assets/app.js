@@ -755,6 +755,22 @@
   function openQrModal(trigger) {
     if (!qrModal) return;
     lastQrFocus = trigger || document.activeElement;
+    const dataset = (trigger && trigger.dataset) || {};
+    if (dataset.qrSrc && qrImg) {
+      qrImg.src = dataset.qrSrc;
+      if (dataset.qrAlt) qrImg.alt = dataset.qrAlt;
+    }
+    if (dataset.qrTitle) {
+      const qrTitle = document.getElementById('qr-modal-title');
+      if (qrTitle) qrTitle.textContent = dataset.qrTitle;
+    }
+    if (dataset.qrSrc) {
+      const qrSaveLink = document.getElementById('qr-save-link');
+      if (qrSaveLink) {
+        qrSaveLink.href = dataset.qrSrc;
+        if (dataset.qrDownload) qrSaveLink.setAttribute('download', dataset.qrDownload);
+      }
+    }
     applyQrZoom(QR_ZOOM_DEFAULT);
     qrModal.hidden = false;
     qrModal.classList.add('open');
